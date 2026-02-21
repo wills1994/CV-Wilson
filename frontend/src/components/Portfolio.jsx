@@ -267,11 +267,11 @@ const ExperienceSection = () => {
                     >
                       {expanded[idx] ? (
                         <>
-                          <ChevronUp size={14} /> Hide details
+                          <ChevronUp size={14} /> {t("experience.hideDetails")}
                         </>
                       ) : (
                         <>
-                          <ChevronDown size={14} /> Show details
+                          <ChevronDown size={14} /> {t("experience.showDetails")}
                         </>
                       )}
                     </button>
