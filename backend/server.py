@@ -40,6 +40,76 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+# Contact form models
+class ContactCreate(BaseModel):
+    name: str
+    email: EmailStr
+    message: str
+
+class ContactResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    message: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+# Email sending utility
+def send_contact_email(name: str, email: str, message: str):
+    """Send email notification for new contact form submission."""
+    gmail_user = os.environ.get('GMAIL_USER')
+    gmail_password = os.environ.get('GMAIL_APP_PASSWORD')
+    contact_email = os.environ.get('CONTACT_EMAIL')
+
+    if not all([gmail_user, gmail_password, contact_email]):
+        logger.warning("Email credentials not configured, skipping email send")
+        return
+
+    try:
+        msg = MIMEMultipart('alternative')
+        msg['From'] = gmail_user
+        msg['To'] = contact_email
+        msg['Subject'] = f"Portfolio Contact: {name}"
+
+        html_body = f"""
+        <html>
+        <body style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f5; padding: 30px;">
+            <div style="max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <div style="background-color: #09090b; padding: 24px 30px;">
+                    <h2 style="color: #10b981; margin: 0; font-size: 18px;">New Contact Message</h2>
+                </div>
+                <div style="padding: 30px;">
+                    <p style="color: #52525b; font-size: 14px; margin: 0 0 20px;">You received a new message from your portfolio website.</p>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 10px 0; color: #71717a; font-size: 13px; border-bottom: 1px solid #f4f4f5; width: 80px;">Name</td>
+                            <td style="padding: 10px 0; color: #18181b; font-size: 14px; font-weight: 500; border-bottom: 1px solid #f4f4f5;">{name}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 0; color: #71717a; font-size: 13px; border-bottom: 1px solid #f4f4f5;">Email</td>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #f4f4f5;"><a href="mailto:{email}" style="color: #10b981; text-decoration: none; font-size: 14px;">{email}</a></td>
+                        </tr>
+                    </table>
+                    <div style="margin-top: 20px; padding: 16px; background-color: #fafafa; border-radius: 8px; border-left: 3px solid #10b981;">
+                        <p style="color: #71717a; font-size: 12px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.5px;">Message</p>
+                        <p style="color: #27272a; font-size: 14px; margin: 0; line-height: 1.6; white-space: pre-wrap;">{message}</p>
+                    </div>
+                </div>
+            </div>
+        </body>
+        </html>
+        """
+
+        msg.attach(MIMEText(html_body, 'html'))
+
+        with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
+            server.login(gmail_user, gmail_password)
+            server.sendmail(gmail_user, contact_email, msg.as_string())
+
+        logger.info(f"Contact email sent successfully from {email}")
+    except Exception as e:
+        logger.error(f"Failed to send contact email: {e}")
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
