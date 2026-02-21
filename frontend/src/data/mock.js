@@ -3,7 +3,8 @@ export const profileData = {
   title: "Full-Stack .NET Developer",
   location: "Barcelona, Catalonia, Spain",
   email: "wills1994@hotmail.com",
-  linkedin: "https://linkedin.com",
+  linkedin: "https://www.linkedin.com/in/wilson-pinto-dsouza-7b238567/",
+  github: "https://github.com/wills1994",
   photo: "https://customer-assets.emergentagent.com/job_81356be9-8028-4f2a-abdf-d8b13cf9e080/artifacts/yr7n758g_Gemini_Generated_Image_3tgt343tgt343tgt.png",
   summary:
     "Full-Stack .NET Developer with 9+ years of experience building scalable enterprise applications. Expert in C#, .NET 8, Angular, Azure DevOps CI/CD, and cloud technologies. Proven track record in application security, microservices architecture, and agile development.",
