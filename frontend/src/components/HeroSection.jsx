@@ -38,7 +38,7 @@ const HeroSection = () => {
                 {profileData.name}
               </h1>
               <p className="text-xl sm:text-2xl text-emerald-400 font-medium font-mono">
-                {profileData.title}
+                {t("hero.title")}
               </p>
               <div className="flex items-center gap-2 text-zinc-400 text-sm">
                 <MapPin size={15} className="text-zinc-500" />
