@@ -219,6 +219,12 @@ const ExperienceSection = () => {
                       </Badge>
                     )}
 
+                    {exp.description && (
+                      <p className="mt-3 text-zinc-400 text-sm leading-relaxed border-l-2 border-emerald-500/30 pl-3">
+                        {exp.description}
+                      </p>
+                    )}
+
                     {/* Expandable highlights */}
                     <button
                       onClick={() => toggle(idx)}
