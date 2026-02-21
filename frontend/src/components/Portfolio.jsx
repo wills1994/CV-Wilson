@@ -536,6 +536,53 @@ const ContactSection = () => {
 };
 
 /* ============================
+   LANGUAGES SECTION
+   ============================ */
+const levelBarWidth = {
+  "Native or Bilingual": "100%",
+  "Full Professional": "85%",
+  "Professional Working": "70%",
+};
+
+const LanguagesSection = () => (
+  <section id="languages" className="py-24">
+    <div className="max-w-6xl mx-auto px-6">
+      <SectionHeading
+        label="Languages"
+        title="Language Proficiency"
+        subtitle="Languages I speak and work with"
+      />
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {profileData.languages.map((lang, idx) => (
+          <Card
+            key={idx}
+            className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
+          >
+            <CardContent className="p-5 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                  <Globe size={17} className="text-emerald-400" />
+                </div>
+                <h3 className="text-sm font-semibold text-white">
+                  {lang.name}
+                </h3>
+              </div>
+              <p className="text-xs text-zinc-500">{lang.level}</p>
+              <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-emerald-500/60 rounded-full transition-all duration-700"
+                  style={{ width: levelBarWidth[lang.level] || "50%" }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ============================
    FOOTER
    ============================ */
 const Footer = () => (
