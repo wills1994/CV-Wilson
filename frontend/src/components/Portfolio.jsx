@@ -158,10 +158,8 @@ const SkillsSection = () => {
       </div>
     </div>
   </section>
-);
-
-/* ============================
-   EXPERIENCE SECTION
+  );
+};
    ============================ */
 const monthMap = {
   January: 0, February: 1, March: 2, April: 3, May: 4, June: 5,
