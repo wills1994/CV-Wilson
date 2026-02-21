@@ -606,7 +606,7 @@ const ContactSection = () => {
                     disabled={sending}
                     className="w-full bg-emerald-600 hover:bg-emerald-500 text-white h-11 text-sm disabled:opacity-50"
                   >
-                    {sending ? "Sending..." : "Send Message"}
+                    {sending ? t("contact.sending") : t("contact.send")}
                   </Button>
                   {error && (
                     <p className="text-red-400 text-xs text-center mt-2">{error}</p>
