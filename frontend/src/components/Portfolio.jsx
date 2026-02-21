@@ -113,13 +113,15 @@ const AboutSection = () => (
 /* ============================
    SKILLS SECTION
    ============================ */
-const SkillsSection = () => (
+const SkillsSection = () => {
+  const { t } = useLanguage();
+  return (
   <section id="skills" className="py-24 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
       <SectionHeading
-        label="Skills"
-        title="Technical Expertise"
-        subtitle="Technologies and tools I work with daily"
+        label={t("skills.label")}
+        title={t("skills.title")}
+        subtitle={t("skills.subtitle")}
       />
       <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {Object.entries(profileData.skills).map(([category, items]) => {
