@@ -9,7 +9,7 @@ const translations = {
     },
     hero: {
       badge: "Available for opportunities",
-      title: "Full-Stack .NET Developer",
+      title: "Full-Stack .NET Developer / Security Champion",
       summary:
         "Full-Stack .NET Developer with 9+ years of experience building scalable enterprise applications. Expert in C#, .NET 8, Angular, Azure DevOps CI/CD, and cloud technologies. Proven track record in application security, microservices architecture, and agile development. Specialized in OAuth 2.0, Identity Server, API development, and database optimization with strong focus on OWASP security standards and vulnerability mitigation.",
       yearsExp: "Years Experience",
