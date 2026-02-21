@@ -517,10 +517,14 @@ const ContactSection = () => {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full bg-emerald-600 hover:bg-emerald-500 text-white h-11 text-sm"
+                    disabled={sending}
+                    className="w-full bg-emerald-600 hover:bg-emerald-500 text-white h-11 text-sm disabled:opacity-50"
                   >
-                    Send Message
+                    {sending ? "Sending..." : "Send Message"}
                   </Button>
+                  {error && (
+                    <p className="text-red-400 text-xs text-center mt-2">{error}</p>
+                  )}
                 </form>
               )}
             </CardContent>
