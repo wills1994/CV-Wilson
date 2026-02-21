@@ -305,18 +305,18 @@ const EducationSection = () => (
         title="Academic Background"
         subtitle="Formal education and training"
       />
-      <div className="mt-12">
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {profileData.education.map((edu, idx) => (
           <Card
             key={idx}
-            className="bg-[#111113] border-zinc-800/60 max-w-xl"
+            className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
           >
             <CardContent className="p-6 flex items-start gap-4">
               <div className="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
                 <GraduationCap size={20} className="text-emerald-400" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-white font-semibold">{edu.degree}</h3>
+                <h3 className="text-white font-semibold text-sm">{edu.degree}</h3>
                 <p className="text-emerald-400 text-sm font-mono">
                   {edu.institution}
                 </p>
