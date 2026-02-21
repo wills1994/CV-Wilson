@@ -119,7 +119,7 @@ const HeroSection = () => {
         {/* Scroll indicator */}
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2">
           <span className="text-xs text-zinc-600 uppercase tracking-widest">
-            Scroll
+            {t("hero.scroll")}
           </span>
           <ArrowDown size={16} className="text-zinc-600 animate-bounce" />
         </div>
