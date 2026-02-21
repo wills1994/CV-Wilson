@@ -3,8 +3,10 @@ import { MapPin, ArrowDown, Briefcase, FolderKanban } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { profileData } from "../data/mock";
+import { useLanguage } from "../context/LanguageContext";
 
 const HeroSection = () => {
+  const { t } = useLanguage();
   const handleScroll = (href) => {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
