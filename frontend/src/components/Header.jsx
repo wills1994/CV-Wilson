@@ -1,0 +1,104 @@
+import React, { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "./ui/button";
+
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Contact", href: "#contact" },
+];
+
+const Header = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNav = (href) => {
+    setMobileOpen(false);
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#09090b]/90 backdrop-blur-md border-b border-[#27272a]"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="font-mono text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition-colors duration-200"
+        >
+          W.Dsouza
+        </a>
+
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <button
+              key={link.href}
+              onClick={() => handleNav(link.href)}
+              className="px-3 py-2 text-sm text-zinc-400 hover:text-white transition-colors duration-200 rounded-md hover:bg-white/5"
+            >
+              {link.label}
+            </button>
+          ))}
+          <Button
+            onClick={() => handleNav("#contact")}
+            className="ml-3 bg-emerald-600 hover:bg-emerald-500 text-white text-sm px-5 h-9"
+          >
+            Get in Touch
+          </Button>
+        </nav>
+
+        {/* Mobile toggle */}
+        <button
+          className="md:hidden text-zinc-300 hover:text-white transition-colors"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {/* Mobile nav */}
+      {mobileOpen && (
+        <div className="md:hidden bg-[#09090b]/95 backdrop-blur-md border-b border-[#27272a] animate-in slide-in-from-top-2 duration-200">
+          <nav className="flex flex-col px-6 py-4 gap-1">
+            {navLinks.map((link) => (
+              <button
+                key={link.href}
+                onClick={() => handleNav(link.href)}
+                className="px-3 py-3 text-sm text-zinc-400 hover:text-white transition-colors text-left rounded-md hover:bg-white/5"
+              >
+                {link.label}
+              </button>
+            ))}
+            <Button
+              onClick={() => handleNav("#contact")}
+              className="mt-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm"
+            >
+              Get in Touch
+            </Button>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Header;

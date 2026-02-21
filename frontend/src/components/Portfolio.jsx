@@ -1,0 +1,548 @@
+import React, { useState } from "react";
+import {
+  Shield,
+  Code2,
+  Database,
+  Cloud,
+  TestTube,
+  Settings,
+  Layers,
+  MapPin,
+  Mail,
+  Linkedin,
+  ArrowUpRight,
+  GraduationCap,
+  Award,
+  Brain,
+  Smartphone,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import { Badge } from "./ui/badge";
+import { Card, CardContent } from "./ui/card";
+import { Button } from "./ui/button";
+import { Separator } from "./ui/separator";
+import { profileData } from "../data/mock";
+
+/* ── skill category icons ── */
+const skillIcons = {
+  "Languages & Frameworks": Code2,
+  "Backend & APIs": Layers,
+  Security: Shield,
+  Databases: Database,
+  "Cloud & DevOps": Cloud,
+  "Testing & Performance": TestTube,
+  "Tools & Methodologies": Settings,
+};
+
+/* ── certification icons ── */
+const certIcons = {
+  Cloud: Cloud,
+  Brain: Brain,
+  Smartphone: Smartphone,
+  Code2: Code2,
+};
+
+/* ============================
+   ABOUT SECTION
+   ============================ */
+const AboutSection = () => (
+  <section id="about" className="py-24">
+    <div className="max-w-6xl mx-auto px-6">
+      <SectionHeading
+        label="About"
+        title="Who I Am"
+        subtitle="A brief introduction to my professional background"
+      />
+      <div className="mt-12 grid md:grid-cols-3 gap-8">
+        <Card className="bg-[#111113] border-zinc-800/60 col-span-2">
+          <CardContent className="p-6 space-y-4">
+            <p className="text-zinc-300 leading-relaxed">
+              {profileData.summary}
+            </p>
+            <p className="text-zinc-400 text-sm leading-relaxed">
+              Based in <span className="text-white">{profileData.location}</span>,
+              I specialise in architecting enterprise-scale applications, with a
+              strong focus on application security, cloud-native development, and
+              modern frontend frameworks. My approach combines rigorous security
+              practices with clean, maintainable code.
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="bg-[#111113] border-zinc-800/60">
+          <CardContent className="p-6 space-y-4">
+            <h3 className="text-sm font-mono text-emerald-400 uppercase tracking-wider">
+              Quick Facts
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li className="flex justify-between text-zinc-400">
+                <span>Experience</span>
+                <span className="text-white font-mono">{profileData.yearsExperience}+ years</span>
+              </li>
+              <Separator className="bg-zinc-800" />
+              <li className="flex justify-between text-zinc-400">
+                <span>Speciality</span>
+                <span className="text-white font-mono">.NET / Angular</span>
+              </li>
+              <Separator className="bg-zinc-800" />
+              <li className="flex justify-between text-zinc-400">
+                <span>Focus</span>
+                <span className="text-white font-mono">AppSec</span>
+              </li>
+              <Separator className="bg-zinc-800" />
+              <li className="flex justify-between text-zinc-400">
+                <span>Location</span>
+                <span className="text-white font-mono">Barcelona</span>
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+);
+
+/* ============================
+   SKILLS SECTION
+   ============================ */
+const SkillsSection = () => (
+  <section id="skills" className="py-24 bg-[#0c0c0e]">
+    <div className="max-w-6xl mx-auto px-6">
+      <SectionHeading
+        label="Skills"
+        title="Technical Expertise"
+        subtitle="Technologies and tools I work with daily"
+      />
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {Object.entries(profileData.skills).map(([category, items]) => {
+          const Icon = skillIcons[category] || Code2;
+          return (
+            <Card
+              key={category}
+              className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300 group"
+            >
+              <CardContent className="p-5 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors duration-300">
+                    <Icon size={17} className="text-emerald-400" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-white">
+                    {category}
+                  </h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {items.map((skill) => (
+                    <Badge
+                      key={skill}
+                      variant="outline"
+                      className="border-zinc-800 text-zinc-400 bg-zinc-900/50 text-xs font-normal hover:border-emerald-500/30 hover:text-emerald-300 transition-colors duration-200 cursor-default"
+                    >
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
+/* ============================
+   EXPERIENCE SECTION
+   ============================ */
+const ExperienceSection = () => {
+  const [expanded, setExpanded] = useState({});
+
+  const toggle = (idx) =>
+    setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
+
+  return (
+    <section id="experience" className="py-24">
+      <div className="max-w-6xl mx-auto px-6">
+        <SectionHeading
+          label="Experience"
+          title="Professional Journey"
+          subtitle="A timeline of my career in software development"
+        />
+        <div className="mt-12 relative">
+          {/* Timeline line */}
+          <div className="absolute left-[19px] top-2 bottom-2 w-px bg-zinc-800 hidden md:block" />
+
+          <div className="space-y-6">
+            {profileData.experience.map((exp, idx) => (
+              <div key={idx} className="relative flex gap-6">
+                {/* Timeline dot */}
+                <div className="hidden md:flex flex-col items-center pt-1.5">
+                  <div
+                    className={`w-[10px] h-[10px] rounded-full border-2 ${
+                      exp.current
+                        ? "border-emerald-400 bg-emerald-400/30"
+                        : "border-zinc-600 bg-zinc-800"
+                    }`}
+                  />
+                </div>
+
+                {/* Card */}
+                <Card className="bg-[#111113] border-zinc-800/60 hover:border-zinc-700/80 transition-colors duration-300 flex-1">
+                  <CardContent className="p-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                      <div className="space-y-1">
+                        <h3 className="text-white font-semibold text-base">
+                          {exp.role}
+                        </h3>
+                        <p className="text-emerald-400 text-sm font-mono">
+                          {exp.company}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3 text-xs text-zinc-500 shrink-0">
+                        <span className="flex items-center gap-1">
+                          <MapPin size={12} />
+                          {exp.location}
+                        </span>
+                        <span className="font-mono">{exp.period}</span>
+                      </div>
+                    </div>
+
+                    {exp.current && (
+                      <Badge className="mt-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px] font-mono">
+                        Current
+                      </Badge>
+                    )}
+
+                    {/* Expandable highlights */}
+                    <button
+                      onClick={() => toggle(idx)}
+                      className="mt-3 flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+                    >
+                      {expanded[idx] ? (
+                        <>
+                          <ChevronUp size={14} /> Hide details
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown size={14} /> Show details
+                        </>
+                      )}
+                    </button>
+
+                    {expanded[idx] && (
+                      <ul className="mt-3 space-y-2 animate-in slide-in-from-top-1 duration-200">
+                        {exp.highlights.map((h, hIdx) => (
+                          <li
+                            key={hIdx}
+                            className="flex items-start gap-2 text-sm text-zinc-400"
+                          >
+                            <span className="w-1 h-1 rounded-full bg-emerald-500/60 mt-2 shrink-0" />
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ============================
+   CERTIFICATIONS SECTION
+   ============================ */
+const CertificationsSection = () => (
+  <section id="certifications" className="py-24 bg-[#0c0c0e]">
+    <div className="max-w-6xl mx-auto px-6">
+      <SectionHeading
+        label="Certifications"
+        title="Professional Credentials"
+        subtitle="Industry-recognized certifications and training"
+      />
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {profileData.certifications.map((cert, idx) => {
+          const Icon = certIcons[cert.icon] || Award;
+          return (
+            <Card
+              key={idx}
+              className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-all duration-300 group"
+            >
+              <CardContent className="p-5 text-center space-y-3">
+                <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 group-hover:scale-105 transition-all duration-300">
+                  <Icon size={22} className="text-emerald-400" />
+                </div>
+                <p className="text-sm text-zinc-300 font-medium leading-snug">
+                  {cert.title}
+                </p>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
+/* ============================
+   EDUCATION SECTION
+   ============================ */
+const EducationSection = () => (
+  <section id="education" className="py-24">
+    <div className="max-w-6xl mx-auto px-6">
+      <SectionHeading
+        label="Education"
+        title="Academic Background"
+        subtitle="Formal education and training"
+      />
+      <div className="mt-12">
+        {profileData.education.map((edu, idx) => (
+          <Card
+            key={idx}
+            className="bg-[#111113] border-zinc-800/60 max-w-xl"
+          >
+            <CardContent className="p-6 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
+                <GraduationCap size={20} className="text-emerald-400" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-white font-semibold">{edu.degree}</h3>
+                <p className="text-emerald-400 text-sm font-mono">
+                  {edu.institution}
+                </p>
+                <p className="text-zinc-500 text-xs font-mono">{edu.period}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ============================
+   CONTACT SECTION
+   ============================ */
+const ContactSection = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Save to localStorage as mock
+    const messages = JSON.parse(localStorage.getItem("contact_messages") || "[]");
+    messages.push({ ...formData, timestamp: new Date().toISOString() });
+    localStorage.setItem("contact_messages", JSON.stringify(messages));
+    setSubmitted(true);
+    setFormData({ name: "", email: "", message: "" });
+    setTimeout(() => setSubmitted(false), 3000);
+  };
+
+  return (
+    <section id="contact" className="py-24 bg-[#0c0c0e]">
+      <div className="max-w-6xl mx-auto px-6">
+        <SectionHeading
+          label="Contact"
+          title="Let's Connect"
+          subtitle="Feel free to reach out for collaborations or opportunities"
+        />
+        <div className="mt-12 grid md:grid-cols-2 gap-10">
+          {/* Info */}
+          <div className="space-y-6">
+            <Card className="bg-[#111113] border-zinc-800/60">
+              <CardContent className="p-6 space-y-5">
+                <a
+                  href={`mailto:${profileData.email}`}
+                  className="flex items-center gap-4 group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
+                    <Mail size={18} className="text-emerald-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-zinc-500 uppercase tracking-wider">
+                      Email
+                    </p>
+                    <p className="text-zinc-300 text-sm group-hover:text-emerald-400 transition-colors">
+                      {profileData.email}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    size={14}
+                    className="ml-auto text-zinc-600 group-hover:text-emerald-400 transition-colors"
+                  />
+                </a>
+                <Separator className="bg-zinc-800" />
+                <a
+                  href={profileData.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
+                    <Linkedin size={18} className="text-emerald-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-zinc-500 uppercase tracking-wider">
+                      LinkedIn
+                    </p>
+                    <p className="text-zinc-300 text-sm group-hover:text-emerald-400 transition-colors">
+                      LinkedIn Profile
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    size={14}
+                    className="ml-auto text-zinc-600 group-hover:text-emerald-400 transition-colors"
+                  />
+                </a>
+                <Separator className="bg-zinc-800" />
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                    <MapPin size={18} className="text-emerald-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-zinc-500 uppercase tracking-wider">
+                      Location
+                    </p>
+                    <p className="text-zinc-300 text-sm">
+                      {profileData.location}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Form */}
+          <Card className="bg-[#111113] border-zinc-800/60">
+            <CardContent className="p-6">
+              {submitted ? (
+                <div className="h-full flex flex-col items-center justify-center text-center py-8 space-y-3 animate-in fade-in duration-300">
+                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                    <Mail size={20} className="text-emerald-400" />
+                  </div>
+                  <p className="text-white font-medium">Message sent!</p>
+                  <p className="text-zinc-500 text-sm">
+                    Thanks for reaching out. I'll get back to you soon.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs text-zinc-500 uppercase tracking-wider">
+                      Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
+                      className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-colors"
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs text-zinc-500 uppercase tracking-wider">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-colors"
+                      placeholder="your@email.com"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs text-zinc-500 uppercase tracking-wider">
+                      Message
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-colors resize-none"
+                      placeholder="Your message..."
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    className="w-full bg-emerald-600 hover:bg-emerald-500 text-white h-11 text-sm"
+                  >
+                    Send Message
+                  </Button>
+                </form>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ============================
+   FOOTER
+   ============================ */
+const Footer = () => (
+  <footer className="border-t border-zinc-800/60 py-8">
+    <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p className="text-xs text-zinc-600">
+        &copy; {new Date().getFullYear()} Wilson Pinto Dsouza. All rights reserved.
+      </p>
+      <div className="flex gap-4">
+        <a
+          href={`mailto:${profileData.email}`}
+          className="text-zinc-600 hover:text-emerald-400 transition-colors"
+        >
+          <Mail size={16} />
+        </a>
+        <a
+          href={profileData.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-zinc-600 hover:text-emerald-400 transition-colors"
+        >
+          <Linkedin size={16} />
+        </a>
+      </div>
+    </div>
+  </footer>
+);
+
+/* ============================
+   SECTION HEADING HELPER
+   ============================ */
+const SectionHeading = ({ label, title, subtitle }) => (
+  <div className="space-y-3">
+    <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest">
+      {label}
+    </span>
+    <h2 className="text-3xl font-bold text-white tracking-tight">{title}</h2>
+    {subtitle && <p className="text-zinc-500 text-sm max-w-lg">{subtitle}</p>}
+  </div>
+);
+
+export {
+  AboutSection,
+  SkillsSection,
+  ExperienceSection,
+  CertificationsSection,
+  EducationSection,
+  ContactSection,
+  Footer,
+};
