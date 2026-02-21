@@ -15,7 +15,7 @@ const pathToLang = {
   "/es": "es",
   "/ca": "ca",
   "/cat": "ca",
-  "/": "ca",
+  "/": "en",
 };
 
 const langToPath = {
