@@ -609,7 +609,7 @@ const ContactSection = () => {
                     {sending ? t("contact.sending") : t("contact.send")}
                   </Button>
                   {error && (
-                    <p className="text-red-400 text-xs text-center mt-2">{error}</p>
+                    <p className="text-red-400 text-xs text-center mt-2">{t("contact.error")}</p>
                   )}
                 </form>
               )}
