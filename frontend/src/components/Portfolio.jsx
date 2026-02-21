@@ -169,7 +169,16 @@ const monthMap = {
   July: 6, August: 7, September: 8, October: 9, November: 10, December: 11,
 };
 
-const calcDuration = (period) => {
+const translatePeriod = (period, t) => {
+  let result = period;
+  Object.keys(monthMap).forEach((m) => {
+    result = result.replace(m, t(`months.${m}`));
+  });
+  result = result.replace("Present", t("present"));
+  return result;
+};
+
+const calcDuration = (period, t) => {
   const parts = period.split(" - ");
   if (parts.length !== 2) return "";
   const [startStr, endStr] = parts;
@@ -186,9 +195,10 @@ const calcDuration = (period) => {
   if (months < 1) months = 1;
   const yrs = Math.floor(months / 12);
   const mos = months % 12;
-  if (yrs === 0) return `${mos} mon${mos !== 1 ? "s" : ""}`;
-  if (mos === 0) return `${yrs} yr${yrs !== 1 ? "s" : ""}`;
-  return `${yrs} yr${yrs !== 1 ? "s" : ""} ${mos} mon${mos !== 1 ? "s" : ""}`;
+  const d = (key) => t(`duration.${key}`);
+  if (yrs === 0) return `${mos} ${mos !== 1 ? d("mons") : d("mon")}`;
+  if (mos === 0) return `${yrs} ${yrs !== 1 ? d("yrs") : d("yr")}`;
+  return `${yrs} ${yrs !== 1 ? d("yrs") : d("yr")} ${mos} ${mos !== 1 ? d("mons") : d("mon")}`;
 };
 
 const ExperienceSection = () => {
