@@ -121,8 +121,23 @@ const Header = () => {
               onClick={() => handleNav("#contact")}
               className="mt-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm"
             >
-              Get in Touch
+              {t("nav.getInTouch")}
             </Button>
+            <div className="flex gap-2 mt-2">
+              {Object.entries(langLabels).map(([code, label]) => (
+                <button
+                  key={code}
+                  onClick={() => setLang(code)}
+                  className={`px-3 py-1.5 text-xs font-mono rounded-md transition-colors ${
+                    lang === code
+                      ? "text-emerald-400 bg-emerald-500/10 border border-emerald-500/30"
+                      : "text-zinc-500 hover:text-white border border-zinc-800"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </nav>
         </div>
       )}
