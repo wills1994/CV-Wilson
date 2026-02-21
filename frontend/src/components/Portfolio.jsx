@@ -487,21 +487,6 @@ const ContactSection = () => {
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs text-zinc-500 uppercase tracking-wider">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-colors"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-xs text-zinc-500 uppercase tracking-wider">
                       Message
                     </label>
                     <textarea
