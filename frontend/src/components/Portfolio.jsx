@@ -223,7 +223,6 @@ const ExperienceSection = () => {
           <div className="space-y-6">
             {profileData.experience.map((exp, idx) => {
               const roleData = t(`roles.${idx}`);
-              const translatedRole = (typeof roleData === "object" && roleData?.role) ? roleData.role : exp.role;
               const translatedDesc = (typeof roleData === "object" && roleData?.description) ? roleData.description : exp.description;
               const translatedResp = (typeof roleData === "object" && roleData?.responsibilities) ? roleData.responsibilities : exp.responsibilities;
               return (
