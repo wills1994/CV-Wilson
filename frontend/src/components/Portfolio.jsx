@@ -182,9 +182,9 @@ const calcDuration = (period) => {
   if (months < 1) months = 1;
   const yrs = Math.floor(months / 12);
   const mos = months % 12;
-  if (yrs === 0) return `${mos} mo${mos !== 1 ? "s" : ""}`;
+  if (yrs === 0) return `${mos} mon${mos !== 1 ? "s" : ""}`;
   if (mos === 0) return `${yrs} yr${yrs !== 1 ? "s" : ""}`;
-  return `${yrs} yr${yrs !== 1 ? "s" : ""} ${mos} mo${mos !== 1 ? "s" : ""}`;
+  return `${yrs} yr${yrs !== 1 ? "s" : ""} ${mos} mon${mos !== 1 ? "s" : ""}`;
 };
 
 const ExperienceSection = () => {
