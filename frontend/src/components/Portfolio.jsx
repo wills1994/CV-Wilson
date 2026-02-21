@@ -705,7 +705,8 @@ const Footer = () => {
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 /* ============================
    SECTION HEADING HELPER
