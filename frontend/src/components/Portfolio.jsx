@@ -545,7 +545,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="text-xs text-zinc-500 uppercase tracking-wider">
-                      Location
+                      {t("contact.location")}
                     </p>
                     <p className="text-zinc-300 text-sm">
                       {profileData.location}
