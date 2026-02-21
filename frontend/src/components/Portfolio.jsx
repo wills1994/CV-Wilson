@@ -303,17 +303,19 @@ const ExperienceSection = () => {
 /* ============================
    CERTIFICATIONS SECTION
    ============================ */
-const CertificationsSection = () => (
+const CertificationsSection = () => {
+  const { t } = useLanguage();
+  return (
   <section id="certifications" className="py-24 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
       <SectionHeading
-        label="Credentials"
-        title="Certifications, Education & Languages"
-        subtitle="Professional credentials, academic background, and language proficiency"
+        label={t("credentials.label")}
+        title={t("credentials.title")}
+        subtitle={t("credentials.subtitle")}
       />
 
       {/* Certifications */}
-      <h3 className="mt-12 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">Certifications</h3>
+      <h3 className="mt-12 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">{t("credentials.certifications")}</h3>
       <div className="grid sm:grid-cols-2 gap-5">
         {profileData.certifications.map((cert, idx) => {
           const Icon = certIcons[cert.icon] || Award;
