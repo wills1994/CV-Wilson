@@ -108,9 +108,7 @@ export const profileData = {
     },
     {
       role: "Full-Stack .NET Developer",
-      company: "Business Insights Spain",
-      location: "Remote",
-      period: "February 2021 - Present",
+      company: "Wolters Kluwer - DXG OneID",
       current: true,
       responsibilities: [
         "Architect and develop enterprise-scale applications using C#, .NET 8, Angular 17, and ASP.NET Web API",
