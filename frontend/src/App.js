@@ -8,6 +8,7 @@ import {
   ExperienceSection,
   CertificationsSection,
   EducationSection,
+  LanguagesSection,
   ContactSection,
   Footer,
 } from "./components/Portfolio";
@@ -23,6 +24,7 @@ function App() {
         <ExperienceSection />
         <CertificationsSection />
         <EducationSection />
+        <LanguagesSection />
         <ContactSection />
       </main>
       <Footer />
