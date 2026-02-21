@@ -606,6 +606,14 @@ const Footer = () => (
         >
           <Linkedin size={16} />
         </a>
+        <a
+          href={profileData.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-zinc-600 hover:text-emerald-400 transition-colors"
+        >
+          <Github size={16} />
+        </a>
       </div>
     </div>
   </footer>
