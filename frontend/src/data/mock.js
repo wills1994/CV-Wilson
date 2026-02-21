@@ -97,7 +97,7 @@ export const profileData = {
   experience: [
     {
       role: "Security Champion",
-      company: "Wolters Kluwer - DXG OneID",
+      company: "Wolters Kluwer - DXG OneID / Business Insights Spain",
       location: "Remote",
       period: "February 2024 - Present",
       current: true,
@@ -110,7 +110,7 @@ export const profileData = {
     },
     {
       role: "Full-Stack .NET Developer",
-      company: "Wolters Kluwer - DXG OneID",
+      company: "Wolters Kluwer - DXG OneID / Business Insights Spain",
       location: "Remote",
       period: "February 2021 - Present",
       current: true,
