@@ -107,27 +107,33 @@ user_problem_statement: "Wilson Pinto Dsouza portfolio website with contact form
 backend:
   - task: "POST /api/contact - Save contact form and send email"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "Implemented POST /api/contact endpoint that saves to MongoDB and sends email via Gmail SMTP in background task. Uses GMAIL_USER, GMAIL_APP_PASSWORD, CONTACT_EMAIL from .env"
+        - working: true
+        - agent: "testing"
+        - comment: "Minor: POST /api/contact accepts empty names when it should validate non-empty strings. Core functionality working - returns 201 with correct response structure (id, name, email, message, created_at), saves to MongoDB, sends background email task. Validation works for missing fields, invalid emails."
 
   - task: "GET /api/contact - Retrieve contact messages"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "Implemented GET /api/contact to list all contact submissions from MongoDB"
+        - working: true
+        - agent: "testing"
+        - comment: "GET /api/contact working correctly - returns 200 with array of contact objects, retrieves all contacts from MongoDB with proper field mapping."
 
 frontend:
   - task: "Contact form submits to backend API"
