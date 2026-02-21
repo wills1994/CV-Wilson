@@ -63,8 +63,35 @@ const Header = () => {
             onClick={() => handleNav("#contact")}
             className="ml-3 bg-emerald-600 hover:bg-emerald-500 text-white text-sm px-5 h-9"
           >
-            Get in Touch
+            {t("nav.getInTouch")}
           </Button>
+          {/* Language switcher */}
+          <div className="relative ml-2">
+            <button
+              onClick={() => setLangOpen(!langOpen)}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono text-zinc-400 hover:text-white border border-zinc-800 rounded-md hover:border-zinc-600 transition-colors"
+            >
+              <Globe size={13} />
+              {langLabels[lang]}
+            </button>
+            {langOpen && (
+              <div className="absolute right-0 mt-1.5 bg-[#111113] border border-zinc-800 rounded-md shadow-xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                {Object.entries(langLabels).map(([code, label]) => (
+                  <button
+                    key={code}
+                    onClick={() => { setLang(code); setLangOpen(false); }}
+                    className={`block w-full px-4 py-2 text-xs font-mono text-left transition-colors ${
+                      lang === code
+                        ? "text-emerald-400 bg-emerald-500/10"
+                        : "text-zinc-400 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Mobile toggle */}
