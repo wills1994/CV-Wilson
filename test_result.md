@@ -101,3 +101,73 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Wilson Pinto Dsouza portfolio website with contact form that sends email to wilsonpinto1994@gmail.com via Gmail SMTP, LinkedIn/GitHub links, and languages section"
+
+backend:
+  - task: "POST /api/contact - Save contact form and send email"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented POST /api/contact endpoint that saves to MongoDB and sends email via Gmail SMTP in background task. Uses GMAIL_USER, GMAIL_APP_PASSWORD, CONTACT_EMAIL from .env"
+
+  - task: "GET /api/contact - Retrieve contact messages"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented GET /api/contact to list all contact submissions from MongoDB"
+
+frontend:
+  - task: "Contact form submits to backend API"
+    implemented: true
+    working: "NA"
+    file: "src/components/Portfolio.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Updated ContactSection to POST to /api/contact instead of localStorage. Added loading/error states."
+
+  - task: "LinkedIn, GitHub links and Languages section"
+    implemented: true
+    working: "NA"
+    file: "src/components/Portfolio.jsx, src/data/mock.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Added GitHub link, updated LinkedIn URL, added Languages section with proficiency bars"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "POST /api/contact - Save contact form and send email"
+    - "GET /api/contact - Retrieve contact messages"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+    - message: "Backend has POST /api/contact (saves to MongoDB + sends email via Gmail SMTP) and GET /api/contact. Please test both endpoints. For POST test, send a valid JSON body with name, email, message fields. The email sending happens in background so the API should respond fast with 201. Backend runs on localhost:8001."
