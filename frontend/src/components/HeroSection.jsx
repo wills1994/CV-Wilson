@@ -60,7 +60,7 @@ const HeroSection = () => {
                   </span>
                 </div>
                 <p className="text-xs text-zinc-500 uppercase tracking-wider">
-                  Years Experience
+                  {t("hero.yearsExp")}
                 </p>
               </div>
               <div className="space-y-1">
@@ -71,7 +71,7 @@ const HeroSection = () => {
                   </span>
                 </div>
                 <p className="text-xs text-zinc-500 uppercase tracking-wider">
-                  Projects Delivered
+                  {t("hero.projects")}
                 </p>
               </div>
             </div>
