@@ -427,7 +427,8 @@ const EducationSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 /* ============================
    CONTACT SECTION
