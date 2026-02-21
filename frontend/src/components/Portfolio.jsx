@@ -244,7 +244,7 @@ const ExperienceSection = () => {
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="space-y-1">
                         <h3 className="text-white font-semibold text-base">
-                          {translatedRole}
+                          {exp.role}
                         </h3>
                         <p className="text-emerald-400 text-sm font-mono">
                           {exp.company}
