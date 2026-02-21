@@ -31,11 +31,12 @@ import { profileData } from "../data/mock";
 const skillIcons = {
   "Languages & Frameworks": Code2,
   "Backend & APIs": Layers,
-  Security: Shield,
+  "Authentication & Security": Shield,
   Databases: Database,
   "Cloud & DevOps": Cloud,
   "Testing & Performance": TestTube,
   "Tools & Methodologies": Settings,
+  Additional: Settings,
 };
 
 /* ── certification icons ── */
