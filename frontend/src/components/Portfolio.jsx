@@ -250,7 +250,7 @@ const ExperienceSection = () => {
 
                     {exp.current && (
                       <Badge className="mt-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px] font-mono">
-                        Current
+                        {t("experience.current")}
                       </Badge>
                     )}
 
