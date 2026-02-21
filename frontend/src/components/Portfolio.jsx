@@ -338,7 +338,7 @@ const CertificationsSection = () => {
       </div>
 
       {/* Education */}
-      <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">Education</h3>
+      <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">{t("credentials.education")}</h3>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {profileData.education.map((edu, idx) => (
           <Card
