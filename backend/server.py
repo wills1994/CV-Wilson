@@ -136,13 +136,13 @@ async def get_status_checks():
 # Contact form endpoints
 @api_router.post("/contact", response_model=ContactResponse, status_code=201)
 async def submit_contact(data: ContactCreate, background_tasks: BackgroundTasks):
-    contact = ContactResponse(name=data.name, email=data.email, message=data.message)
+    contact = ContactResponse(name=data.name, message=data.message)
     doc = contact.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.contacts.insert_one(doc)
 
     # Send email in background so response is fast
-    background_tasks.add_task(send_contact_email, data.name, data.email, data.message)
+    background_tasks.add_task(send_contact_email, data.name, data.message)
 
     return contact
 
