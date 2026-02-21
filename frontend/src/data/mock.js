@@ -5,9 +5,10 @@ export const profileData = {
   email: "wills1994@hotmail.com",
   linkedin: "https://www.linkedin.com/in/wilson-pinto-dsouza-7b238567/",
   github: "https://github.com/wills1994",
-  photo: "https://customer-assets.emergentagent.com/job_81356be9-8028-4f2a-abdf-d8b13cf9e080/artifacts/yr7n758g_Gemini_Generated_Image_3tgt343tgt343tgt.png",
+  photo:
+    "https://customer-assets.emergentagent.com/job_81356be9-8028-4f2a-abdf-d8b13cf9e080/artifacts/yr7n758g_Gemini_Generated_Image_3tgt343tgt343tgt.png",
   summary:
-    "Full-Stack .NET Developer with 9+ years of experience building scalable enterprise applications. Expert in C#, .NET 8, Angular, Azure DevOps CI/CD, and cloud technologies. Proven track record in application security, microservices architecture, and agile development.",
+    "Full-Stack .NET Developer with 9+ years of experience building scalable enterprise applications. Expert in C#, .NET 8, Angular, Azure DevOps CI/CD, and cloud technologies. Proven track record in application security, microservices architecture, and agile development. Specialized in OAuth 2.0, Identity Server, API development, and database optimization with strong focus on OWASP security standards and vulnerability mitigation.",
   yearsExperience: 9,
   projectsDelivered: 25,
   certifications: [
@@ -19,23 +20,15 @@ export const profileData = {
       title: "AI Introduction Certified",
       icon: "Brain",
     },
-    {
-      title: "Mobile App Development Certification (AEDETI)",
-      icon: "Smartphone",
-    },
-    {
-      title: "Frontend ReactJS and Backend NodeJS (Platzi)",
-      icon: "Code2",
-    },
   ],
   skills: {
     "Languages & Frameworks": [
       "C#",
-      ".NET 8",
+      ".NET 10",
       "ASP.NET Core",
       "JavaScript",
       "TypeScript",
-      "Angular 17",
+      "Angular 21",
       "ReactJS",
       "VueJS",
       "NodeJS",
@@ -48,8 +41,9 @@ export const profileData = {
       "OData",
       "Hypermedia (HAL)",
       "RESTful Services",
+      "SOAP",
     ],
-    Security: [
+    "Authentication & Security": [
       "OAuth 2.0",
       "OpenID Connect",
       "Identity Server 3",
@@ -70,7 +64,7 @@ export const profileData = {
       "Azure DevOps (CI/CD)",
       "Firebase",
       "Google Cloud Platform",
-      "JFrog",
+      "JFrog Artifactory",
       "Docker",
     ],
     "Testing & Performance": [
@@ -91,6 +85,14 @@ export const profileData = {
       "MVVM",
       "Microservices",
     ],
+    Additional: [
+      "WPF",
+      "Orchestrator",
+      "Message Queuing (MSMQ)",
+      "SharePoint",
+      "Bootstrap",
+      "Autofac",
+    ],
   },
   experience: [
     {
@@ -99,10 +101,11 @@ export const profileData = {
       location: "Remote",
       period: "February 2024 - Present",
       current: true,
-      highlights: [
-        "Lead application security initiatives ensuring ASVS and NIST compliance",
-        "Conduct comprehensive security reviews using Checkmarx and BlackDuck",
-        "Implement OWASP best practices and AppSec CoE standards",
+      responsibilities: [
+        "Lead application security initiatives ensuring ASVS and NIST compliance across enterprise applications",
+        "Conduct comprehensive security reviews using Checkmarx, BlackDuck, and penetration testing tools",
+        "Implement OWASP best practices and AppSec CoE standards, reducing vulnerabilities by systematic mitigation",
+        "Collaborate with development teams to integrate security into SDLC and DevOps pipelines",
       ],
     },
     {
@@ -111,10 +114,15 @@ export const profileData = {
       location: "Remote",
       period: "February 2021 - Present",
       current: true,
-      highlights: [
-        "Architect enterprise-scale applications using .NET 8 and Angular 17",
-        "Implement OAuth 2.0 and Identity Server 3",
-        "Build and maintain Azure DevOps CI/CD pipelines",
+      responsibilities: [
+        "Architect and develop enterprise-scale applications using C#, .NET 8, Angular 17, and ASP.NET Web API",
+        "Implement OAuth 2.0 and Identity Server 3 for secure authentication and authorization (OpenID Connect)",
+        "Design RESTful APIs with Hypermedia (HAL) and OData, optimizing data queries with Entity Framework",
+        "Build and maintain Azure DevOps CI/CD pipelines, automating deployments and improving release velocity",
+        "Optimize SQL Server performance using Database Engine Tuning Advisor and query optimization techniques",
+        "Develop comprehensive test suites with Unit Testing and Selenium for automated quality assurance",
+        "Utilize JMeter and Blazemeter for performance testing and load analysis of production systems",
+        "Manage Agile development cycles using JIRA, delivering features in sprint-based iterations",
       ],
     },
     {
@@ -123,10 +131,12 @@ export const profileData = {
       location: "Caldes de Montbui, Spain",
       period: "June 2020 - September 2020",
       current: false,
-      highlights: [
-        "Built SPAs using ReactJS, Redux, and Material-UI",
-        "Developed Node.js backend with Express.js",
-        "Integrated Firebase and Google Cloud Platform services",
+      responsibilities: [
+        "Built modern single-page applications using ReactJS with ES7, Redux, Material-UI, and React Router",
+        "Developed Node.js backend with Express.js, implementing RESTful APIs and authentication middleware",
+        "Configured Webpack and Babel build pipelines for optimized production deployments",
+        "Integrated Firebase services: Cloud Firestore, Authentication, Storage, and Cloud Functions",
+        "Leveraged Google Cloud Platform for data management in Bucket Storage",
       ],
     },
     {
@@ -135,10 +145,10 @@ export const profileData = {
       location: "Granollers, Spain",
       period: "January 2019 - October 2019",
       current: false,
-      highlights: [
-        "Developed ASP.NET Core Web API with Swagger",
-        "Built frontend with VueJS 2.0, TypeScript, and Vuetify",
-        "Integrated ERP systems with SQL Server 2019",
+      responsibilities: [
+        "Developed ASP.NET Core Web API with comprehensive Swagger documentation",
+        "Built responsive frontend using VueJS 2.0, TypeScript, Vuetify, and Vuex",
+        "Integrated ERP systems with custom API endpoints and SQL Server 2019",
       ],
     },
     {
@@ -147,9 +157,10 @@ export const profileData = {
       location: "Barcelona, Spain",
       period: "October 2018 - October 2020",
       current: false,
-      highlights: [
-        "Developed applications using C#, WCF, and AngularJS",
-        "Optimized Oracle database queries",
+      responsibilities: [
+        "Developed enterprise applications using C#, WCF, ASP.NET Web API, Dapper, and AngularJS",
+        "Designed and optimized Oracle database queries for high-performance data retrieval",
+        "Conducted QA testing and managed project workflows through JIRA in Agile environment",
       ],
     },
     {
@@ -158,17 +169,51 @@ export const profileData = {
       location: "Bellaterra, Spain",
       period: "October 2017 - August 2018",
       current: false,
-      highlights: [
-        "Engineered Windows application for vehicle inspection (ITV) using WPF and MVVM",
-        "Implemented PostgreSQL database layer",
+      responsibilities: [
+        "Engineered Windows application for vehicle inspection (ITV) using WPF, C#, and MVVM architecture",
+        "Implemented PostgreSQL database layer with complex business logic and data validation",
+      ],
+    },
+    {
+      role: ".NET Developer",
+      company: "CaixaBank",
+      location: "Barcelona, Spain",
+      period: "March 2017 - September 2017",
+      current: false,
+      responsibilities: [
+        "Migrated legacy Visual Basic applications to C#.NET framework",
+        "Developed automated network validation tools for router/switch configuration and SNMPv3 encryption",
+      ],
+    },
+    {
+      role: ".NET Developer",
+      company: "Vueling",
+      location: "El Prat de Llobregat, Spain",
+      period: "April 2015 - February 2017",
+      current: false,
+      responsibilities: [
+        "Debugged and resolved production issues in ASP.NET MVC applications using C#",
+        "Developed SOAP web services, WCF services, and integrated with SharePoint and MSMQ",
+        "Implemented TDD practices with comprehensive unit testing and Autofac dependency injection",
+        "Managed version control with Team Foundation Server and standardized database schemas",
       ],
     },
   ],
   education: [
     {
-      degree: "Desarrollo de Aplicación Web CFGS",
+      degree: "Desarrollo de Aplicaci\u00f3n Web CFGS",
       institution: "IES Carles Vallbona",
       period: "2012 - 2014",
+    },
+    {
+      degree: "Mobile App Development Certification (275 hours)",
+      institution: "AEDETI",
+      period: "2014 - 2015",
+    },
+    {
+      degree: "Frontend ReactJS and Backend NodeJS",
+      institution: "Platzi",
+      period: "2020",
     },
   ],
   languages: [
