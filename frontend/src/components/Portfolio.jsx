@@ -221,7 +221,12 @@ const ExperienceSection = () => {
           <div className="absolute left-[19px] top-2 bottom-2 w-px bg-zinc-800 hidden md:block" />
 
           <div className="space-y-6">
-            {profileData.experience.map((exp, idx) => (
+            {profileData.experience.map((exp, idx) => {
+              const roleData = t(`roles.${idx}`);
+              const translatedRole = (typeof roleData === "object" && roleData?.role) ? roleData.role : exp.role;
+              const translatedDesc = (typeof roleData === "object" && roleData?.description) ? roleData.description : exp.description;
+              const translatedResp = (typeof roleData === "object" && roleData?.responsibilities) ? roleData.responsibilities : exp.responsibilities;
+              return (
               <div key={idx} className="relative flex gap-6">
                 {/* Timeline dot */}
                 <div className="hidden md:flex flex-col items-center pt-1.5">
@@ -240,7 +245,7 @@ const ExperienceSection = () => {
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="space-y-1">
                         <h3 className="text-white font-semibold text-base">
-                          {exp.role}
+                          {translatedRole}
                         </h3>
                         <p className="text-emerald-400 text-sm font-mono">
                           {exp.company}
@@ -251,9 +256,9 @@ const ExperienceSection = () => {
                           <MapPin size={12} />
                           {exp.location}
                         </span>
-                        <span className="font-mono">{exp.period}</span>
+                        <span className="font-mono">{translatePeriod(exp.period, t)}</span>
                         <Badge variant="outline" className="border-zinc-700 text-zinc-400 text-[10px] font-mono px-2 py-0">
-                          {calcDuration(exp.period)}
+                          {calcDuration(exp.period, t)}
                         </Badge>
                       </div>
                     </div>
@@ -264,9 +269,9 @@ const ExperienceSection = () => {
                       </Badge>
                     )}
 
-                    {exp.description && (
+                    {translatedDesc && (
                       <p className="mt-3 text-zinc-400 text-sm leading-relaxed border-l-2 border-emerald-500/30 pl-3">
-                        {exp.description}
+                        {translatedDesc}
                       </p>
                     )}
 
@@ -288,7 +293,7 @@ const ExperienceSection = () => {
 
                     {expanded[idx] && (
                       <ul className="mt-3 space-y-2 animate-in slide-in-from-top-1 duration-200">
-                        {exp.responsibilities.map((r, rIdx) => (
+                        {translatedResp.map((r, rIdx) => (
                           <li
                             key={rIdx}
                             className="flex items-start gap-2 text-sm text-zinc-400"
@@ -302,7 +307,8 @@ const ExperienceSection = () => {
                   </CardContent>
                 </Card>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
