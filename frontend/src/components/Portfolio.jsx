@@ -237,6 +237,9 @@ const ExperienceSection = () => {
                           {exp.location}
                         </span>
                         <span className="font-mono">{exp.period}</span>
+                        <Badge variant="outline" className="border-zinc-700 text-zinc-400 text-[10px] font-mono px-2 py-0">
+                          {calcDuration(exp.period)}
+                        </Badge>
                       </div>
                     </div>
 
