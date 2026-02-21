@@ -81,14 +81,14 @@ const HeroSection = () => {
                 onClick={() => handleScroll("#experience")}
                 className="bg-emerald-600 hover:bg-emerald-500 text-white px-6 h-11 text-sm"
               >
-                View Experience
+                {t("hero.viewExp")}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => handleScroll("#contact")}
                 className="border-zinc-700 text-zinc-300 hover:bg-white/5 hover:text-white px-6 h-11 text-sm"
               >
-                Contact Me
+                {t("hero.contactMe")}
               </Button>
             </div>
           </div>
