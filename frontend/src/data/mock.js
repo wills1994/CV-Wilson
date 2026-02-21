@@ -171,4 +171,11 @@ export const profileData = {
       period: "2012 - 2014",
     },
   ],
+  languages: [
+    { name: "Catalan", level: "Full Professional" },
+    { name: "English", level: "Professional Working" },
+    { name: "Hindi", level: "Native or Bilingual" },
+    { name: "Spanish", level: "Full Professional" },
+    { name: "Konkani", level: "Native or Bilingual" },
+  ],
 };
