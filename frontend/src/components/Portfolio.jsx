@@ -504,7 +504,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="text-xs text-zinc-500 uppercase tracking-wider">
-                      LinkedIn
+                      {t("contact.linkedin")}
                     </p>
                     <p className="text-zinc-300 text-sm group-hover:text-emerald-400 transition-colors">
                       LinkedIn Profile
