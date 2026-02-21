@@ -177,3 +177,5 @@ test_plan:
 agent_communication:
     - agent: "main"
     - message: "Backend has POST /api/contact (saves to MongoDB + sends email via Gmail SMTP) and GET /api/contact. Please test both endpoints. For POST test, send a valid JSON body with name, email, message fields. The email sending happens in background so the API should respond fast with 201. Backend runs on localhost:8001."
+    - agent: "testing"  
+    - message: "Backend testing complete. Both high priority endpoints working. Health check (GET /api/) also working. Core functionality verified: POST /api/contact creates contacts with proper response structure and saves to MongoDB, GET /api/contact retrieves all contacts correctly. Minor validation gap: empty names accepted but doesn't affect functionality. Email sending happens in background as expected."
