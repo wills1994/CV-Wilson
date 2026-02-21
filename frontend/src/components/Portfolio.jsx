@@ -339,16 +339,23 @@ const ContactSection = () => {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Save to localStorage as mock
-    const messages = JSON.parse(localStorage.getItem("contact_messages") || "[]");
-    messages.push({ ...formData, timestamp: new Date().toISOString() });
-    localStorage.setItem("contact_messages", JSON.stringify(messages));
-    setSubmitted(true);
-    setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setSubmitted(false), 3000);
+    setSending(true);
+    setError("");
+    try {
+      await axios.post(`${API}/contact`, formData);
+      setSubmitted(true);
+      setFormData({ name: "", email: "", message: "" });
+      setTimeout(() => setSubmitted(false), 4000);
+    } catch (err) {
+      setError("Failed to send message. Please try again or email directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
