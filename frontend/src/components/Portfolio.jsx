@@ -160,6 +160,33 @@ const SkillsSection = () => (
 /* ============================
    EXPERIENCE SECTION
    ============================ */
+const monthMap = {
+  January: 0, February: 1, March: 2, April: 3, May: 4, June: 5,
+  July: 6, August: 7, September: 8, October: 9, November: 10, December: 11,
+};
+
+const calcDuration = (period) => {
+  const parts = period.split(" - ");
+  if (parts.length !== 2) return "";
+  const [startStr, endStr] = parts;
+  const [startMonth, startYear] = startStr.trim().split(" ");
+  const startDate = new Date(parseInt(startYear), monthMap[startMonth] || 0);
+  let endDate;
+  if (endStr.trim() === "Present") {
+    endDate = new Date();
+  } else {
+    const [endMonth, endYear] = endStr.trim().split(" ");
+    endDate = new Date(parseInt(endYear), monthMap[endMonth] || 0);
+  }
+  let months = (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
+  if (months < 1) months = 1;
+  const yrs = Math.floor(months / 12);
+  const mos = months % 12;
+  if (yrs === 0) return `${mos} mo${mos !== 1 ? "s" : ""}`;
+  if (mos === 0) return `${yrs} yr${yrs !== 1 ? "s" : ""}`;
+  return `${yrs} yr${yrs !== 1 ? "s" : ""} ${mos} mo${mos !== 1 ? "s" : ""}`;
+};
+
 const ExperienceSection = () => {
   const [expanded, setExpanded] = useState({});
 
