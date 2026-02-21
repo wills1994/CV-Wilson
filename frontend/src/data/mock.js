@@ -97,9 +97,7 @@ export const profileData = {
   experience: [
     {
       role: "Security Champion",
-      company: "Business Insights Spain",
-      location: "Remote",
-      period: "February 2024 - Present",
+      company: "Wolters Kluwer - DXG OneID",
       current: true,
       responsibilities: [
         "Lead application security initiatives ensuring ASVS and NIST compliance across enterprise applications",
