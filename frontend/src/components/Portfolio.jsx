@@ -46,6 +46,9 @@ const certIcons = {
   Code2: Code2,
 };
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
 /* ============================
    ABOUT SECTION
    ============================ */
