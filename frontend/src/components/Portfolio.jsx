@@ -463,9 +463,9 @@ const ContactSection = () => {
     <section id="contact" className="py-24 bg-[#0c0c0e]">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
-          label="Contact"
-          title="Let's Connect"
-          subtitle="Feel free to reach out for collaborations or opportunities"
+          label={t("contact.label")}
+          title={t("contact.title")}
+          subtitle={t("contact.subtitle")}
         />
         <div className="mt-12 grid md:grid-cols-2 gap-10">
           {/* Info */}
