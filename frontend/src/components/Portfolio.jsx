@@ -193,6 +193,7 @@ const calcDuration = (period) => {
 
 const ExperienceSection = () => {
   const [expanded, setExpanded] = useState({});
+  const { t } = useLanguage();
 
   const toggle = (idx) =>
     setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -201,9 +202,9 @@ const ExperienceSection = () => {
     <section id="experience" className="py-24">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
-          label="Experience"
-          title="Professional Journey"
-          subtitle="A timeline of my career in software development"
+          label={t("experience.label")}
+          title={t("experience.title")}
+          subtitle={t("experience.subtitle")}
         />
         <div className="mt-12 relative">
           {/* Timeline line */}
