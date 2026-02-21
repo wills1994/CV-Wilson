@@ -1,6 +1,6 @@
 export const profileData = {
   name: "Wilson Pinto Dsouza",
-  title: "Full-Stack .NET Developer",
+  title: "Full-Stack .NET Developer / Security Champion",
   location: "Barcelona, Catalonia, Spain",
   email: "wills1994@hotmail.com",
   linkedin: "https://www.linkedin.com/in/wilson-pinto-dsouza-7b238567/",
