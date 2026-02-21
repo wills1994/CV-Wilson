@@ -415,6 +415,29 @@ const ContactSection = () => {
                   />
                 </a>
                 <Separator className="bg-zinc-800" />
+                <a
+                  href={profileData.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
+                    <Github size={18} className="text-emerald-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-zinc-500 uppercase tracking-wider">
+                      GitHub
+                    </p>
+                    <p className="text-zinc-300 text-sm group-hover:text-emerald-400 transition-colors">
+                      github.com/wills1994
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    size={14}
+                    className="ml-auto text-zinc-600 group-hover:text-emerald-400 transition-colors"
+                  />
+                </a>
+                <Separator className="bg-zinc-800" />
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
                     <MapPin size={18} className="text-emerald-400" />
