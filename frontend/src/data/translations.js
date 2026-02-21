@@ -297,7 +297,7 @@ const translations = {
     },
     hero: {
       badge: "Disponible per a oportunitats",
-      title: "Desenvolupador Full-Stack .NET",
+      title: "Desenvolupador Full-Stack .NET / Security Champion",
       summary:
         "Desenvolupador Full-Stack .NET amb m\u00e9s de 9 anys d'experi\u00e8ncia construint aplicacions empresarials escalables. Expert en C#, .NET 8, Angular, Azure DevOps CI/CD i tecnologies cloud. Traject\u00f2ria demostrada en seguretat d'aplicacions, arquitectura de microserveis i desenvolupament \u00e0gil. Especialitzat en OAuth 2.0, Identity Server, desenvolupament d'APIs i optimitzaci\u00f3 de bases de dades amb un fort enfocament en est\u00e0ndards de seguretat OWASP i mitigaci\u00f3 de vulnerabilitats.",
       yearsExp: "Anys d'Experi\u00e8ncia",
