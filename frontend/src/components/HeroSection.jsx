@@ -32,7 +32,7 @@ const HeroSection = () => {
                 variant="outline"
                 className="border-emerald-500/30 text-emerald-400 bg-emerald-500/10 px-3 py-1 text-xs font-mono"
               >
-                Available for opportunities
+                {t("hero.badge")}
               </Badge>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
                 {profileData.name}
