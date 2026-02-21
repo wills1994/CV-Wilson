@@ -638,6 +638,7 @@ export {
   ExperienceSection,
   CertificationsSection,
   EducationSection,
+  LanguagesSection,
   ContactSection,
   Footer,
 };
