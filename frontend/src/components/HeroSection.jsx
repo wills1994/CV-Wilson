@@ -47,7 +47,7 @@ const HeroSection = () => {
             </div>
 
             <p className="text-zinc-400 text-base leading-relaxed max-w-lg">
-              {profileData.summary}
+              {t("hero.summary")}
             </p>
 
             {/* Stats */}
