@@ -362,7 +362,7 @@ const CertificationsSection = () => {
       </div>
 
       {/* Languages */}
-      <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">Languages</h3>
+      <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">{t("credentials.languages")}</h3>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {profileData.languages.map((lang, idx) => (
           <Card
