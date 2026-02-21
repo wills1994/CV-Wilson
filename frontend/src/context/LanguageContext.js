@@ -30,7 +30,7 @@ export const LanguageProvider = ({ children }) => {
 
   const getLangFromPath = () => {
     const path = location.pathname.toLowerCase();
-    return pathToLang[path] || "ca";
+    return pathToLang[path] || "en";
   };
 
   const [lang, setLangState] = useState(getLangFromPath);
