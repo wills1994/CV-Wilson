@@ -674,12 +674,9 @@ const SectionHeading = ({ label, title, subtitle }) => (
 );
 
 export {
-  AboutSection,
   SkillsSection,
   ExperienceSection,
   CertificationsSection,
-  EducationSection,
-  LanguagesSection,
   ContactSection,
   Footer,
 };
