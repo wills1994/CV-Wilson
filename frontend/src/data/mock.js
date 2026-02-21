@@ -101,7 +101,6 @@ export const profileData = {
       location: "Remote",
       period: "February 2024 - Present",
       current: true,
-      description: "Highly analytical Software Engineer with expertise in the DXG OneID ecosystem, specializing in Identity and Access Management (IAM). Proven track record in designing scalable .NET and Angular solutions within international Agile environments. Expert in OAuth2/OIDC protocols, microservices, and high-performance data access (Entity Framework, Dapper). Focused on delivering secure, cloud-ready architectures and driving technical excellence through research and rigorous code quality standards.",
       responsibilities: [
         "Lead application security initiatives ensuring ASVS and NIST compliance across enterprise applications",
         "Conduct comprehensive security reviews using Checkmarx, BlackDuck, and penetration testing tools",
