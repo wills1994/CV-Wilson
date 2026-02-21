@@ -36,10 +36,12 @@ export const LanguageProvider = ({ children }) => {
   const [lang, setLangState] = useState(getLangFromPath);
 
   useEffect(() => {
-    const detected = getLangFromPath();
+    const path = location.pathname.toLowerCase();
+    const detected = pathToLang[path] || "ca";
     if (detected !== lang) {
       setLangState(detected);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
   const setLang = (code) => {
