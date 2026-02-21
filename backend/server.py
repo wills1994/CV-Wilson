@@ -139,6 +139,27 @@ async def get_status_checks():
     
     return status_checks
 
+# Contact form endpoints
+@api_router.post("/contact", response_model=ContactResponse, status_code=201)
+async def submit_contact(data: ContactCreate, background_tasks: BackgroundTasks):
+    contact = ContactResponse(name=data.name, email=data.email, message=data.message)
+    doc = contact.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.contacts.insert_one(doc)
+
+    # Send email in background so response is fast
+    background_tasks.add_task(send_contact_email, data.name, data.email, data.message)
+
+    return contact
+
+@api_router.get("/contact", response_model=List[ContactResponse])
+async def get_contacts():
+    contacts = await db.contacts.find({}, {"_id": 0}).to_list(1000)
+    for c in contacts:
+        if isinstance(c.get('created_at'), str):
+            c['created_at'] = datetime.fromisoformat(c['created_at'])
+    return contacts
+
 # Include the router in the main app
 app.include_router(api_router)
 
