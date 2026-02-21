@@ -53,7 +53,7 @@ class ContactResponse(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 # Email sending utility
-def send_contact_email(name: str, email: str, message: str):
+def send_contact_email(name: str, message: str):
     """Send email notification for new contact form submission."""
     gmail_user = os.environ.get('GMAIL_USER')
     gmail_password = os.environ.get('GMAIL_APP_PASSWORD')
@@ -83,10 +83,6 @@ def send_contact_email(name: str, email: str, message: str):
                             <td style="padding: 10px 0; color: #71717a; font-size: 13px; border-bottom: 1px solid #f4f4f5; width: 80px;">Name</td>
                             <td style="padding: 10px 0; color: #18181b; font-size: 14px; font-weight: 500; border-bottom: 1px solid #f4f4f5;">{name}</td>
                         </tr>
-                        <tr>
-                            <td style="padding: 10px 0; color: #71717a; font-size: 13px; border-bottom: 1px solid #f4f4f5;">Email</td>
-                            <td style="padding: 10px 0; border-bottom: 1px solid #f4f4f5;"><a href="mailto:{email}" style="color: #10b981; text-decoration: none; font-size: 14px;">{email}</a></td>
-                        </tr>
                     </table>
                     <div style="margin-top: 20px; padding: 16px; background-color: #fafafa; border-radius: 8px; border-left: 3px solid #10b981;">
                         <p style="color: #71717a; font-size: 12px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.5px;">Message</p>
@@ -104,7 +100,7 @@ def send_contact_email(name: str, email: str, message: str):
             server.login(gmail_user, gmail_password)
             server.sendmail(gmail_user, contact_email, msg.as_string())
 
-        logger.info(f"Contact email sent successfully from {email}")
+        logger.info(f"Contact email sent successfully from {name}")
     except Exception as e:
         logger.error(f"Failed to send contact email: {e}")
 
