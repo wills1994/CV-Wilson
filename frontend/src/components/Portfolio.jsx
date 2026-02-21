@@ -336,7 +336,6 @@ const EducationSection = () => (
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -350,7 +349,7 @@ const ContactSection = () => {
     try {
       await axios.post(`${API}/contact`, formData);
       setSubmitted(true);
-      setFormData({ name: "", email: "", message: "" });
+      setFormData({ name: "", message: "" });
       setTimeout(() => setSubmitted(false), 4000);
     } catch (err) {
       setError("Failed to send message. Please try again or email directly.");
