@@ -564,9 +564,9 @@ const ContactSection = () => {
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
                     <Mail size={20} className="text-emerald-400" />
                   </div>
-                  <p className="text-white font-medium">Message sent!</p>
+                  <p className="text-white font-medium">{t("contact.sent")}</p>
                   <p className="text-zinc-500 text-sm">
-                    Thanks for reaching out. I'll get back to you soon.
+                    {t("contact.sentSub")}
                   </p>
                 </div>
               ) : (
