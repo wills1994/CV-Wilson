@@ -266,11 +266,14 @@ const CertificationsSection = () => (
   <section id="certifications" className="py-24 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
       <SectionHeading
-        label="Certifications"
-        title="Professional Credentials"
-        subtitle="Industry-recognized certifications and training"
+        label="Credentials"
+        title="Certifications, Education & Languages"
+        subtitle="Professional credentials, academic background, and language proficiency"
       />
-      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      {/* Certifications */}
+      <h3 className="mt-12 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">Certifications</h3>
+      <div className="grid sm:grid-cols-2 gap-5">
         {profileData.certifications.map((cert, idx) => {
           const Icon = certIcons[cert.icon] || Award;
           return (
@@ -289,6 +292,59 @@ const CertificationsSection = () => (
             </Card>
           );
         })}
+      </div>
+
+      {/* Education */}
+      <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">Education</h3>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {profileData.education.map((edu, idx) => (
+          <Card
+            key={idx}
+            className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
+          >
+            <CardContent className="p-6 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
+                <GraduationCap size={20} className="text-emerald-400" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-white font-semibold text-sm">{edu.degree}</h3>
+                <p className="text-emerald-400 text-sm font-mono">
+                  {edu.institution}
+                </p>
+                <p className="text-zinc-500 text-xs font-mono">{edu.period}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Languages */}
+      <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">Languages</h3>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {profileData.languages.map((lang, idx) => (
+          <Card
+            key={idx}
+            className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
+          >
+            <CardContent className="p-5 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                  <Globe size={17} className="text-emerald-400" />
+                </div>
+                <h3 className="text-sm font-semibold text-white">
+                  {lang.name}
+                </h3>
+              </div>
+              <p className="text-xs text-zinc-500">{lang.level}</p>
+              <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-emerald-500/60 rounded-full transition-all duration-700"
+                  style={{ width: levelBarWidth[lang.level] || "50%" }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </div>
   </section>
