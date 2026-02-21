@@ -237,7 +237,7 @@ const ExperienceSection = () => {
 
                     {expanded[idx] && (
                       <ul className="mt-3 space-y-2 animate-in slide-in-from-top-1 duration-200">
-                        {exp.highlights.map((h, hIdx) => (
+                        {exp.responsibilities.map((r, rIdx) => (
                           <li
                             key={hIdx}
                             className="flex items-start gap-2 text-sm text-zinc-400"
