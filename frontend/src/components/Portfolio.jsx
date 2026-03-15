@@ -126,6 +126,7 @@ const SkillsSection = () => {
       <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {Object.entries(profileData.skills).map(([category, items]) => {
           const Icon = skillIcons[category] || Code2;
+          const translatedCategory = t(`skillCategories.${category}`) || category;
           return (
             <Card
               key={category}
@@ -137,7 +138,7 @@ const SkillsSection = () => {
                     <Icon size={17} className="text-emerald-400" />
                   </div>
                   <h3 className="text-sm font-semibold text-white">
-                    {category}
+                    {translatedCategory}
                   </h3>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -253,7 +254,7 @@ const ExperienceSection = () => {
                       <div className="flex items-center gap-3 text-xs text-zinc-500 shrink-0">
                         <span className="flex items-center gap-1">
                           <MapPin size={12} />
-                          {exp.location}
+                          {(() => { const tLoc = t(`locations.${exp.location}`); return tLoc.startsWith("locations.") ? exp.location : tLoc; })()}
                         </span>
                         <span className="font-mono">{translatePeriod(exp.period, t)}</span>
                         <Badge variant="outline" className="border-zinc-700 text-zinc-400 text-[10px] font-mono px-2 py-0">

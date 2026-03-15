@@ -68,6 +68,17 @@ const translations = {
     },
     present: "Present",
     duration: { yr: "yr", yrs: "yrs", mon: "mon", mons: "mons" },
+    skillCategories: {
+      "Languages & Frameworks": "Languages & Frameworks",
+      "Backend & APIs": "Backend & APIs",
+      "Authentication & Security": "Authentication & Security",
+      "Databases": "Databases",
+      "Cloud & DevOps": "Cloud & DevOps",
+      "Testing & Performance": "Testing & Performance",
+      "Tools & Methodologies": "Tools & Methodologies",
+      "Additional": "Additional",
+    },
+    locations: { "Remote": "Remote" },
     roles: {
       0: {
         role: "Security Champion",
@@ -212,6 +223,17 @@ const translations = {
     },
     present: "Presente",
     duration: { yr: "a\u00f1o", yrs: "a\u00f1os", mon: "mes", mons: "meses" },
+    skillCategories: {
+      "Languages & Frameworks": "Lenguajes & Frameworks",
+      "Backend & APIs": "Backend & APIs",
+      "Authentication & Security": "Autenticaci\u00f3n & Seguridad",
+      "Databases": "Bases de datos",
+      "Cloud & DevOps": "Cloud & DevOps",
+      "Testing & Performance": "Pruebas & Rendimiento",
+      "Tools & Methodologies": "Herramientas & Metodolog\u00edas",
+      "Additional": "Adicional",
+    },
+    locations: { "Remote": "En remoto" },
     roles: {
       0: {
         role: "Campe\u00f3n de Seguridad",
@@ -356,6 +378,17 @@ const translations = {
     },
     present: "Actual",
     duration: { yr: "any", yrs: "anys", mon: "mes", mons: "mesos" },
+    skillCategories: {
+      "Languages & Frameworks": "Llenguatges & Frameworks",
+      "Backend & APIs": "Backend & APIs",
+      "Authentication & Security": "Autenticaci\u00f3 & Seguretat",
+      "Databases": "Bases de dades",
+      "Cloud & DevOps": "Cloud & DevOps",
+      "Testing & Performance": "Proves & Rendiment",
+      "Tools & Methodologies": "Eines & Metodologies",
+      "Additional": "Addicional",
+    },
+    locations: { "Remote": "En remot" },
     roles: {
       0: {
         role: "Campi\u00f3 de Seguretat",
