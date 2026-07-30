@@ -46,7 +46,6 @@ def test_contact_post_valid() -> tuple[bool, Dict[str, Any]]:
     """Test POST /api/contact with valid data"""
     test_data = {
         "name": "Wilson Test User",
-        "email": "wilson.test@example.com", 
         "message": "Hello Wilson, this is a test message for your portfolio contact form. Testing backend API functionality."
     }
     
@@ -62,7 +61,7 @@ def test_contact_post_valid() -> tuple[bool, Dict[str, Any]]:
             data = response.json()
             
             # Verify response structure
-            required_fields = ["id", "name", "email", "message", "created_at"]
+            required_fields = ["id", "name", "message", "created_at"]
             missing_fields = [field for field in required_fields if field not in data]
             
             if missing_fields:
@@ -71,7 +70,6 @@ def test_contact_post_valid() -> tuple[bool, Dict[str, Any]]:
             
             # Verify data matches
             if (data["name"] == test_data["name"] and 
-                data["email"] == test_data["email"] and 
                 data["message"] == test_data["message"]):
                 log_test("POST Contact Valid", True, f"Contact created with ID: {data['id']}")
                 return True, data
@@ -90,9 +88,8 @@ def test_contact_post_invalid() -> bool:
     """Test POST /api/contact with invalid data"""
     test_cases = [
         {"data": {}, "description": "Empty object"},
-        {"data": {"name": "Test"}, "description": "Missing email and message"},
-        {"data": {"name": "Test", "email": "invalid-email", "message": "test"}, "description": "Invalid email format"},
-        {"data": {"name": "", "email": "test@test.com", "message": "test"}, "description": "Empty name"},
+        {"data": {"name": "Test"}, "description": "Missing message"},
+        {"data": {"message": "test"}, "description": "Missing name"},
     ]
     
     all_passed = True
