@@ -122,7 +122,7 @@ export const profileData = {
       current: false,
       description: "Highly analytical Software Engineer with expertise in the DXG OneID ecosystem, specializing in Identity and Access Management (IAM). Proven track record in designing scalable .NET and Angular solutions within international Agile environments. Expert in OAuth2/OIDC protocols, microservices, and high-performance data access (Entity Framework, Dapper). Focused on delivering secure, cloud-ready architectures and driving technical excellence through research and rigorous code quality standards. Specialized in Spec-Driven Development, leveraging AI agent workflows (Claude Code, GitHub Copilot) to architect, design, and deliver production-ready code.",
       responsibilities: [
-        "Architect and develop enterprise-scale applications using C#, .NET 8, Angular 17, and ASP.NET Web API",
+        "Architect and develop enterprise-scale applications using C#, .NET 10, Angular 21, and ASP.NET Web API",
         "Implement OAuth 2.0 and Identity Server 3 for secure authentication and authorization (OpenID Connect)",
         "Design RESTful APIs with Hypermedia (HAL) and OData, optimizing data queries with Entity Framework",
         "Build and maintain Azure DevOps CI/CD pipelines, automating deployments and improving release velocity",

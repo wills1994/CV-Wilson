@@ -94,7 +94,7 @@ const translations = {
         role: "Full-Stack .NET Developer",
         description: "Highly analytical Software Engineer with expertise in the DXG OneID ecosystem, specializing in Identity and Access Management (IAM). Proven track record in designing scalable .NET and Angular solutions within international Agile environments. Expert in OAuth2/OIDC protocols, microservices, and high-performance data access (Entity Framework, Dapper). Focused on delivering secure, cloud-ready architectures and driving technical excellence through research and rigorous code quality standards. Specialized in Spec-Driven Development, leveraging AI agent workflows (Claude Code, GitHub Copilot) to architect, design, and deliver production-ready code.",
         responsibilities: [
-          "Architect and develop enterprise-scale applications using C#, .NET 8, Angular 17, and ASP.NET Web API",
+          "Architect and develop enterprise-scale applications using C#, .NET 10, Angular 21, and ASP.NET Web API",
           "Implement OAuth 2.0 and Identity Server 3 for secure authentication and authorization (OpenID Connect)",
           "Design RESTful APIs with Hypermedia (HAL) and OData, optimizing data queries with Entity Framework",
           "Build and maintain Azure DevOps CI/CD pipelines, automating deployments and improving release velocity",
@@ -250,7 +250,7 @@ const translations = {
         role: "Desarrollador Full-Stack .NET",
         description: "Ingeniero de Software altamente anal\u00edtico con experiencia en el ecosistema DXG OneID, especializado en Gesti\u00f3n de Identidad y Acceso (IAM). Trayectoria demostrada en el dise\u00f1o de soluciones escalables .NET y Angular en entornos \u00e1giles internacionales. Experto en protocolos OAuth2/OIDC, microservicios y acceso a datos de alto rendimiento (Entity Framework, Dapper). Enfocado en ofrecer arquitecturas seguras y preparadas para la nube, impulsando la excelencia t\u00e9cnica mediante investigaci\u00f3n y rigurosos est\u00e1ndares de calidad de c\u00f3digo. Especializado en Desarrollo Dirigido por Especificaciones, aprovechando flujos de trabajo con agentes de IA (Claude Code, GitHub Copilot) para arquitectar, dise\u00f1ar y entregar c\u00f3digo listo para producci\u00f3n.",
         responsibilities: [
-          "Arquitectar y desarrollar aplicaciones empresariales usando C#, .NET 8, Angular 17 y ASP.NET Web API",
+          "Arquitectar y desarrollar aplicaciones empresariales usando C#, .NET 10, Angular 21 y ASP.NET Web API",
           "Implementar OAuth 2.0 e Identity Server 3 para autenticaci\u00f3n y autorizaci\u00f3n segura (OpenID Connect)",
           "Dise\u00f1ar APIs RESTful con Hypermedia (HAL) y OData, optimizando consultas con Entity Framework",
           "Construir y mantener pipelines CI/CD en Azure DevOps, automatizando despliegues y mejorando la velocidad de releases",
@@ -406,7 +406,7 @@ const translations = {
         role: "Desenvolupador Full-Stack .NET",
         description: "Enginyer de Software altament anal\u00edtic amb experi\u00e8ncia en l'ecosistema DXG OneID, especialitzat en Gesti\u00f3 d'Identitat i Acc\u00e9s (IAM). Traject\u00f2ria demostrada en el disseny de solucions escalables .NET i Angular en entorns \u00e0gils internacionals. Expert en protocols OAuth2/OIDC, microserveis i acc\u00e9s a dades d'alt rendiment (Entity Framework, Dapper). Enfocat a oferir arquitectures segures i preparades per al n\u00favol, impulsant l'excel\u00b7l\u00e8ncia t\u00e8cnica mitjan\u00e7ant investigaci\u00f3 i rigorosos est\u00e0ndards de qualitat de codi. Especialitzat en Desenvolupament Dirigit per Especificacions, aprofitant fluxos de treball amb agents d'IA (Claude Code, GitHub Copilot) per arquitectar, dissenyar i lliurar codi llest per a producci\u00f3.",
         responsibilities: [
-          "Arquitectar i desenvolupar aplicacions empresarials usant C#, .NET 8, Angular 17 i ASP.NET Web API",
+          "Arquitectar i desenvolupar aplicacions empresarials usant C#, .NET 10, Angular 21 i ASP.NET Web API",
           "Implementar OAuth 2.0 i Identity Server 3 per a autenticaci\u00f3 i autoritzaci\u00f3 segura (OpenID Connect)",
           "Dissenyar APIs RESTful amb Hypermedia (HAL) i OData, optimitzant consultes amb Entity Framework",
           "Construir i mantenir pipelines CI/CD a Azure DevOps, automatitzant desplegaments i millorant la velocitat de releases",
