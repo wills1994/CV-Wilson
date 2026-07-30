@@ -93,14 +93,20 @@ export const profileData = {
       "Bootstrap",
       "Autofac",
     ],
+    "AI & Development": [
+      "Spec-Driven AI Development",
+      "Context Engineering & Prompting",
+      "Claude Code",
+      "GitHub Copilot",
+    ],
   },
   experience: [
     {
       role: "Security Champion",
       company: "Wolters Kluwer - DXG OneID / Business Insights Spain",
       location: "Remote",
-      period: "February 2024 - Present",
-      current: true,
+      period: "February 2024 - July 2025",
+      current: false,
       responsibilities: [
         "Lead application security initiatives ensuring ASVS and NIST compliance across enterprise applications",
         "Conduct comprehensive security reviews using Checkmarx, BlackDuck, and penetration testing tools",
@@ -112,8 +118,8 @@ export const profileData = {
       role: "Full-Stack .NET Developer",
       company: "Wolters Kluwer - DXG OneID / Business Insights Spain",
       location: "Remote",
-      period: "February 2021 - Present",
-      current: true,
+      period: "February 2021 - July 2025",
+      current: false,
       description: "Highly analytical Software Engineer with expertise in the DXG OneID ecosystem, specializing in Identity and Access Management (IAM). Proven track record in designing scalable .NET and Angular solutions within international Agile environments. Expert in OAuth2/OIDC protocols, microservices, and high-performance data access (Entity Framework, Dapper). Focused on delivering secure, cloud-ready architectures and driving technical excellence through research and rigorous code quality standards.",
       responsibilities: [
         "Architect and develop enterprise-scale applications using C#, .NET 8, Angular 17, and ASP.NET Web API",

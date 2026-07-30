@@ -38,6 +38,7 @@ const skillIcons = {
   "Testing & Performance": TestTube,
   "Tools & Methodologies": Settings,
   Additional: Settings,
+  "AI & Development": Brain,
 };
 
 /* ── certification icons ── */

@@ -77,6 +77,7 @@ const translations = {
       "Testing & Performance": "Testing & Performance",
       "Tools & Methodologies": "Tools & Methodologies",
       "Additional": "Additional",
+      "AI & Development": "AI & Development",
     },
     locations: { "Remote": "Remote" },
     roles: {
@@ -232,6 +233,7 @@ const translations = {
       "Testing & Performance": "Pruebas & Rendimiento",
       "Tools & Methodologies": "Herramientas & Metodolog\u00edas",
       "Additional": "Adicional",
+      "AI & Development": "IA & Desarrollo",
     },
     locations: { "Remote": "En remoto" },
     roles: {
@@ -387,6 +389,7 @@ const translations = {
       "Testing & Performance": "Proves & Rendiment",
       "Tools & Methodologies": "Eines & Metodologies",
       "Additional": "Addicional",
+      "AI & Development": "IA & Desenvolupament",
     },
     locations: { "Remote": "En remot" },
     roles: {
