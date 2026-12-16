@@ -79,6 +79,14 @@ describe("Buttons", () => {
     expect(container.querySelector("header nav.flex-col")).toBeNull();
   });
 
+  test("hero scroll indicator scrolls down to skills", async () => {
+    const scrollIndicator = container.querySelector('button[aria-label="Scroll"]');
+    expect(scrollIndicator).toBeTruthy();
+    document.querySelector("#skills").scrollIntoView.mockClear();
+    await click(scrollIndicator);
+    expectScrolledTo("#skills");
+  });
+
   test("experience details button expands and collapses achievements", async () => {
     const category = "IAM Architecture & High Availability (OneID)";
     expect(container.textContent).not.toContain(category);
