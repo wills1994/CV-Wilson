@@ -9,9 +9,9 @@ const translations = {
     },
     hero: {
       badge: "Available for opportunities",
-      title: "Full-Stack .NET Developer / Security Champion",
+      title: "FullStack .NET Developer & Application Security Engineer",
       summary:
-        "Full-Stack .NET Developer with 9+ years of experience building scalable enterprise applications. Expert in C#, .NET 8, Angular, Azure DevOps CI/CD, and cloud technologies. Proven track record in application security, microservices architecture, and agile development. Specialized in OAuth 2.0, Identity Server, API development, and database optimization with strong focus on OWASP security standards and vulnerability mitigation.",
+        "Full-Stack .NET Developer with 10+ years of experience designing and delivering scalable enterprise applications across the financial, airline, and software sectors. Expert in C#, .NET 10, Angular 21, RESTful APIs, IAM (OpenID Connect / OAuth 2.0), and Azure DevOps CI/CD. Focused on performance, resilience (Active/Active), and security integrated into the software development lifecycle (AppSec, SAST, OWASP ASVS, TDFR), with experience leading technical refinements, unblocking cross-team dependencies, and accelerating delivery through AI-assisted engineering (GitHub Copilot, Claude Code, Spec-Driven Development).",
       yearsExp: "Years Experience",
       projects: "Projects Delivered",
       viewExp: "View Experience",
@@ -30,6 +30,7 @@ const translations = {
       current: "Current",
       showDetails: "Show details",
       hideDetails: "Hide details",
+      techStack: "Tech Stack",
     },
     credentials: {
       label: "Credentials",
@@ -82,75 +83,63 @@ const translations = {
     locations: { "Remote": "Remote" },
     roles: {
       0: {
-        role: "Security Champion",
-        responsibilities: [
-          "Lead application security initiatives ensuring ASVS and NIST compliance across enterprise applications",
-          "Conduct comprehensive security reviews using Checkmarx, BlackDuck, and penetration testing tools",
-          "Implement OWASP best practices and AppSec CoE standards, reducing vulnerabilities by systematic mitigation",
-          "Collaborate with development teams to integrate security into SDLC and DevOps pipelines",
+        project: "Wolters Kluwer OneID (AAA Service) - Centralized IAM and Single Sign-On (SSO) authentication platform for Wolters Kluwer Europe. Manages permissions, licenses, and external OIDC Client ID / Scope token issuance for platform APIs via a centralized Entity Graph (SQL Server & Azure AD B2C), supporting MFA, non-federated identities, partner SSO federations, and Scandinavian BankID integrations.",
+        achievements: [
+          { category: "IAM Architecture & High Availability (OneID)", description: "Evolved the centralized authentication and authorization platform (OAuth 2.0, OpenID Connect, Identity Server 3, Azure AD B2C, SQL Server) supporting MFA, Scandinavian BankID, and SSO federations, and led the migration to an Active/Active infrastructure behind a single common endpoint to strengthen operational continuity and disaster recovery." },
+          { category: "Modernization, Performance & Integrations", description: "Migrated legacy services to .NET 6/.NET 10 and Angular 21, optimized RESTful APIs (Hypermedia, OData, Redis, Entity Framework, Dapper), and implemented asynchronous synchronization using Azure Event Hubs, message queues, and Salesforce, reducing latency and improving data access." },
+          { category: "Identity & International Federations", description: "Extended OAuth 2.0, OpenID Connect, and Identity Server 3 workflows to support non-federated accounts, partner SSO federations, regional electronic IDs (Scandinavian BankID), and OIDC client onboarding for external applications, enabling secure access across multiple corporate products." },
+          { category: "Quality, AI-Assisted Engineering & Delivery", description: "Drove engineering practices using GitHub Copilot, Claude Code, and Spec-Driven Development (SDD), Pull Request reviews, technical refinements with Product and Architecture, dependency unblocking, and CI/CD release management in Azure DevOps (DEV, INT, RC, PROD) and JIRA." },
         ],
       },
       1: {
-        role: "Full-Stack .NET Developer",
-        description: "Highly analytical Software Engineer with expertise in the DXG OneID ecosystem, specializing in Identity and Access Management (IAM). Proven track record in designing scalable .NET and Angular solutions within international Agile environments. Expert in OAuth2/OIDC protocols, microservices, and high-performance data access (Entity Framework, Dapper). Focused on delivering secure, cloud-ready architectures and driving technical excellence through research and rigorous code quality standards. Specialized in Spec-Driven Development, leveraging AI agent workflows (Claude Code, GitHub Copilot) to architect, design, and deliver production-ready code.",
-        responsibilities: [
-          "Development, design enterprise-scale applications using C#, .NET 10, Angular 21, and ASP.NET Web API",
-          "Implement OAuth 2.0 and Identity Server 3 for secure authentication and authorization (OpenID Connect)",
-          "Design RESTful APIs with Hypermedia (HAL) and OData, optimizing data queries with Entity Framework",
-          "Build and maintain Azure DevOps CI/CD pipelines, automating deployments and improving release velocity",
-          "Optimize SQL Server performance using Database Engine Tuning Advisor and query optimization techniques",
-          "Develop comprehensive test suites with Unit Testing and Selenium for automated quality assurance",
-          "Utilize JMeter and Blazemeter for performance testing and load analysis of production systems",
-          "Manage Agile development cycles using JIRA, delivering features in sprint-based iterations",
+        project: "Served as Security Champion alongside the AppSec CoE team, ensuring application security health and regulatory compliance.",
+        achievements: [
+          { category: "AppSec & Regulatory Compliance", description: "Acting as Security Champion alongside AppSec CoE, enforced OWASP ASVS controls, remediated critical and high vulnerabilities using Checkmarx and Black Duck, resolved penetration testing findings (GBS), and contributed to TDFR assessments and threat modeling (Microsoft Threat Modeling Tool), strengthening security posture prior to production." },
+          { category: "Application, Session & AI Security Reviews", description: "Reviewed and validated security controls aligned with OWASP and ASVS covering session management, secrets management, API key rotation, output validation, data leakage / PII protection, rate limiting, audit logging, and human-in-the-loop approval for agent actions, enforcing consistent pre-production security checks." },
+          { category: "DevSecOps & Continuous Quality", description: "Integrated automated security controls into the SDLC and Azure DevOps pipelines in collaboration with development teams to detect and remediate vulnerabilities early." },
         ],
       },
       2: {
-        role: "Full-Stack Web Developer (Freelance)",
-        responsibilities: [
-          "Built modern single-page applications using ReactJS with ES7, Redux, Material-UI, and React Router",
-          "Developed Node.js backend with Express.js, implementing RESTful APIs and authentication middleware",
-          "Configured Webpack and Babel build pipelines for optimized production deployments",
-          "Integrated Firebase services: Cloud Firestore, Authentication, Storage, and Cloud Functions",
-          "Leveraged Google Cloud Platform for data management in Bucket Storage",
+        project: "Web application for internal email management.",
+        achievements: [
+          { category: "Internal Email Management", description: "Built ASP.NET Core Web APIs (with Swagger documentation) integrated with ERP systems and SQL Server 2019, alongside a responsive Vue.js 2 / TypeScript / Vuetify SPA frontend, automating internal email workflows." },
         ],
       },
       3: {
-        role: "Full-Stack Web Developer",
-        responsibilities: [
-          "Developed ASP.NET Core Web API with comprehensive Swagger documentation",
-          "Built responsive frontend using VueJS 2.0, TypeScript, Vuetify, and Vuex",
-          "Integrated ERP systems with custom API endpoints and SQL Server 2019",
+        project: "Web platform for clinical record management.",
+        achievements: [
+          { category: "Full-Stack Architecture & SPA", description: "Built the clinical record management platform end-to-end using ReactJS (ES7), Redux, Material-UI, and React Router on the frontend and Node.js / Express.js on the backend, implementing RESTful APIs, authentication middleware, and optimized production build pipelines with Webpack and Babel." },
+          { category: "Cloud Services & Data", description: "Integrated Firebase (Cloud Firestore, Authentication, Storage, and Cloud Functions with database triggers) and implemented data import/export capabilities on Google Cloud Storage." },
         ],
       },
       4: {
-        role: "Programmer Analyst",
-        responsibilities: [
-          "Developed enterprise applications using C#, WCF, ASP.NET Web API, Dapper, and AngularJS",
-          "Designed and optimized Oracle database queries for high-performance data retrieval",
-          "Conducted QA testing and managed project workflows through JIRA in Agile environment",
+        project: "Patient meal management application (menus, rooms, and companions) and hospital integration services.",
+        achievements: [
+          { category: "Dietary Management & Hospital Integration", description: "Implemented new features, hospital system integrations, and bug fixes tracked in JIRA using C#, ASP.NET Web API, AngularJS, and Oracle PL/SQL, ensuring operational continuity for patient meal services and validating software quality." },
         ],
       },
       5: {
-        role: "Senior .NET Developer",
-        responsibilities: [
-          "Engineered Windows application for vehicle inspection (ITV) using WPF, C#, and MVVM architecture",
-          "Implemented PostgreSQL database layer with complex business logic and data validation",
+        project: "Vehicle inspection software suite for ITV stations, comprising Administrative Module and Technical Inspection Modules.",
+        achievements: [
+          { category: "ITV Modules & Deployments", description: "Developed administrative and technical inspection modules (WPF, MVVM, PostgreSQL) and executed on-site and remote deployments across ITV inspection stations (Madrid, Barcelona, and Georgia), ensuring uninterrupted daily operations." },
+          { category: "Coordination & Quality", description: "Coordinated deliveries with the external frontend consultancy and validated features, scripts, and code changes in Mantis to maintain system stability." },
         ],
       },
       6: {
-        role: ".NET Developer",
-        responsibilities: [
-          "Migrated legacy Visual Basic applications to C#.NET framework",
-          "Developed automated network validation tools for router/switch configuration and SNMPv3 encryption",
+        project: "Development of C# libraries to automate tasks and validate network configurations (routers and switches) across bank branches.",
+        achievements: [
+          { category: "Network Validation & .NET Migration", description: "Developed automated validation libraries using SNMPv3 encryption for routers and switches and migrated legacy Visual Basic to C# .NET, reducing manual configuration errors across the banking network." },
+          { category: "Production Release & Testing", description: "Managed production deployments and post-release functional verification to ensure stable rollouts." },
         ],
       },
       7: {
-        role: ".NET Developer",
-        responsibilities: [
-          "Debugged and resolved production issues in ASP.NET MVC applications using C#",
-          "Developed SOAP web services, WCF services, and integrated with SharePoint and MSMQ",
-          "Implemented TDD practices with comprehensive unit testing and Autofac dependency injection",
-          "Managed version control with Team Foundation Server and standardized database schemas",
+        project: "Member of the AM Backend team, responsible for maintenance, evolution, and critical support of backend services for Vueling systems.",
+        achievements: [
+          { category: "Critical Incident Resolution (24x7)", description: "Diagnosed and resolved production incidents across ASP.NET MVC (MVC3) and C# applications during 24x7 on-call support via JIRA and Helpdesk, ensuring backend service continuity for airline operations." },
+          { category: "Migration & Modernization", description: "Migrated the Visa Vueling application from Visual Basic to C#, reducing legacy code dependencies and improving maintainability." },
+          { category: "Performance & Code Quality", description: "Optimized SQL Server queries, refactored existing features, and implemented automatic dependency injection, improving application performance and code structure." },
+          { category: "Data Maintenance Automation", description: "Built an automated database maintenance service scheduled and monitored periodically via Orchestrator, reducing manual tasks and operational risks." },
+          { category: "Standardization & Deployments", description: "Standardized database schemas across environments and managed controlled production releases." },
         ],
       },
     },
@@ -165,9 +154,9 @@ const translations = {
     },
     hero: {
       badge: "Disponible para oportunidades",
-      title: "Desarrollador Full-Stack .NET / Security Champion",
+      title: "FullStack .NET Developer & Application Security Engineer",
       summary:
-        "Desarrollador Full-Stack .NET con m\u00e1s de 9 a\u00f1os de experiencia construyendo aplicaciones empresariales escalables. Experto en C#, .NET 8, Angular, Azure DevOps CI/CD y tecnolog\u00edas cloud. Trayectoria demostrada en seguridad de aplicaciones, arquitectura de microservicios y desarrollo \u00e1gil. Especializado en OAuth 2.0, Identity Server, desarrollo de APIs y optimizaci\u00f3n de bases de datos con un fuerte enfoque en est\u00e1ndares de seguridad OWASP y mitigaci\u00f3n de vulnerabilidades.",
+        "Desarrollador Full-Stack .NET con m\u00e1s de 10 a\u00f1os de experiencia dise\u00f1ando y entregando aplicaciones empresariales escalables en los sectores financiero, a\u00e9reo y de software. Experto en C#, .NET 10, Angular 21, APIs RESTful, IAM (OpenID Connect / OAuth 2.0) y Azure DevOps CI/CD. Enfocado en rendimiento, resiliencia (Activo/Activo) y seguridad integrada en el ciclo de vida (AppSec, SAST, OWASP ASVS, TDFR), con experiencia liderando refinamientos t\u00e9cnicos, desbloqueando dependencias entre equipos y acelerando entregas mediante ingenier\u00eda asistida por IA (GitHub Copilot, Claude Code, Spec-Driven Development).",
       yearsExp: "A\u00f1os de Experiencia",
       projects: "Proyectos Entregados",
       viewExp: "Ver Experiencia",
@@ -186,6 +175,7 @@ const translations = {
       current: "Actual",
       showDetails: "Mostrar detalles",
       hideDetails: "Ocultar detalles",
+      techStack: "Stack T\u00e9cnico",
     },
     credentials: {
       label: "Credenciales",
@@ -238,75 +228,63 @@ const translations = {
     locations: { "Remote": "En remoto" },
     roles: {
       0: {
-        role: "Campe\u00f3n de Seguridad",
-        responsibilities: [
-          "Liderar iniciativas de seguridad de aplicaciones asegurando cumplimiento ASVS y NIST en aplicaciones empresariales",
-          "Realizar revisiones integrales de seguridad utilizando Checkmarx, BlackDuck y herramientas de pruebas de penetraci\u00f3n",
-          "Implementar mejores pr\u00e1cticas OWASP y est\u00e1ndares AppSec CoE, reduciendo vulnerabilidades mediante mitigaci\u00f3n sistem\u00e1tica",
-          "Colaborar con equipos de desarrollo para integrar seguridad en SDLC y pipelines DevOps",
+        project: "Wolters Kluwer OneID (Servicio AAA) - Plataforma centralizada de IAM y autenticaci\u00f3n Single Sign-On (SSO) para Wolters Kluwer Europa. Gestiona permisos, licencias y emisi\u00f3n de tokens Client ID / Scope OIDC para las APIs de la plataforma mediante un Grafo de Entidades centralizado (SQL Server y Azure AD B2C), con soporte MFA, identidades no federadas, federaciones SSO de socios e integraciones con BankID escandinavo.",
+        achievements: [
+          { category: "Arquitectura IAM y alta disponibilidad (OneID)", description: "Evolucion\u00e9 la plataforma centralizada de autenticaci\u00f3n y autorizaci\u00f3n (OAuth 2.0, OpenID Connect, Identity Server 3, Azure AD B2C, SQL Server) con soporte MFA, BankID escandinavo y federaciones SSO, y lider\u00e9 la migraci\u00f3n a infraestructura Activo/Activo tras un \u00fanico endpoint com\u00fan para reforzar la continuidad operativa y la recuperaci\u00f3n ante desastres." },
+          { category: "Modernizaci\u00f3n, rendimiento e integraciones", description: "Migr\u00e9 servicios a .NET 6/.NET 10 y Angular 21, optimic\u00e9 APIs RESTful (Hypermedia, OData, Redis, Entity Framework, Dapper) e implement\u00e9 sincronizaci\u00f3n as\u00edncrona con Azure Event Hubs, colas y Salesforce, reduciendo latencia y mejorando el acceso a datos." },
+          { category: "Identidad y Federaciones Internacionales", description: "Ampli\u00e9 los flujos de OAuth 2.0, OpenID Connect e Identity Server 3 integrando cuentas no federadas, federaciones SSO de socios, identidades electr\u00f3nicas regionales (BankID escandinavo) y onboarding OIDC para aplicaciones externas, habilitando el acceso seguro a m\u00faltiples productos corporativos." },
+          { category: "Calidad, IA y entregas", description: "Impuls\u00e9 pr\u00e1cticas con GitHub Copilot, Claude Code y Spec-Driven Development (SDD), revisiones de Pull Requests, refinamientos con Producto y Arquitectura, desbloqueo de dependencias y gesti\u00f3n de releases CI/CD en Azure DevOps (DEV, RC, STG, PROD) y JIRA." },
         ],
       },
       1: {
-        role: "Desarrollador Full-Stack .NET",
-        description: "Ingeniero de Software altamente anal\u00edtico con experiencia en el ecosistema DXG OneID, especializado en Gesti\u00f3n de Identidad y Acceso (IAM). Trayectoria demostrada en el dise\u00f1o de soluciones escalables .NET y Angular en entornos \u00e1giles internacionales. Experto en protocolos OAuth2/OIDC, microservicios y acceso a datos de alto rendimiento (Entity Framework, Dapper). Enfocado en ofrecer arquitecturas seguras y preparadas para la nube, impulsando la excelencia t\u00e9cnica mediante investigaci\u00f3n y rigurosos est\u00e1ndares de calidad de c\u00f3digo. Especializado en Desarrollo Dirigido por Especificaciones, aprovechando flujos de trabajo con agentes de IA (Claude Code, GitHub Copilot) para arquitectar, dise\u00f1ar y entregar c\u00f3digo listo para producci\u00f3n.",
-        responsibilities: [
-          "Desarrollo, dise\u00f1o de aplicaciones empresariales usando C#, .NET 10, Angular 21 y ASP.NET Web API",
-          "Implementar OAuth 2.0 e Identity Server 3 para autenticaci\u00f3n y autorizaci\u00f3n segura (OpenID Connect)",
-          "Dise\u00f1ar APIs RESTful con Hypermedia (HAL) y OData, optimizando consultas con Entity Framework",
-          "Construir y mantener pipelines CI/CD en Azure DevOps, automatizando despliegues y mejorando la velocidad de releases",
-          "Optimizar rendimiento de SQL Server usando Database Engine Tuning Advisor y t\u00e9cnicas de optimizaci\u00f3n de consultas",
-          "Desarrollar suites de pruebas completas con Unit Testing y Selenium para aseguramiento automatizado de calidad",
-          "Utilizar JMeter y Blazemeter para pruebas de rendimiento y an\u00e1lisis de carga de sistemas en producci\u00f3n",
-          "Gestionar ciclos de desarrollo \u00e1gil usando JIRA, entregando funcionalidades en iteraciones basadas en sprints",
+        project: "Trabaj\u00e9 como Security Champion junto al equipo AppSec CoE, asegurando la seguridad de las aplicaciones y el cumplimiento normativo.",
+        achievements: [
+          { category: "AppSec y cumplimiento normativo", description: "Como Security Champion junto a AppSec CoE, apliqu\u00e9 controles OWASP ASVS, remedi\u00e9 vulnerabilidades cr\u00edticas y altas con Checkmarx y Black Duck, resolv\u00ed hallazgos de pentesting (GBS) y particip\u00e9 en evaluaciones TDFR y modelado de amenazas (Microsoft Threat Modeling Tool), fortaleciendo la seguridad antes de producci\u00f3n." },
+          { category: "Revisi\u00f3n de seguridad en aplicaciones, sesi\u00f3n y flujos con IA", description: "Revis\u00e9 y valid\u00e9 controles de seguridad alineados con OWASP y ASVS -incluyendo gesti\u00f3n de sesiones, gesti\u00f3n de secretos, rotaci\u00f3n de claves API, validaci\u00f3n de salidas, protecci\u00f3n frente a fuga de datos / PII, rate limiting, registro de auditor\u00eda y aprobaci\u00f3n humana para acciones de agentes, aplicando verificaciones consistentes previas a producci\u00f3n." },
+          { category: "DevSecOps y calidad continua", description: "Integr\u00e9 controles automatizados de seguridad en el SDLC y pipelines de Azure DevOps junto a los equipos de desarrollo para detectar y corregir vulnerabilidades de forma temprana." },
         ],
       },
       2: {
-        role: "Desarrollador Web Full-Stack (Freelance)",
-        responsibilities: [
-          "Construir aplicaciones de p\u00e1gina \u00fanica modernas usando ReactJS con ES7, Redux, Material-UI y React Router",
-          "Desarrollar backend Node.js con Express.js, implementando APIs RESTful y middleware de autenticaci\u00f3n",
-          "Configurar pipelines de construcci\u00f3n Webpack y Babel para despliegues de producci\u00f3n optimizados",
-          "Integrar servicios Firebase: Cloud Firestore, Authentication, Storage y Cloud Functions",
-          "Aprovechar Google Cloud Platform para gesti\u00f3n de datos en Bucket Storage",
+        project: "Aplicaci\u00f3n web para la gesti\u00f3n interna de correos electr\u00f3nicos (Cliente: ReCam L\u00e1ser).",
+        achievements: [
+          { category: "Gesti\u00f3n interna de correos (ReCam L\u00e1ser)", description: "Implement\u00e9 APIs en ASP.NET Core (con Swagger) integradas con ERP y SQL Server 2019, junto a un frontend SPA en Vue.js 2 / TypeScript / Vuetify, automatizando la gesti\u00f3n interna de correos." },
         ],
       },
       3: {
-        role: "Desarrollador Web Full-Stack",
-        responsibilities: [
-          "Desarrollar ASP.NET Core Web API con documentaci\u00f3n Swagger completa",
-          "Construir frontend responsivo usando VueJS 2.0, TypeScript, Vuetify y Vuex",
-          "Integrar sistemas ERP con endpoints API personalizados y SQL Server 2019",
+        project: "Plataforma web de gesti\u00f3n de historias cl\u00ednicas. [Cliente: Nutrimat - Nutrici\u00f3n Ortomolecular]",
+        achievements: [
+          { category: "Arquitectura full-stack y SPA", description: "Constru\u00ed la plataforma de historias cl\u00ednicas de extremo a extremo con ReactJS (ES7), Redux, Material-UI y React Router en el frontend y Node.js / Express.js en el backend, con APIs RESTful, autenticaci\u00f3n y pipelines optimizados con Webpack y Babel." },
+          { category: "Servicios cloud y datos", description: "Integr\u00e9 Firebase (Cloud Firestore, Authentication, Storage y Cloud Functions con triggers) y habilit\u00e9 la importaci\u00f3n y exportaci\u00f3n de datos sobre Google Cloud Storage." },
         ],
       },
       4: {
-        role: "Analista Programador",
-        responsibilities: [
-          "Desarrollar aplicaciones empresariales usando C#, WCF, ASP.NET Web API, Dapper y AngularJS",
-          "Dise\u00f1ar y optimizar consultas de base de datos Oracle para recuperaci\u00f3n de datos de alto rendimiento",
-          "Realizar pruebas QA y gestionar flujos de trabajo del proyecto a trav\u00e9s de JIRA en entorno \u00e1gil",
+        project: "Aplicaci\u00f3n de gesti\u00f3n de alimentaci\u00f3n para pacientes (men\u00fas, habitaciones y acompa\u00f1antes) e integraci\u00f3n con sistemas hospitalarios.",
+        achievements: [
+          { category: "Gesti\u00f3n diet\u00e9tica e integraci\u00f3n hospitalaria", description: "Implement\u00e9 funcionalidades, integraciones hospitalarias y resoluci\u00f3n de incidencias en JIRA sobre C#, ASP.NET Web API, AngularJS y Oracle PL/SQL, asegurando la continuidad operativa de la alimentaci\u00f3n de pacientes y validando su calidad." },
         ],
       },
       5: {
-        role: "Desarrollador Senior .NET",
-        responsibilities: [
-          "Desarrollar aplicaci\u00f3n Windows para inspecci\u00f3n de veh\u00edculos (ITV) usando WPF, C# y arquitectura MVVM",
-          "Implementar capa de base de datos PostgreSQL con l\u00f3gica de negocio compleja y validaci\u00f3n de datos",
+        project: "Desarrollo de software para estaciones de inspecci\u00f3n t\u00e9cnica de veh\u00edculos (ITV), dividido en: M\u00f3dulo administrativo (Gesti\u00f3n de solicitudes, usuarios, tarifas, maquinaria, descuentos e informes) y M\u00f3dulos de inspecci\u00f3n t\u00e9cnica (Registro de inspecciones de veh\u00edculos, mediciones, defectos y documentaci\u00f3n asociada).",
+        achievements: [
+          { category: "M\u00f3dulos ITV y despliegues", description: "Desarroll\u00e9 m\u00f3dulos administrativos y de inspecci\u00f3n t\u00e9cnica (WPF, MVVM, PostgreSQL) y gestion\u00e9 despliegues presenciales y remotos en estaciones ITV (Madrid, Barcelona y Georgia), asegurando la continuidad operativa diaria de las l\u00edneas." },
+          { category: "Coordinaci\u00f3n y calidad", description: "Coordin\u00e9 entregas con la consultora externa de frontend y valid\u00e9 funcionalidades, scripts y cambios en Mantis para mantener la estabilidad del sistema." },
         ],
       },
       6: {
-        role: "Desarrollador .NET",
-        responsibilities: [
-          "Migrar aplicaciones legacy de Visual Basic al framework C#.NET",
-          "Desarrollar herramientas automatizadas de validaci\u00f3n de red para configuraci\u00f3n de routers/switches y cifrado SNMPv3",
+        project: "Desarrollo de librer\u00edas en C# para automatizar tareas y validar configuraciones de red (routers y switches) en oficinas bancarias.",
+        achievements: [
+          { category: "Validaci\u00f3n de red y migraci\u00f3n a .NET", description: "Desarroll\u00e9 librer\u00edas automatizadas con cifrado SNMPv3 para validar routers y switches y migr\u00e9 herramientas heredadas de Visual Basic a C#.NET, reduciendo errores manuales de configuraci\u00f3n en red bancaria." },
+          { category: "Puesta en producci\u00f3n y pruebas", description: "Asum\u00ed el despliegue en producci\u00f3n y la posterior validaci\u00f3n funcional para garantizar despliegues estables." },
         ],
       },
       7: {
-        role: "Desarrollador .NET",
-        responsibilities: [
-          "Depurar y resolver incidencias en producci\u00f3n en aplicaciones ASP.NET MVC usando C#",
-          "Desarrollar servicios web SOAP, servicios WCF e integrar con SharePoint y MSMQ",
-          "Implementar pr\u00e1cticas TDD con pruebas unitarias completas e inyecci\u00f3n de dependencias Autofac",
-          "Gestionar control de versiones con Team Foundation Server y estandarizar esquemas de base de datos",
+        project: "Integrante del equipo AM - Backend, responsable del mantenimiento, evoluci\u00f3n y soporte cr\u00edtico de servicios backend para los sistemas de Vueling.",
+        achievements: [
+          { category: "Resoluci\u00f3n de incidencias cr\u00edticas (24x7)", description: "Diagnostiqu\u00e9 y resolv\u00ed incidencias en producci\u00f3n sobre aplicaciones ASP.NET MVC (MVC3) y C# en guardia/soporte 24x7 mediante JIRA y Helpdesk, garantizando la continuidad de los servicios backend en operaciones a\u00e9reas." },
+          { category: "Migraci\u00f3n y modernizaci\u00f3n", description: "Migr\u00e9 la aplicaci\u00f3n Visa Vueling desde Visual Basic a C#, reduciendo la dependencia de c\u00f3digo heredado y mejorando su mantenibilidad." },
+          { category: "Rendimiento y calidad de c\u00f3digo", description: "Optimic\u00e9 consultas en SQL Server, refactoric\u00e9 funcionalidades existentes e implement\u00e9 inyecci\u00f3n de dependencias autom\u00e1tica, mejorando el rendimiento y la estructura del c\u00f3digo." },
+          { category: "Automatizaci\u00f3n de mantenimiento de datos", description: "Desarroll\u00e9 un servicio automatizado de mantenimiento de base de datos programado y monitorizado peri\u00f3dicamente desde Orchestrator, reduciendo tareas manuales y riesgos operativos." },
+          { category: "Estandarizaci\u00f3n y despliegues", description: "Estandaric\u00e9 esquemas de bases de datos entre distintos entornos y gestion\u00e9 despliegues en producci\u00f3n de forma controlada." },
         ],
       },
     },
@@ -321,9 +299,9 @@ const translations = {
     },
     hero: {
       badge: "Disponible per a oportunitats",
-      title: "Desenvolupador Full-Stack .NET / Security Champion",
+      title: "FullStack .NET Developer & Application Security Engineer",
       summary:
-        "Desenvolupador Full-Stack .NET amb m\u00e9s de 9 anys d'experi\u00e8ncia construint aplicacions empresarials escalables. Expert en C#, .NET 8, Angular, Azure DevOps CI/CD i tecnologies cloud. Traject\u00f2ria demostrada en seguretat d'aplicacions, arquitectura de microserveis i desenvolupament \u00e0gil. Especialitzat en OAuth 2.0, Identity Server, desenvolupament d'APIs i optimitzaci\u00f3 de bases de dades amb un fort enfocament en est\u00e0ndards de seguretat OWASP i mitigaci\u00f3 de vulnerabilitats.",
+        "Desenvolupador Full-Stack .NET amb m\u00e9s de 10 anys d'experi\u00e8ncia dissenyant i lliurant aplicacions empresarials escalables als sectors financer, aeri i de programari. Expert en C#, .NET 10, Angular 21, APIs RESTful, IAM (OpenID Connect / OAuth 2.0) i Azure DevOps CI/CD. Enfocat en rendiment, resili\u00e8ncia (Actiu/Actiu) i seguretat integrada al cicle de vida (AppSec, SAST, OWASP ASVS, TDFR), amb experi\u00e8ncia liderant refinaments t\u00e8cnics, desbloquejant depend\u00e8ncies entre equips i accelerant lliuraments mitjan\u00e7ant enginyeria assistida per IA (GitHub Copilot, Claude Code, Spec-Driven Development).",
       yearsExp: "Anys d'Experi\u00e8ncia",
       projects: "Projectes Lliurats",
       viewExp: "Veure Experi\u00e8ncia",
@@ -342,6 +320,7 @@ const translations = {
       current: "Actual",
       showDetails: "Mostrar detalls",
       hideDetails: "Amagar detalls",
+      techStack: "Stack T\u00e8cnic",
     },
     credentials: {
       label: "Credencials",
@@ -394,75 +373,63 @@ const translations = {
     locations: { "Remote": "En remot" },
     roles: {
       0: {
-        role: "Campi\u00f3 de Seguretat",
-        responsibilities: [
-          "Liderar iniciatives de seguretat d'aplicacions assegurant compliment ASVS i NIST en aplicacions empresarials",
-          "Realitzar revisions integrals de seguretat utilitzant Checkmarx, BlackDuck i eines de proves de penetraci\u00f3",
-          "Implementar millors pr\u00e0ctiques OWASP i est\u00e0ndards AppSec CoE, reduint vulnerabilitats mitjançant mitigaci\u00f3 sistem\u00e0tica",
-          "Col\u00b7laborar amb equips de desenvolupament per integrar seguretat en SDLC i pipelines DevOps",
+        project: "Wolters Kluwer OneID (Servei AAA) - Plataforma centralitzada d'IAM i autenticaci\u00f3 Single Sign-On (SSO) per a Wolters Kluwer Europa. Gestiona permisos, llic\u00e8ncies i emissi\u00f3 de tokens Client ID / Scope OIDC per a les APIs de la plataforma mitjan\u00e7ant un Graf d'Entitats centralitzat (SQL Server i Azure AD B2C), amb suport MFA, identitats no federades, federacions SSO de socis i integracions amb BankID escandinau.",
+        achievements: [
+          { category: "Arquitectura IAM i alta disponibilitat (OneID)", description: "Vaig evolucionar la plataforma centralitzada d'autenticaci\u00f3 i autoritzaci\u00f3 (OAuth 2.0, OpenID Connect, Identity Server 3, Azure AD B2C, SQL Server) amb suport MFA, BankID escandinau i federacions SSO, i vaig liderar la migraci\u00f3 a infraestructura Actiu/Actiu rere un \u00fanic endpoint com\u00fa per refor\u00e7ar la continu\u00eftat operativa i la recuperaci\u00f3 davant desastres." },
+          { category: "Modernitzaci\u00f3, rendiment i integracions", description: "Vaig migrar serveis a .NET 6/.NET 10 i Angular 21, vaig optimitzar APIs RESTful (Hypermedia, OData, Redis, Entity Framework, Dapper) i vaig implementar sincronitzaci\u00f3 as\u00edncrona amb Azure Event Hubs, cues i Salesforce, reduint lat\u00e8ncia i millorant l'acc\u00e9s a dades." },
+          { category: "Identitat i Federacions Internacionals", description: "Vaig ampliar els fluxos d'OAuth 2.0, OpenID Connect i Identity Server 3 integrant comptes no federades, federacions SSO de socis, identitats electr\u00f2niques regionals (BankID escandinau) i onboarding OIDC per a aplicacions externes, habilitant l'acc\u00e9s segur a m\u00faltiples productes corporatius." },
+          { category: "Qualitat, IA i lliuraments", description: "Vaig impulsar pr\u00e0ctiques amb GitHub Copilot, Claude Code i Spec-Driven Development (SDD), revisions de Pull Requests, refinaments amb Producte i Arquitectura, desbloqueig de depend\u00e8ncies i gesti\u00f3 de releases CI/CD a Azure DevOps (DEV, RC, STG, PROD) i JIRA." },
         ],
       },
       1: {
-        role: "Desenvolupador Full-Stack .NET",
-        description: "Enginyer de Software altament anal\u00edtic amb experi\u00e8ncia en l'ecosistema DXG OneID, especialitzat en Gesti\u00f3 d'Identitat i Acc\u00e9s (IAM). Traject\u00f2ria demostrada en el disseny de solucions escalables .NET i Angular en entorns \u00e0gils internacionals. Expert en protocols OAuth2/OIDC, microserveis i acc\u00e9s a dades d'alt rendiment (Entity Framework, Dapper). Enfocat a oferir arquitectures segures i preparades per al n\u00favol, impulsant l'excel\u00b7l\u00e8ncia t\u00e8cnica mitjan\u00e7ant investigaci\u00f3 i rigorosos est\u00e0ndards de qualitat de codi. Especialitzat en Desenvolupament Dirigit per Especificacions, aprofitant fluxos de treball amb agents d'IA (Claude Code, GitHub Copilot) per arquitectar, dissenyar i lliurar codi llest per a producci\u00f3.",
-        responsibilities: [
-          "Desenvolupament, disseny d'aplicacions empresarials usant C#, .NET 10, Angular 21 i ASP.NET Web API",
-          "Implementar OAuth 2.0 i Identity Server 3 per a autenticaci\u00f3 i autoritzaci\u00f3 segura (OpenID Connect)",
-          "Dissenyar APIs RESTful amb Hypermedia (HAL) i OData, optimitzant consultes amb Entity Framework",
-          "Construir i mantenir pipelines CI/CD a Azure DevOps, automatitzant desplegaments i millorant la velocitat de releases",
-          "Optimitzar rendiment de SQL Server usant Database Engine Tuning Advisor i t\u00e8cniques d'optimitzaci\u00f3 de consultes",
-          "Desenvolupar suites de proves completes amb Unit Testing i Selenium per a assegurament automatitzat de qualitat",
-          "Utilitzar JMeter i Blazemeter per a proves de rendiment i an\u00e0lisi de c\u00e0rrega de sistemes en producci\u00f3",
-          "Gestionar cicles de desenvolupament \u00e0gil usant JIRA, lliurant funcionalitats en iteracions basades en sprints",
+        project: "Vaig treballar com a Security Champion juntament amb l'equip AppSec CoE, assegurant la seguretat de les aplicacions i el compliment normatiu.",
+        achievements: [
+          { category: "AppSec i compliment normatiu", description: "Com a Security Champion juntament amb AppSec CoE, vaig aplicar controls OWASP ASVS, vaig remediar vulnerabilitats cr\u00edtiques i altes amb Checkmarx i Black Duck, vaig resoldre troballes de pentesting (GBS) i vaig participar en avaluacions TDFR i modelatge d'amenaces (Microsoft Threat Modeling Tool), enfortint la seguretat abans de producci\u00f3." },
+          { category: "Revisi\u00f3 de seguretat en aplicacions, sessi\u00f3 i fluxos amb IA", description: "Vaig revisar i validar controls de seguretat alineats amb OWASP i ASVS \u2014incloent gesti\u00f3 de sessions, gesti\u00f3 de secrets, rotaci\u00f3 de claus API, validaci\u00f3 de sortides, protecci\u00f3 davant fugida de dades / PII, rate limiting, registre d'auditoria i aprovaci\u00f3 humana per a accions d'agents, aplicant verificacions consistents pr\u00e8vies a producci\u00f3." },
+          { category: "DevSecOps i qualitat cont\u00ednua", description: "Vaig integrar controls automatitzats de seguretat al SDLC i pipelines d'Azure DevOps juntament amb els equips de desenvolupament per detectar i corregir vulnerabilitats de forma primerenca." },
         ],
       },
       2: {
-        role: "Desenvolupador Web Full-Stack (Freelance)",
-        responsibilities: [
-          "Construir aplicacions de p\u00e0gina \u00fanica modernes usant ReactJS amb ES7, Redux, Material-UI i React Router",
-          "Desenvolupar backend Node.js amb Express.js, implementant APIs RESTful i middleware d'autenticaci\u00f3",
-          "Configurar pipelines de construcci\u00f3 Webpack i Babel per a desplegaments de producci\u00f3 optimitzats",
-          "Integrar serveis Firebase: Cloud Firestore, Authentication, Storage i Cloud Functions",
-          "Aprofitar Google Cloud Platform per a gesti\u00f3 de dades en Bucket Storage",
+        project: "Aplicaci\u00f3 web per a la gesti\u00f3 interna de correus electr\u00f2nics (Client: ReCam L\u00e1ser).",
+        achievements: [
+          { category: "Gesti\u00f3 interna de correus (ReCam L\u00e1ser)", description: "Vaig implementar APIs en ASP.NET Core (amb Swagger) integrades amb ERP i SQL Server 2019, juntament amb un frontend SPA en Vue.js 2 / TypeScript / Vuetify, automatitzant la gesti\u00f3 interna de correus." },
         ],
       },
       3: {
-        role: "Desenvolupador Web Full-Stack",
-        responsibilities: [
-          "Desenvolupar ASP.NET Core Web API amb documentaci\u00f3 Swagger completa",
-          "Construir frontend responsiu usant VueJS 2.0, TypeScript, Vuetify i Vuex",
-          "Integrar sistemes ERP amb endpoints API personalitzats i SQL Server 2019",
+        project: "Plataforma web de gesti\u00f3 d'hist\u00f2ries cl\u00edniques. [Client: Nutrimat - Nutrici\u00f3 Ortomolecular]",
+        achievements: [
+          { category: "Arquitectura full-stack i SPA", description: "Vaig construir la plataforma d'hist\u00f2ries cl\u00edniques de cap a cap amb ReactJS (ES7), Redux, Material-UI i React Router al frontend i Node.js / Express.js al backend, amb APIs RESTful, autenticaci\u00f3 i pipelines optimitzats amb Webpack i Babel." },
+          { category: "Serveis cloud i dades", description: "Vaig integrar Firebase (Cloud Firestore, Authentication, Storage i Cloud Functions amb triggers) i vaig habilitar la importaci\u00f3 i exportaci\u00f3 de dades sobre Google Cloud Storage." },
         ],
       },
       4: {
-        role: "Analista Programador",
-        responsibilities: [
-          "Desenvolupar aplicacions empresarials usant C#, WCF, ASP.NET Web API, Dapper i AngularJS",
-          "Dissenyar i optimitzar consultes de base de dades Oracle per a recuperaci\u00f3 de dades d'alt rendiment",
-          "Realitzar proves QA i gestionar fluxos de treball del projecte a trav\u00e9s de JIRA en entorn \u00e0gil",
+        project: "Aplicaci\u00f3 de gesti\u00f3 d'alimentaci\u00f3 per a pacients (men\u00fas, habitacions i acompanyants) i integraci\u00f3 amb sistemes hospitalaris.",
+        achievements: [
+          { category: "Gesti\u00f3 diet\u00e8tica i integraci\u00f3 hospital\u00e0ria", description: "Vaig implementar funcionalitats, integracions hospital\u00e0ries i resoluci\u00f3 d'incid\u00e8ncies a JIRA sobre C#, ASP.NET Web API, AngularJS i Oracle PL/SQL, assegurant la continu\u00eftat operativa de l'alimentaci\u00f3 de pacients i validant-ne la qualitat." },
         ],
       },
       5: {
-        role: "Desenvolupador Senior .NET",
-        responsibilities: [
-          "Desenvolupar aplicaci\u00f3 Windows per a inspecci\u00f3 de vehicles (ITV) usant WPF, C# i arquitectura MVVM",
-          "Implementar capa de base de dades PostgreSQL amb l\u00f2gica de negoci complexa i validaci\u00f3 de dades",
+        project: "Desenvolupament de programari per a estacions d'inspecci\u00f3 t\u00e8cnica de vehicles (ITV), dividit en: M\u00f2dul administratiu (Gesti\u00f3 de sol\u00b7licituds, usuaris, tarifes, maquin\u00e0ria, descomptes i informes) i M\u00f2duls d'inspecci\u00f3 t\u00e8cnica (Registre d'inspeccions de vehicles, mesuraments, defectes i documentaci\u00f3 associada).",
+        achievements: [
+          { category: "M\u00f2duls ITV i desplegaments", description: "Vaig desenvolupar m\u00f2duls administratius i d'inspecci\u00f3 t\u00e8cnica (WPF, MVVM, PostgreSQL) i vaig gestionar desplegaments presencials i remots a estacions ITV (Madrid, Barcelona i Ge\u00f2rgia), assegurant la continu\u00eftat operativa di\u00e0ria de les l\u00ednies." },
+          { category: "Coordinaci\u00f3 i qualitat", description: "Vaig coordinar lliuraments amb la consultora externa de frontend i vaig validar funcionalitats, scripts i canvis a Mantis per mantenir l'estabilitat del sistema." },
         ],
       },
       6: {
-        role: "Desenvolupador .NET",
-        responsibilities: [
-          "Migrar aplicacions legacy de Visual Basic al framework C#.NET",
-          "Desenvolupar eines automatitzades de validaci\u00f3 de xarxa per a configuraci\u00f3 de routers/switches i xifratge SNMPv3",
+        project: "Desenvolupament de llibreries en C# per automatitzar tasques i validar configuracions de xarxa (routers i switches) a oficines banc\u00e0ries.",
+        achievements: [
+          { category: "Validaci\u00f3 de xarxa i migraci\u00f3 a .NET", description: "Vaig desenvolupar llibreries automatitzades amb xifratge SNMPv3 per validar routers i switches i vaig migrar eines heretades de Visual Basic a C#.NET, reduint errors manuals de configuraci\u00f3 a la xarxa banc\u00e0ria." },
+          { category: "Posada en producci\u00f3 i proves", description: "Vaig assumir el desplegament en producci\u00f3 i la posterior validaci\u00f3 funcional per garantir desplegaments estables." },
         ],
       },
       7: {
-        role: "Desenvolupador .NET",
-        responsibilities: [
-          "Depurar i resoldre incid\u00e8ncies en producci\u00f3 en aplicacions ASP.NET MVC usant C#",
-          "Desenvolupar serveis web SOAP, serveis WCF i integrar amb SharePoint i MSMQ",
-          "Implementar pr\u00e0ctiques TDD amb proves unit\u00e0ries completes i injecci\u00f3 de depend\u00e8ncies Autofac",
-          "Gestionar control de versions amb Team Foundation Server i estandarditzar esquemes de base de dades",
+        project: "Integrant de l'equip AM - Backend, responsable del manteniment, evoluci\u00f3 i suport cr\u00edtic de serveis backend per als sistemes de Vueling.",
+        achievements: [
+          { category: "Resoluci\u00f3 d'incid\u00e8ncies cr\u00edtiques (24x7)", description: "Vaig diagnosticar i resoldre incid\u00e8ncies en producci\u00f3 sobre aplicacions ASP.NET MVC (MVC3) i C# en gu\u00e0rdia/suport 24x7 mitjan\u00e7ant JIRA i Helpdesk, garantint la continu\u00eftat dels serveis backend en operacions a\u00e8ries." },
+          { category: "Migraci\u00f3 i modernitzaci\u00f3", description: "Vaig migrar l'aplicaci\u00f3 Visa Vueling des de Visual Basic a C#, reduint la depend\u00e8ncia de codi heretat i millorant-ne el manteniment." },
+          { category: "Rendiment i qualitat de codi", description: "Vaig optimitzar consultes a SQL Server, vaig refactoritzar funcionalitats existents i vaig implementar injecci\u00f3 de depend\u00e8ncies autom\u00e0tica, millorant el rendiment i l'estructura del codi." },
+          { category: "Automatitzaci\u00f3 de manteniment de dades", description: "Vaig desenvolupar un servei automatitzat de manteniment de base de dades programat i monitoritzat peri\u00f2dicament des d'Orchestrator, reduint tasques manuals i riscos operatius." },
+          { category: "Estandarditzaci\u00f3 i desplegaments", description: "Vaig estandarditzar esquemes de bases de dades entre diferents entorns i vaig gestionar desplegaments en producci\u00f3 de forma controlada." },
         ],
       },
     },

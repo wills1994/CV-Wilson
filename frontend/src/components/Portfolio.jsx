@@ -224,9 +224,11 @@ const ExperienceSection = () => {
 
           <div className="space-y-6">
             {profileData.experience.map((exp, idx) => {
-              const roleData = t(`roles.${idx}`);
-              const translatedDesc = (typeof roleData === "object" && roleData?.description) ? roleData.description : exp.description;
-              const translatedResp = (typeof roleData === "object" && roleData?.responsibilities) ? roleData.responsibilities : exp.responsibilities;
+              const tProject = t(`roles.${idx}.project`);
+              const projectText = (typeof tProject === "string" && !tProject.startsWith("roles.")) ? tProject : exp.project;
+              const tAchievements = t(`roles.${idx}.achievements`);
+              const achievements = Array.isArray(tAchievements) ? tAchievements : exp.achievements;
+
               return (
               <div key={idx} className="relative flex gap-6">
                 {/* Timeline dot */}
@@ -251,6 +253,11 @@ const ExperienceSection = () => {
                         <p className="text-emerald-400 text-sm font-mono">
                           {exp.company}
                         </p>
+                        {exp.client && (
+                          <p className="text-zinc-500 text-xs">
+                            Client: {exp.client}
+                          </p>
+                        )}
                       </div>
                       <div className="flex items-center gap-3 text-xs text-zinc-500 shrink-0">
                         <span className="flex items-center gap-1">
@@ -270,16 +277,18 @@ const ExperienceSection = () => {
                       </Badge>
                     )}
 
-                    {translatedDesc && (
+                    {/* Project description */}
+                    {projectText && (
                       <p className="mt-3 text-zinc-400 text-sm leading-relaxed border-l-2 border-emerald-500/30 pl-3">
-                        {translatedDesc}
+                        {projectText}
                       </p>
                     )}
 
-                    {/* Expandable highlights */}
+                    {/* Expandable achievements */}
                     <button
                       onClick={() => toggle(idx)}
                       className="mt-3 flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+                      data-testid={`toggle-details-${idx}`}
                     >
                       {expanded[idx] ? (
                         <>
@@ -293,17 +302,31 @@ const ExperienceSection = () => {
                     </button>
 
                     {expanded[idx] && (
-                      <ul className="mt-3 space-y-2 animate-in slide-in-from-top-1 duration-200">
-                        {translatedResp.map((r, rIdx) => (
-                          <li
-                            key={rIdx}
-                            className="flex items-start gap-2 text-sm text-zinc-400"
-                          >
-                            <span className="w-1 h-1 rounded-full bg-emerald-500/60 mt-2 shrink-0" />
-                            {r}
-                          </li>
+                      <div className="mt-3 space-y-3 animate-in slide-in-from-top-1 duration-200">
+                        {achievements.map((a, aIdx) => (
+                          <div key={aIdx} className="space-y-1">
+                            <p className="text-xs font-mono text-emerald-400/70 uppercase tracking-wider">
+                              {a.category}
+                            </p>
+                            <p className="text-sm text-zinc-400 leading-relaxed pl-3 border-l border-zinc-800">
+                              {a.description}
+                            </p>
+                          </div>
                         ))}
-                      </ul>
+                        {/* Tech stack tags */}
+                        {exp.techStack && (
+                          <div className="pt-2">
+                            <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-2">{t("experience.techStack")}</p>
+                            <div className="flex flex-wrap gap-1">
+                              {exp.techStack.map((tech, tIdx) => (
+                                <Badge key={tIdx} variant="outline" className="border-zinc-800 text-zinc-500 bg-zinc-900/50 text-[10px] font-normal">
+                                  {tech}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </CardContent>
                 </Card>
