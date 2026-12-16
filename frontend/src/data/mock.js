@@ -17,7 +17,6 @@ export const profileData = {
     { title: "Azure Fundamentals", issuer: "Microsoft Certified", year: "2022", icon: "Cloud", link: "https://www.credly.com/badges/1b7a1034-0c13-4954-85c3-e29c89a3b7db" },
     { title: "RESTful API & GraphQL with ASP.NET Core", issuer: "Pluralsight Specialization", year: "2021", icon: "Code2", link: "https://github.com/wills1994/building-graphql-apis-aspdotnet-core" },
     { title: "Backend & Frontend Degree (Node.js / React.js)", issuer: "Platzi Specialization", year: "2020", icon: "Code2", link: "https://github.com/wills1994/reactjs-videocontent" },
-    { title: "Web Application Development (CFGS)", issuer: "IES Carles Vallbona", year: "2012-2014", icon: "GraduationCap" },
   ],
   skills: {
     "Languages & Frameworks": ["C#", ".NET 10", ".NET Core 6", "ASP.NET Core", "JavaScript", "TypeScript", "Angular 21", "ReactJS", "VueJS", "NodeJS"],
@@ -141,7 +140,9 @@ export const profileData = {
       techStack: ["C#", "ASP.NET MVC3", "WCF", "SOAP", "MSMQ", "SQL Server", "Orchestrator", "SharePoint", "JIRA"],
     },
   ],
-  education: [],
+  education: [
+    { degree: "Web Application Development (CFGS)", institution: "IES Carles Vallbona", period: "2012-2014" },
+  ],
   languages: [
     { name: "Catalan", level: "Full Professional" },
     { name: "English", level: "Professional Working" },
