@@ -83,6 +83,14 @@ describe("Links", () => {
     expect(experienceText).not.toMatch(/SERUNION|APPLUS AUTOMOTIVE|GRUPO ICA/);
   });
 
+  test("contact section omits duplicated email and location details", async () => {
+    const container = await renderApp("/en");
+    const contactText = container.querySelector("#contact").textContent;
+
+    expect(contactText).not.toContain(profileData.email);
+    expect(contactText).not.toContain(profileData.location);
+  });
+
   test("footer shows the 2027 copyright", async () => {
     const container = await renderApp("/en");
     expect(container.querySelector("footer").textContent).toContain(

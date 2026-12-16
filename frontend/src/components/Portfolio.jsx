@@ -587,27 +587,6 @@ const ContactSection = () => {
             <Card className="bg-[#111113] border-zinc-800/60">
               <CardContent className="p-6 space-y-5">
                 <a
-                  href={`mailto:${profileData.email}`}
-                  className="flex items-center gap-4 group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
-                    <Mail size={18} className="text-emerald-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-zinc-500 uppercase tracking-wider">
-                      {t("contact.email")}
-                    </p>
-                    <p className="text-zinc-300 text-sm group-hover:text-emerald-400 transition-colors">
-                      {profileData.email}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    size={14}
-                    className="ml-auto text-zinc-600 group-hover:text-emerald-400 transition-colors"
-                  />
-                </a>
-                <Separator className="bg-zinc-800" />
-                <a
                   href={profileData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
