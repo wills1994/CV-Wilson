@@ -359,19 +359,27 @@ const CertificationsSection = () => {
       <div className="grid sm:grid-cols-2 gap-5">
         {profileData.certifications.map((cert, idx) => {
           const Icon = certIcons[cert.icon] || Award;
+          const Wrapper = cert.link ? "a" : "div";
+          const wrapperProps = cert.link ? { href: cert.link, target: "_blank", rel: "noopener noreferrer" } : {};
           return (
             <Card
               key={idx}
-              className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-all duration-300 group"
+              className={`bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-all duration-300 group ${cert.link ? "cursor-pointer" : ""}`}
             >
-              <CardContent className="p-5 text-center space-y-3">
+              <Wrapper {...wrapperProps}>
+              <CardContent className="p-5 text-center space-y-3 relative">
+                {cert.link && (
+                  <ArrowUpRight size={14} className="absolute top-3 right-3 text-zinc-700 group-hover:text-emerald-400 transition-colors" />
+                )}
                 <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 group-hover:scale-105 transition-all duration-300">
                   <Icon size={22} className="text-emerald-400" />
                 </div>
                 <p className="text-sm text-zinc-300 font-medium leading-snug">
                   {cert.title}
                 </p>
+                <p className="text-xs text-zinc-500">{cert.issuer} &middot; {cert.year}</p>
               </CardContent>
+              </Wrapper>
             </Card>
           );
         })}

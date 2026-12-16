@@ -13,10 +13,10 @@ export const profileData = {
   yearsExperience: 10,
   projectsDelivered: 25,
   certifications: [
-    { title: "Introduction to Artificial Intelligence", issuer: "Microsoft Certified", year: "2024", icon: "Brain" },
-    { title: "Azure Fundamentals", issuer: "Microsoft Certified", year: "2022", icon: "Cloud" },
-    { title: "RESTful API & GraphQL with ASP.NET Core", issuer: "Pluralsight Specialization", year: "2021", icon: "Code2" },
-    { title: "Backend & Frontend Degree (Node.js / React.js)", issuer: "Platzi Specialization", year: "2020", icon: "Code2" },
+    { title: "Introduction to Artificial Intelligence", issuer: "Microsoft Certified", year: "2024", icon: "Brain", link: "https://www.linkedin.com/learning/certificates/98785a54d95de038280d2849e3d31ccf2a4ba95892404f3fe24c60c07d421693" },
+    { title: "Azure Fundamentals", issuer: "Microsoft Certified", year: "2022", icon: "Cloud", link: "https://www.credly.com/badges/1b7a1034-0c13-4954-85c3-e29c89a3b7db" },
+    { title: "RESTful API & GraphQL with ASP.NET Core", issuer: "Pluralsight Specialization", year: "2021", icon: "Code2", link: "https://github.com/wills1994/building-graphql-apis-aspdotnet-core" },
+    { title: "Backend & Frontend Degree (Node.js / React.js)", issuer: "Platzi Specialization", year: "2020", icon: "Code2", link: "https://github.com/wills1994/reactjs-videocontent" },
     { title: "Web Application Development (CFGS)", issuer: "IES Carles Vallbona", year: "2012-2014", icon: "GraduationCap" },
   ],
   skills: {
