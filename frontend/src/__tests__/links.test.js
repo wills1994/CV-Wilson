@@ -1,0 +1,81 @@
+/* eslint-env jest */
+import { setup, cleanup, renderApp } from "../test-utils";
+import { profileData } from "../data/mock";
+
+beforeEach(setup);
+afterEach(cleanup);
+
+const SECTION_IDS = ["hero", "skills", "experience", "certifications", "contact"];
+
+describe("Links", () => {
+  test("every anchor has a valid, non-empty target", async () => {
+    const container = await renderApp("/en");
+    const links = [...container.querySelectorAll("a[href]")];
+
+    expect(links.length).toBeGreaterThan(0);
+
+    for (const link of links) {
+      const href = link.getAttribute("href");
+      expect(href).toBeTruthy();
+      expect(href).not.toMatch(/undefined|null|javascript:/i);
+
+      if (href.startsWith("mailto:")) {
+        expect(href).toMatch(/^mailto:[^\s@]+@[^\s@]+\.[a-z]{2,}$/i);
+      } else if (href.startsWith("#")) {
+        expect(container.querySelector(href)).not.toBeNull();
+      } else {
+        const url = new URL(href);
+        expect(["http:", "https:"]).toContain(url.protocol);
+        expect(url.hostname).toBeTruthy();
+        expect(link.getAttribute("target")).toBe("_blank");
+        expect(link.getAttribute("rel")).toContain("noopener");
+        expect(link.getAttribute("rel")).toContain("noreferrer");
+      }
+    }
+  });
+
+  test("contact, social and certification links are present", async () => {
+    const container = await renderApp("/en");
+    const hrefs = [...container.querySelectorAll("a[href]")].map((link) =>
+      link.getAttribute("href")
+    );
+
+    expect(profileData.email).toBe("wilsonpinto1994@gmail.com");
+    expect(profileData.certifications.length).toBeGreaterThan(0);
+    profileData.certifications.forEach((cert) => {
+      expect(cert.link).toMatch(/^https:\/\//);
+    });
+
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        `mailto:${profileData.email}`,
+        profileData.linkedin,
+        profileData.github,
+        ...profileData.certifications.map((cert) => cert.link),
+      ])
+    );
+  });
+
+  test("all internal sections and images exist", async () => {
+    const container = await renderApp("/en");
+
+    SECTION_IDS.forEach((sectionId) => {
+      expect(container.querySelector(`#${sectionId}`)).not.toBeNull();
+    });
+
+    const images = [...container.querySelectorAll("img")];
+    expect(images.length).toBeGreaterThan(0);
+    images.forEach((image) => {
+      expect(image.getAttribute("src")).toBeTruthy();
+      expect(image.getAttribute("alt")).toBeTruthy();
+      expect(() => new URL(image.getAttribute("src"))).not.toThrow();
+    });
+  });
+
+  test("footer shows the 2027 copyright", async () => {
+    const container = await renderApp("/en");
+    expect(container.querySelector("footer").textContent).toContain(
+      "© 2027 Wilson Pinto Dsouza."
+    );
+  });
+});

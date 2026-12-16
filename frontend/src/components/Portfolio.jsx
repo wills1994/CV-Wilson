@@ -64,7 +64,7 @@ const WEB3FORMS_ACCESS_KEY = (
    ABOUT SECTION
    ============================ */
 const AboutSection = () => (
-  <section id="about" className="py-24">
+  <section id="about" className="py-16">
     <div className="max-w-6xl mx-auto px-6">
       <SectionHeading
         label="About"
@@ -125,7 +125,7 @@ const AboutSection = () => (
 const SkillsSection = () => {
   const { t } = useLanguage();
   return (
-  <section id="skills" className="py-24 bg-[#0c0c0e]">
+  <section id="skills" className="pt-16 pb-4 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
       <SectionHeading
         label={t("skills.label")}
@@ -219,7 +219,7 @@ const ExperienceSection = () => {
     setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
 
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="pt-6 pb-4">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           label={t("experience.label")}
@@ -354,7 +354,7 @@ const ExperienceSection = () => {
 const CertificationsSection = () => {
   const { t } = useLanguage();
   return (
-  <section id="certifications" className="py-24 bg-[#0c0c0e]">
+  <section id="certifications" className="pt-6 pb-4 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
       <SectionHeading
         label={t("credentials.label")}
@@ -498,7 +498,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#0c0c0e]">
+    <section id="contact" className="pt-6 pb-16 bg-[#0c0c0e]">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           label={t("contact.label")}
@@ -668,7 +668,7 @@ const Footer = () => {
   <footer className="border-t border-zinc-800/60 py-8">
     <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p className="text-xs text-zinc-600">
-        &copy; {new Date().getFullYear()} Wilson Pinto Dsouza. {t("footer.rights")}
+        &copy; 2027 Wilson Pinto Dsouza. {t("footer.rights")}
       </p>
       <div className="flex gap-4">
         <a
