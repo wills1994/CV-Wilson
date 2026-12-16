@@ -263,7 +263,7 @@ const ExperienceSection = () => {
                         </p>
                         {exp.client && (
                           <p className="text-zinc-500 text-xs">
-                            Client: {exp.client}
+                            {t("experience.client")}: {exp.client}
                           </p>
                         )}
                       </div>

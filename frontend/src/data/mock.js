@@ -72,7 +72,7 @@ export const profileData = {
       techStack: ["C#", "ASP.NET Core", "Swagger", "Vue.js 2.0", "TypeScript", "Vuetify", "SQL Server 2019"],
     },
     {
-      role: "FullStack Web Developer (Freelancer)",
+      role: "FullStack Web Developer",
       company: "Freelancer",
       client: "Nutrimat - Ortomolecular Nutrition",
       location: "Caldes de Montbui, Spain",
@@ -87,7 +87,7 @@ export const profileData = {
     },
     {
       role: "FullStack .NET Developer",
-      company: "SERUNION S.A / INDRA",
+      company: "Serunion S.A. / Indra",
       location: "Barcelona, Spain",
       period: "January 2019 - October 2019",
       current: false,
@@ -99,7 +99,7 @@ export const profileData = {
     },
     {
       role: "FullStack .NET Developer",
-      company: "APPLUS AUTOMOTIVE / GRUPO ICA",
+      company: "Applus Automotive / Grupo ICA",
       location: "Bellaterra, Spain",
       period: "October 2017 - August 2018",
       current: false,

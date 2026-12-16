@@ -72,6 +72,17 @@ describe("Links", () => {
     });
   });
 
+  test("experience entries use consistent role and company formatting", async () => {
+    const container = await renderApp("/en");
+    const experienceText = container.querySelector("#experience").textContent;
+
+    expect(experienceText).toContain("FullStack Web Developer");
+    expect(experienceText).not.toContain("(Freelancer)");
+    expect(experienceText).toContain("Serunion S.A. / Indra");
+    expect(experienceText).toContain("Applus Automotive / Grupo ICA");
+    expect(experienceText).not.toMatch(/SERUNION|APPLUS AUTOMOTIVE|GRUPO ICA/);
+  });
+
   test("footer shows the 2027 copyright", async () => {
     const container = await renderApp("/en");
     expect(container.querySelector("footer").textContent).toContain(

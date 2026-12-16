@@ -31,6 +31,7 @@ const translations = {
       showDetails: "Show details",
       hideDetails: "Hide details",
       techStack: "Tech Stack",
+      client: "Client",
     },
     credentials: {
       label: "Credentials",
@@ -188,6 +189,7 @@ const translations = {
       showDetails: "Mostrar detalles",
       hideDetails: "Ocultar detalles",
       techStack: "Stack T\u00e9cnico",
+      client: "Cliente",
     },
     credentials: {
       label: "Credenciales",
@@ -269,13 +271,13 @@ const translations = {
         ],
       },
       2: {
-        project: "Aplicaci\u00f3n web para la gesti\u00f3n interna de correos electr\u00f3nicos (Cliente: ReCam L\u00e1ser).",
+        project: "Aplicaci\u00f3n web para la gesti\u00f3n interna de correos electr\u00f3nicos.",
         achievements: [
           { category: "Gesti\u00f3n interna de correos (ReCam L\u00e1ser)", description: "Implement\u00e9 APIs en ASP.NET Core (con Swagger) integradas con ERP y SQL Server 2019, junto a un frontend SPA en Vue.js 2 / TypeScript / Vuetify, automatizando la gesti\u00f3n interna de correos." },
         ],
       },
       3: {
-        project: "Plataforma web de gesti\u00f3n de historias cl\u00ednicas. [Cliente: Nutrimat - Nutrici\u00f3n Ortomolecular]",
+        project: "Plataforma web de gesti\u00f3n de historias cl\u00ednicas.",
         achievements: [
           { category: "Arquitectura full-stack y SPA", description: "Constru\u00ed la plataforma de historias cl\u00ednicas de extremo a extremo con ReactJS (ES7), Redux, Material-UI y React Router en el frontend y Node.js / Express.js en el backend, con APIs RESTful, autenticaci\u00f3n y pipelines optimizados con Webpack y Babel." },
           { category: "Servicios cloud y datos", description: "Integr\u00e9 Firebase (Cloud Firestore, Authentication, Storage y Cloud Functions con triggers) y habilit\u00e9 la importaci\u00f3n y exportaci\u00f3n de datos sobre Google Cloud Storage." },
@@ -345,6 +347,7 @@ const translations = {
       showDetails: "Veure detalls",
       hideDetails: "Amagar detalls",
       techStack: "Stack tècnic",
+      client: "Client",
     },
     credentials: {
       label: "Credencials",
@@ -426,13 +429,13 @@ const translations = {
         ],
       },
       2: {
-        project: "Aplicació web per a la gestió interna de correus electrònics (Client: ReCam Láser).",
+        project: "Aplicació web per a la gestió interna de correus electrònics.",
         achievements: [
           { category: "Gestió interna de correus (ReCam Láser)", description: "Vaig desenvolupar APIs en ASP.NET Core (amb Swagger) integrades amb l'ERP i SQL Server 2019, juntament amb un frontend SPA en Vue.js 2 / TypeScript / Vuetify, automatitzant així la gestió interna del correu." },
         ],
       },
       3: {
-        project: "Plataforma web de gestió d'històries clíniques. [Client: Nutrimat - Nutrició Ortomolecular]",
+        project: "Plataforma web de gestió d'històries clíniques.",
         achievements: [
           { category: "Arquitectura full-stack i SPA", description: "Vaig crear íntegrament la plataforma d'històries clíniques amb ReactJS (ES7), Redux, Material-UI i React Router al frontend, i Node.js / Express.js al backend, amb APIs RESTful, autenticació i pipelines de compilació optimitzats amb Webpack i Babel." },
           { category: "Serveis cloud i dades", description: "Vaig integrar Firebase (Cloud Firestore, Authentication, Storage i Cloud Functions amb triggers) i vaig implementar la importació i exportació de dades a Google Cloud Storage." },
