@@ -84,4 +84,41 @@ describe("Language selection", () => {
     expect(window.location.pathname).toBe("/es");
     expect(headingText(container, "skills")).toBe("Experiencia Técnica");
   });
+
+  test.each([
+    [
+      "/en",
+      ["Catalan", "English", "Spanish", "Hindi", "Konkani"],
+      "Full Professional",
+      "Native or Bilingual",
+    ],
+    [
+      "/es",
+      ["Catalán", "Inglés", "Español", "Hindi", "Konkani"],
+      "Competencia profesional completa",
+      "Nativo o bilingüe",
+    ],
+    [
+      "/ca",
+      ["Català", "Anglès", "Espanyol", "Hindi", "Konkani"],
+      "Competència professional plena",
+      "Nadiu o bilingüe",
+    ],
+  ])(
+    "localizes language names and levels on %s",
+    async (path, names, fullLevel, nativeLevel) => {
+      const container = await renderApp(path);
+      const credentialsText = container.querySelector("#certifications").textContent;
+
+      names.forEach((name) => expect(credentialsText).toContain(name));
+      expect(credentialsText).toContain(fullLevel);
+      expect(credentialsText).toContain(nativeLevel);
+
+      if (path !== "/en") {
+        ["Catalan", "English", "Spanish"].forEach((name) =>
+          expect(credentialsText).not.toContain(name)
+        );
+      }
+    }
+  );
 });

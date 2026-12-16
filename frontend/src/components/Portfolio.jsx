@@ -353,6 +353,8 @@ const ExperienceSection = () => {
    ============================ */
 const CertificationsSection = () => {
   const { t } = useLanguage();
+  const languageNames = t("languageNames") || {};
+  const proficiencyLevels = t("proficiencyLevels") || {};
   return (
   <section id="certifications" className="pt-6 pb-4 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
@@ -431,10 +433,12 @@ const CertificationsSection = () => {
                   <Globe size={17} className="text-emerald-400" />
                 </div>
                 <h3 className="text-sm font-semibold text-white">
-                  {lang.name}
+                  {languageNames[lang.name] || lang.name}
                 </h3>
               </div>
-              <p className="text-xs text-zinc-500">{lang.level}</p>
+              <p className="text-xs text-zinc-500">
+                {proficiencyLevels[lang.level] || lang.level}
+              </p>
               <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-emerald-500/60 rounded-full transition-all duration-700"

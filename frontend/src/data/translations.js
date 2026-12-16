@@ -81,6 +81,18 @@ const translations = {
       "AI & Development": "AI & Development",
     },
     locations: { "Remote": "Remote" },
+    languageNames: {
+      Catalan: "Catalan",
+      English: "English",
+      Hindi: "Hindi",
+      Spanish: "Spanish",
+      Konkani: "Konkani",
+    },
+    proficiencyLevels: {
+      "Native or Bilingual": "Native or Bilingual",
+      "Full Professional": "Full Professional",
+      "Professional Working": "Professional Working",
+    },
     roles: {
       0: {
         project: "Wolters Kluwer OneID (AAA Service) - Centralized IAM and Single Sign-On (SSO) authentication platform for Wolters Kluwer Europe. Manages permissions, licenses, and external OIDC Client ID / Scope token issuance for platform APIs via a centralized Entity Graph (SQL Server & Azure AD B2C), supporting MFA, non-federated identities, partner SSO federations, and Scandinavian BankID integrations.",
@@ -226,6 +238,18 @@ const translations = {
       "AI & Development": "IA & Desarrollo",
     },
     locations: { "Remote": "En remoto" },
+    languageNames: {
+      Catalan: "Catalán",
+      English: "Inglés",
+      Hindi: "Hindi",
+      Spanish: "Español",
+      Konkani: "Konkani",
+    },
+    proficiencyLevels: {
+      "Native or Bilingual": "Nativo o bilingüe",
+      "Full Professional": "Competencia profesional completa",
+      "Professional Working": "Competencia profesional",
+    },
     roles: {
       0: {
         project: "Wolters Kluwer OneID (Servicio AAA) - Plataforma centralizada de IAM y autenticaci\u00f3n Single Sign-On (SSO) para Wolters Kluwer Europa. Gestiona permisos, licencias y emisi\u00f3n de tokens Client ID / Scope OIDC para las APIs de la plataforma mediante un Grafo de Entidades centralizado (SQL Server y Azure AD B2C), con soporte MFA, identidades no federadas, federaciones SSO de socios e integraciones con BankID escandinavo.",
@@ -371,6 +395,18 @@ const translations = {
       "AI & Development": "IA i desenvolupament",
     },
     locations: { "Remote": "En remot" },
+    languageNames: {
+      Catalan: "Català",
+      English: "Anglès",
+      Hindi: "Hindi",
+      Spanish: "Espanyol",
+      Konkani: "Konkani",
+    },
+    proficiencyLevels: {
+      "Native or Bilingual": "Nadiu o bilingüe",
+      "Full Professional": "Competència professional plena",
+      "Professional Working": "Competència professional",
+    },
     roles: {
       0: {
         project: "Wolters Kluwer OneID (servei AAA): plataforma centralitzada d'IAM i autenticació Single Sign-On (SSO) per a Wolters Kluwer Europa. Gestiona permisos, llicències i l'emissió de tokens Client ID / Scope OIDC per a les APIs de la plataforma mitjançant un graf d'entitats centralitzat (SQL Server i Azure AD B2C), amb suport per a MFA, identitats no federades, federacions SSO de socis i integracions amb el BankID escandinau.",
