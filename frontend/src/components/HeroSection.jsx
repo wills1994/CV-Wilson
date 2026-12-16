@@ -109,7 +109,7 @@ const HeroSection = () => {
                 <p className="font-mono text-xs text-zinc-500">
                   <span className="text-emerald-400">const</span>{" "}
                   <span className="text-white">role</span> ={" "}
-                  <span className="text-amber-400">"Security Champion"</span>;
+                  <span className="text-amber-400">"Full-Stack .NET Developer"</span>;
                 </p>
               </div>
             </div>
