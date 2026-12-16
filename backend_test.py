@@ -4,14 +4,18 @@ Backend API Testing Script for Wilson Dsouza Portfolio Website
 Tests all backend endpoints to verify functionality.
 """
 
+import os
 import requests
 import json
 import sys
 from datetime import datetime
 from typing import Dict, Any
 
-# Backend URL from frontend environment
-BACKEND_URL = "https://dotnet-dev-wilson.preview.emergentagent.com"
+# Backend URL can be overridden via environment variable
+BACKEND_URL = os.environ.get(
+    "BACKEND_URL", "https://dotnet-dev-wilson.preview.emergentagent.com"
+).rstrip("/")
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "").strip()
 
 def log_test(test_name: str, success: bool, details: str = ""):
     """Log test results with timestamp"""
@@ -90,6 +94,13 @@ def test_contact_post_invalid() -> bool:
         {"data": {}, "description": "Empty object"},
         {"data": {"name": "Test"}, "description": "Missing message"},
         {"data": {"message": "test"}, "description": "Missing name"},
+        {"data": {"name": "   ", "message": "Long enough message"}, "description": "Whitespace name"},
+        {"data": {"name": "Test", "message": "short"}, "description": "Too short message"},
+        {"data": {"name": "Test", "message": "x" * 2001}, "description": "Too long message"},
+        {
+            "data": {"name": "Test", "message": "Long enough message", "extra": "nope"},
+            "description": "Unexpected field",
+        },
     ]
     
     all_passed = True
@@ -117,20 +128,34 @@ def test_contact_post_invalid() -> bool:
     return all_passed
 
 def test_contact_get(expected_contact: Dict[str, Any] = None) -> bool:
-    """Test GET /api/contact endpoint"""
+    """Test GET /api/contact endpoint (admin-only, disabled unless ADMIN_TOKEN is set)"""
     try:
-        response = requests.get(f"{BACKEND_URL}/api/contact", timeout=10)
-        
+        if not ADMIN_TOKEN:
+            response = requests.get(f"{BACKEND_URL}/api/contact", timeout=10)
+            if response.status_code == 404:
+                log_test("GET Contacts Protected", True, "Public access disabled as expected")
+                return True
+            log_test(
+                "GET Contacts Protected",
+                False,
+                f"Expected 404 without admin token but got {response.status_code}",
+            )
+            return False
+
+        response = requests.get(
+            f"{BACKEND_URL}/api/contact",
+            headers={"X-Admin-Token": ADMIN_TOKEN},
+            timeout=10,
+        )
+
         if response.status_code == 200:
             data = response.json()
-            
             if not isinstance(data, list):
                 log_test("GET Contacts", False, f"Expected array but got: {type(data)}")
                 return False
-            
+
             log_test("GET Contacts", True, f"Retrieved {len(data)} contacts")
-            
-            # If we have an expected contact, verify it exists
+
             if expected_contact and expected_contact.get("id"):
                 contact_found = any(contact.get("id") == expected_contact["id"] for contact in data)
                 if contact_found:
@@ -138,12 +163,12 @@ def test_contact_get(expected_contact: Dict[str, Any] = None) -> bool:
                 else:
                     log_test("GET Contacts - Verify Submitted Contact", False, "Previously submitted contact not found")
                     return False
-            
+
             return True
-        else:
-            log_test("GET Contacts", False, f"Status {response.status_code}: {response.text}")
-            return False
-            
+
+        log_test("GET Contacts", False, f"Status {response.status_code}: {response.text}")
+        return False
+
     except Exception as e:
         log_test("GET Contacts", False, f"Request error: {str(e)}")
         return False

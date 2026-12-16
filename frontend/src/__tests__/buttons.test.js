@@ -135,7 +135,57 @@ describe("Buttons", () => {
       message: "Hello from the test suite",
       from_name: "Portfolio Contact Form",
       subject: "Portfolio Contact: Test User",
+      botcheck: "",
     });
+    expect(container.querySelector("#contact").textContent).toContain(
+      "Message sent!"
+    );
+  });
+
+  test("contact form trims input and rejects invalid lengths before sending", async () => {
+    const form = container.querySelector("#contact form");
+    const nameInput = form.querySelector('input[name="name"]');
+    const messageInput = form.querySelector('textarea[name="message"]');
+
+    await setFieldValue(nameInput, "   ");
+    await setFieldValue(messageInput, "short");
+    await click(findButton(container, "Send Message"));
+    await flushAsync();
+
+    expect(global.fetch).not.toHaveBeenCalled();
+    expect(nameInput.getAttribute("aria-invalid")).toBe("true");
+    expect(messageInput.getAttribute("aria-invalid")).toBe("true");
+    const contactText = container.querySelector("#contact").textContent;
+    expect(contactText).toContain(
+      "Please enter a name between 2 and 80 characters."
+    );
+    expect(contactText).toContain(
+      "Please enter a message between 10 and 2000 characters."
+    );
+
+    await setFieldValue(nameInput, "a".repeat(81));
+    await setFieldValue(messageInput, "b".repeat(2001));
+    await click(findButton(container, "Send Message"));
+    await flushAsync();
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  test("contact form drops honeypot submissions without calling Web3Forms", async () => {
+    const form = container.querySelector("#contact form");
+    const botcheck = form.querySelector('input[name="botcheck"]');
+    expect(botcheck).toBeTruthy();
+
+    await click(botcheck);
+    expect(botcheck.checked).toBe(true);
+    await setFieldValue(form.querySelector('input[name="name"]'), "Bot User");
+    await setFieldValue(
+      form.querySelector("textarea[name='message']"),
+      "This message was submitted by a bot."
+    );
+    await click(findButton(container, "Send Message"));
+    await flushAsync();
+
+    expect(global.fetch).not.toHaveBeenCalled();
     expect(container.querySelector("#contact").textContent).toContain(
       "Message sent!"
     );

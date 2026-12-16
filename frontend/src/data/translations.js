@@ -34,7 +34,7 @@ const translations = {
       client: "Client",
     },
     credentials: {
-      label: "Credentials",
+      label: "Certifications",
       title: "Certifications, Education & Languages",
       subtitle: "Professional credentials, academic background, and language proficiency",
       certifications: "Certifications",
@@ -48,7 +48,6 @@ const translations = {
       email: "Email",
       linkedin: "LinkedIn",
       github: "GitHub",
-      location: "Location",
       name: "Name",
       message: "Message",
       namePlaceholder: "Your name",
@@ -58,6 +57,8 @@ const translations = {
       sent: "Message sent!",
       sentSub: "Thanks for reaching out. I'll get back to you soon.",
       error: "Failed to send message. Please try again or email directly.",
+      validationName: "Please enter a name between 2 and 80 characters.",
+      validationMessage: "Please enter a message between 10 and 2000 characters.",
     },
     footer: {
       rights: "All rights reserved.",
@@ -192,7 +193,7 @@ const translations = {
       client: "Cliente",
     },
     credentials: {
-      label: "Credenciales",
+      label: "Certificaciones",
       title: "Certificaciones, Educaci\u00f3n e Idiomas",
       subtitle: "Credenciales profesionales, formaci\u00f3n acad\u00e9mica y competencia ling\u00fc\u00edstica",
       certifications: "Certificaciones",
@@ -206,7 +207,6 @@ const translations = {
       email: "Correo",
       linkedin: "LinkedIn",
       github: "GitHub",
-      location: "Ubicaci\u00f3n",
       name: "Nombre",
       message: "Mensaje",
       namePlaceholder: "Tu nombre",
@@ -216,6 +216,8 @@ const translations = {
       sent: "\u00a1Mensaje enviado!",
       sentSub: "Gracias por contactar. Te responder\u00e9 pronto.",
       error: "Error al enviar. Int\u00e9ntalo de nuevo o escr\u00edbeme directamente.",
+      validationName: "Introduce un nombre de entre 2 y 80 caracteres.",
+      validationMessage: "Escribe un mensaje de entre 10 y 2000 caracteres.",
     },
     footer: {
       rights: "Todos los derechos reservados.",
@@ -350,7 +352,7 @@ const translations = {
       client: "Client",
     },
     credentials: {
-      label: "Credencials",
+      label: "Certificacions",
       title: "Certificacions, educació i idiomes",
       subtitle: "Credencials professionals, formació acadèmica i nivell d'idiomes",
       certifications: "Certificacions",
@@ -364,7 +366,6 @@ const translations = {
       email: "Correu",
       linkedin: "LinkedIn",
       github: "GitHub",
-      location: "Ubicació",
       name: "Nom",
       message: "Missatge",
       namePlaceholder: "El teu nom",
@@ -374,6 +375,8 @@ const translations = {
       sent: "Missatge enviat!",
       sentSub: "Gràcies per posar-te en contacte. Et respondré aviat.",
       error: "No s'ha pogut enviar el missatge. Torna-ho a provar o escriu-me directament.",
+      validationName: "Introdueix un nom d'entre 2 i 80 car?cters.",
+      validationMessage: "Escriu un missatge d'entre 10 i 2000 car?cters.",
     },
     footer: {
       rights: "Tots els drets reservats.",

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import {
   Shield,
@@ -59,6 +59,30 @@ const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_ACCESS_KEY = (
   process.env.REACT_APP_WEB3FORMS_ACCESS_KEY || "6ff195a2-7fa3-4699-8434-ab97173fa068"
 ).trim();
+const CONTACT_LIMITS = { nameMin: 2, nameMax: 80, messageMin: 10, messageMax: 2000 };
+const CONTACT_REQUEST_TIMEOUT_MS = 12000;
+const EMPTY_CONTACT_FORM = { name: "", message: "", botcheck: false };
+const DISALLOWED_NAME_CHARS = /[\u0000-\u001f\u007f]/;
+const DISALLOWED_MESSAGE_CHARS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+
+const validateContactForm = ({ name, message }) => {
+  const errors = {};
+  if (
+    name.length < CONTACT_LIMITS.nameMin ||
+    name.length > CONTACT_LIMITS.nameMax ||
+    DISALLOWED_NAME_CHARS.test(name)
+  ) {
+    errors.name = "contact.validationName";
+  }
+  if (
+    message.length < CONTACT_LIMITS.messageMin ||
+    message.length > CONTACT_LIMITS.messageMax ||
+    DISALLOWED_MESSAGE_CHARS.test(message)
+  ) {
+    errors.message = "contact.validationMessage";
+  }
+  return errors;
+};
 
 /* ============================
    ABOUT SECTION
@@ -458,19 +482,60 @@ const CertificationsSection = () => {
    CONTACT SECTION
    ============================ */
 const ContactSection = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_CONTACT_FORM);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
+  const successTimerRef = useRef(null);
   const { t } = useLanguage();
+
+  useEffect(
+    () => () => {
+      if (successTimerRef.current) clearTimeout(successTimerRef.current);
+    },
+    []
+  );
+
+  const showSuccess = () => {
+    setSubmitted(true);
+    if (successTimerRef.current) clearTimeout(successTimerRef.current);
+    successTimerRef.current = setTimeout(() => setSubmitted(false), 4000);
+  };
+
+  const handleChange = (field) => (e) => {
+    const value = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (field === "name" || field === "message") {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+    setError(false);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSending(true);
+    if (sending) return;
+
     setError(false);
+    const name = formData.name.trim();
+    const message = formData.message.trim();
+    const validationErrors = validateContactForm({ name, message });
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      return;
+    }
+    setFieldErrors({});
+
+    // Honeypot field filled: silently drop bot submissions without calling Web3Forms.
+    if (formData.botcheck) {
+      setFormData(EMPTY_CONTACT_FORM);
+      showSuccess();
+      return;
+    }
+
+    setSending(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), CONTACT_REQUEST_TIMEOUT_MS);
     try {
       // Web3Forms delivers directly to the inbox tied to the access key.
       const response = await fetch(WEB3FORMS_ENDPOINT, {
@@ -479,24 +544,31 @@ const ContactSection = () => {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        signal: controller.signal,
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          name: formData.name,
-          message: formData.message,
+          name,
+          message,
           from_name: "Portfolio Contact Form",
-          subject: `Portfolio Contact: ${formData.name}`,
+          subject: `Portfolio Contact: ${name.replace(/[\r\n]+/g, " ")}`,
+          botcheck: "",
         }),
       });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) {
-        throw new Error(result.message || "Web3Forms submission failed");
+      let result = null;
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
       }
-      setSubmitted(true);
-      setFormData({ name: "", message: "" });
-      setTimeout(() => setSubmitted(false), 4000);
+      if (!response.ok || result?.success !== true) {
+        throw new Error("Web3Forms submission failed");
+      }
+      setFormData(EMPTY_CONTACT_FORM);
+      showSuccess();
     } catch {
       setError(true);
     } finally {
+      clearTimeout(timeoutId);
       setSending(false);
     }
   };
@@ -580,20 +652,6 @@ const ContactSection = () => {
                     className="ml-auto text-zinc-600 group-hover:text-emerald-400 transition-colors"
                   />
                 </a>
-                <Separator className="bg-zinc-800" />
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                    <MapPin size={18} className="text-emerald-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-zinc-500 uppercase tracking-wider">
-                      {t("contact.location")}
-                    </p>
-                    <p className="text-zinc-300 text-sm">
-                      {profileData.location}
-                    </p>
-                  </div>
-                </div>
               </CardContent>
             </Card>
           </div>
@@ -612,36 +670,81 @@ const ContactSection = () => {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs text-zinc-500 uppercase tracking-wider">
-                      {t("contact.name")}
-                    </label>
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-botcheck">Leave this field empty</label>
                     <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-colors"
-                      placeholder={t("contact.namePlaceholder")}
+                      id="contact-botcheck"
+                      name="botcheck"
+                      type="checkbox"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      checked={formData.botcheck}
+                      onChange={handleChange("botcheck")}
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs text-zinc-500 uppercase tracking-wider">
+                    <label
+                      htmlFor="contact-name"
+                      className="text-xs text-zinc-500 uppercase tracking-wider"
+                    >
+                      {t("contact.name")}
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      minLength={CONTACT_LIMITS.nameMin}
+                      maxLength={CONTACT_LIMITS.nameMax}
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={handleChange("name")}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
+                      className={`w-full bg-zinc-900/50 border rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:ring-1 transition-colors ${
+                        fieldErrors.name
+                          ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/20"
+                          : "border-zinc-800 focus:border-emerald-500/50 focus:ring-emerald-500/20"
+                      }`}
+                      placeholder={t("contact.namePlaceholder")}
+                    />
+                    {fieldErrors.name && (
+                      <p id="contact-name-error" role="alert" className="text-red-400 text-xs">
+                        {t(fieldErrors.name)}
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-xs text-zinc-500 uppercase tracking-wider"
+                    >
                       {t("contact.message")}
                     </label>
                     <textarea
+                      id="contact-message"
+                      name="message"
                       required
                       rows={4}
+                      minLength={CONTACT_LIMITS.messageMin}
+                      maxLength={CONTACT_LIMITS.messageMax}
                       value={formData.message}
-                      onChange={(e) =>
-                        setFormData({ ...formData, message: e.target.value })
-                      }
-                      className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-colors resize-none"
+                      onChange={handleChange("message")}
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
+                      className={`w-full bg-zinc-900/50 border rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:ring-1 transition-colors resize-none ${
+                        fieldErrors.message
+                          ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/20"
+                          : "border-zinc-800 focus:border-emerald-500/50 focus:ring-emerald-500/20"
+                      }`}
                       placeholder={t("contact.messagePlaceholder")}
                     />
+                    {fieldErrors.message && (
+                      <p id="contact-message-error" role="alert" className="text-red-400 text-xs">
+                        {t(fieldErrors.message)}
+                      </p>
+                    )}
                   </div>
                   <Button
                     type="submit"
@@ -651,7 +754,9 @@ const ContactSection = () => {
                     {sending ? t("contact.sending") : t("contact.send")}
                   </Button>
                   {error && (
-                    <p className="text-red-400 text-xs text-center mt-2">{t("contact.error")}</p>
+                    <p role="alert" className="text-red-400 text-xs text-center mt-2">
+                      {t("contact.error")}
+                    </p>
                   )}
                 </form>
               )}

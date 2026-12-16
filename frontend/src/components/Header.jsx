@@ -113,7 +113,7 @@ const Header = () => {
               <button
                 key={link.href}
                 onClick={() => handleNav(link.href)}
-                className="px-3 py-3 text-sm text-zinc-400 hover:text-white transition-colors text-left rounded-md hover:bg-white/5"
+                className="-mx-3 px-3 py-3 text-sm text-zinc-400 hover:text-white transition-colors text-left rounded-md hover:bg-white/5"
               >
                 {link.label}
               </button>
