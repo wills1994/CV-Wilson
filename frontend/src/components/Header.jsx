@@ -36,7 +36,7 @@ const Header = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-4">
         <a
           href="#hero"
           onClick={(e) => {
@@ -96,9 +96,10 @@ const Header = () => {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-zinc-300 hover:text-white transition-colors"
+          className="md:hidden -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -106,8 +107,8 @@ const Header = () => {
 
       {/* Mobile nav */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#09090b]/95 backdrop-blur-md border-b border-[#27272a] animate-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col px-6 py-4 gap-1">
+        <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#09090b]/95 backdrop-blur-md border-b border-[#27272a] animate-in slide-in-from-top-2 duration-200">
+          <nav className="flex flex-col px-4 sm:px-6 py-4 gap-1">
             {navLinks.map((link) => (
               <button
                 key={link.href}
@@ -119,11 +120,11 @@ const Header = () => {
             ))}
             <Button
               onClick={() => handleNav("#contact")}
-              className="mt-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm"
+              className="mt-2 w-full h-10 bg-emerald-600 hover:bg-emerald-500 text-white text-sm"
             >
               {t("nav.getInTouch")}
             </Button>
-            <div className="flex gap-2 mt-2">
+            <div className="flex flex-wrap gap-2 mt-2">
               {Object.entries(langLabels).map(([code, label]) => (
                 <button
                   key={code}
