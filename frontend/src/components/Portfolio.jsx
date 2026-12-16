@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { useLanguage } from "../context/LanguageContext";
 import {
   Shield,
@@ -49,8 +48,13 @@ const certIcons = {
   Code2: Code2,
 };
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const levelBarWidth = {
+  "Native or Bilingual": "100%",
+  "Full Professional": "85%",
+  "Professional Working": "70%",
+};
+
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 // Web3Forms access keys are public/client-side by design; can be overridden via env var.
 const WEB3FORMS_ACCESS_KEY = (
   process.env.REACT_APP_WEB3FORMS_ACCESS_KEY || "6ff195a2-7fa3-4699-8434-ab97173fa068"
@@ -443,42 +447,6 @@ const CertificationsSection = () => {
       </div>
     </div>
   </section>
-);
-
-/* ============================
-   EDUCATION SECTION
-   ============================ */
-const EducationSection = () => (
-  <section id="education" className="py-24">
-    <div className="max-w-6xl mx-auto px-6">
-      <SectionHeading
-        label="Education"
-        title="Academic Background"
-        subtitle="Formal education and training"
-      />
-      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {profileData.education.map((edu, idx) => (
-          <Card
-            key={idx}
-            className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
-          >
-            <CardContent className="p-6 flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
-                <GraduationCap size={20} className="text-emerald-400" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-white font-semibold text-sm">{edu.degree}</h3>
-                <p className="text-emerald-400 text-sm font-mono">
-                  {edu.institution}
-                </p>
-                <p className="text-zinc-500 text-xs font-mono">{edu.period}</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
   );
 };
 
@@ -492,34 +460,38 @@ const ContactSection = () => {
   });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(false);
   const { t } = useLanguage();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    setError("");
+    setError(false);
     try {
-      if (WEB3FORMS_ACCESS_KEY) {
-        // Web3Forms: delivers directly to the inbox tied to the access key (no backend needed)
-        const res = await axios.post("https://api.web3forms.com/submit", {
+      // Web3Forms delivers directly to the inbox tied to the access key.
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           name: formData.name,
           message: formData.message,
           from_name: "Portfolio Contact Form",
           subject: `Portfolio Contact: ${formData.name}`,
-        });
-        if (!res.data || res.data.success !== true) {
-          throw new Error((res.data && res.data.message) || "Web3Forms submission failed");
-        }
-      } else {
-        await axios.post(`${API}/contact`, formData);
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Web3Forms submission failed");
       }
       setSubmitted(true);
       setFormData({ name: "", message: "" });
       setTimeout(() => setSubmitted(false), 4000);
-    } catch (err) {
-      setError("Failed to send message. Please try again or email directly.");
+    } catch {
+      setError(true);
     } finally {
       setSending(false);
     }
@@ -686,53 +658,6 @@ const ContactSection = () => {
     </section>
   );
 };
-
-/* ============================
-   LANGUAGES SECTION
-   ============================ */
-const levelBarWidth = {
-  "Native or Bilingual": "100%",
-  "Full Professional": "85%",
-  "Professional Working": "70%",
-};
-
-const LanguagesSection = () => (
-  <section id="languages" className="py-24">
-    <div className="max-w-6xl mx-auto px-6">
-      <SectionHeading
-        label="Languages"
-        title="Language Proficiency"
-        subtitle="Languages I speak and work with"
-      />
-      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {profileData.languages.map((lang, idx) => (
-          <Card
-            key={idx}
-            className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
-          >
-            <CardContent className="p-5 space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                  <Globe size={17} className="text-emerald-400" />
-                </div>
-                <h3 className="text-sm font-semibold text-white">
-                  {lang.name}
-                </h3>
-              </div>
-              <p className="text-xs text-zinc-500">{lang.level}</p>
-              <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-emerald-500/60 rounded-full transition-all duration-700"
-                  style={{ width: levelBarWidth[lang.level] || "50%" }}
-                />
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
-);
 
 /* ============================
    FOOTER

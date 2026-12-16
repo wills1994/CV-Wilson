@@ -1,5 +1,4 @@
 import React from "react";
-import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
@@ -11,6 +10,8 @@ import {
   ContactSection,
   Footer,
 } from "./components/Portfolio";
+
+const ROUTES = ["/", "/en", "/es", "/ca", "/cat"];
 
 const Portfolio = () => (
   <div className="min-h-screen bg-[#09090b] text-zinc-100">
@@ -31,11 +32,9 @@ function App() {
     <BrowserRouter>
       <LanguageProvider>
         <Routes>
-          <Route path="/" element={<Portfolio />} />
-          <Route path="/en" element={<Portfolio />} />
-          <Route path="/es" element={<Portfolio />} />
-          <Route path="/ca" element={<Portfolio />} />
-          <Route path="/cat" element={<Portfolio />} />
+          {ROUTES.map((path) => (
+            <Route key={path} path={path} element={<Portfolio />} />
+          ))}
         </Routes>
       </LanguageProvider>
     </BrowserRouter>
