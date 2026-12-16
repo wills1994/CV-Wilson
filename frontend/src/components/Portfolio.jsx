@@ -51,6 +51,10 @@ const certIcons = {
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+// Web3Forms access keys are public/client-side by design; can be overridden via env var.
+const WEB3FORMS_ACCESS_KEY = (
+  process.env.REACT_APP_WEB3FORMS_ACCESS_KEY || "6ff195a2-7fa3-4699-8434-ab97173fa068"
+).trim();
 
 /* ============================
    ABOUT SECTION
@@ -496,7 +500,21 @@ const ContactSection = () => {
     setSending(true);
     setError("");
     try {
-      await axios.post(`${API}/contact`, formData);
+      if (WEB3FORMS_ACCESS_KEY) {
+        // Web3Forms: delivers directly to the inbox tied to the access key (no backend needed)
+        const res = await axios.post("https://api.web3forms.com/submit", {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.name,
+          message: formData.message,
+          from_name: "Portfolio Contact Form",
+          subject: `Portfolio Contact: ${formData.name}`,
+        });
+        if (!res.data || res.data.success !== true) {
+          throw new Error((res.data && res.data.message) || "Web3Forms submission failed");
+        }
+      } else {
+        await axios.post(`${API}/contact`, formData);
+      }
       setSubmitted(true);
       setFormData({ name: "", message: "" });
       setTimeout(() => setSubmitted(false), 4000);
