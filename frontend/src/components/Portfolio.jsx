@@ -20,6 +20,7 @@ import {
   ChevronDown,
   ChevronUp,
   Globe,
+  Building2,
 } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Card, CardContent } from "./ui/card";
@@ -235,12 +236,129 @@ const calcDuration = (period, t) => {
   return `${yrs} ${yrs !== 1 ? d("yrs") : d("yr")} ${mos} ${mos !== 1 ? d("mons") : d("mon")}`;
 };
 
+const parsePeriodDate = (value) => {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (trimmed === "Present") return { year: 9999, month: 11, label: trimmed };
+  const [month, year] = trimmed.split(" ");
+  return {
+    year: parseInt(year, 10),
+    month: monthMap[month] ?? 0,
+    label: trimmed,
+  };
+};
+
+const mergePeriods = (periods) => {
+  const parsed = periods
+    .map((period) => {
+      const [startStr, endStr] = period.split(" - ");
+      const start = parsePeriodDate(startStr);
+      const end = parsePeriodDate(endStr);
+      return start && end ? { start, end } : null;
+    })
+    .filter(Boolean);
+  if (!parsed.length) return periods[0] || "";
+  const toIndex = ({ year, month }) => year * 12 + month;
+  const earliest = parsed.reduce((a, b) => (toIndex(a.start) <= toIndex(b.start) ? a : b));
+  const latest = parsed.reduce((a, b) => (toIndex(a.end) >= toIndex(b.end) ? a : b));
+  return `${earliest.start.label} - ${latest.end.label}`;
+};
+
 const ExperienceSection = () => {
   const [expanded, setExpanded] = useState({});
   const { t } = useLanguage();
 
   const toggle = (idx) =>
     setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
+
+  const translateLocation = (location) => {
+    const tLoc = t(`locations.${location}`);
+    return tLoc.startsWith("locations.") ? location : tLoc;
+  };
+
+  const groupedExperience = [];
+  profileData.experience.forEach((exp, idx) => {
+    const lastGroup = groupedExperience[groupedExperience.length - 1];
+    if (lastGroup && lastGroup.company === exp.company) {
+      lastGroup.roles.push({ exp, idx });
+    } else {
+      groupedExperience.push({ company: exp.company, roles: [{ exp, idx }] });
+    }
+  });
+
+  const renderRoleDetails = (exp, idx) => {
+    const tProject = t(`roles.${idx}.project`);
+    const projectText =
+      typeof tProject === "string" && !tProject.startsWith("roles.")
+        ? tProject
+        : exp.project;
+    const tAchievements = t(`roles.${idx}.achievements`);
+    const achievements = Array.isArray(tAchievements)
+      ? tAchievements
+      : exp.achievements;
+
+    return (
+      <>
+        {/* Project description */}
+        {projectText && (
+          <p className="mt-3 text-zinc-400 text-sm leading-relaxed border-l-2 border-emerald-500/30 pl-3">
+            {projectText}
+          </p>
+        )}
+
+        {/* Expandable achievements */}
+        <button
+          onClick={() => toggle(idx)}
+          className="mt-3 flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+          data-testid={`toggle-details-${idx}`}
+        >
+          {expanded[idx] ? (
+            <>
+              <ChevronUp size={14} /> {t("experience.hideDetails")}
+            </>
+          ) : (
+            <>
+              <ChevronDown size={14} /> {t("experience.showDetails")}
+            </>
+          )}
+        </button>
+
+        {expanded[idx] && (
+          <div className="mt-3 space-y-3 animate-in slide-in-from-top-1 duration-200">
+            {achievements.map((a, aIdx) => (
+              <div key={aIdx} className="space-y-1">
+                <p className="text-xs font-mono text-emerald-400/70 uppercase tracking-wider">
+                  {a.category}
+                </p>
+                <p className="text-sm text-zinc-400 leading-relaxed pl-3 border-l border-zinc-800">
+                  {a.description}
+                </p>
+              </div>
+            ))}
+            {/* Tech stack tags */}
+            {exp.techStack && (
+              <div className="pt-2">
+                <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-2">
+                  {t("experience.techStack")}
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {exp.techStack.map((tech, tIdx) => (
+                    <Badge
+                      key={tIdx}
+                      variant="outline"
+                      className="border-zinc-800 text-zinc-500 bg-zinc-900/50 text-[10px] font-normal"
+                    >
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </>
+    );
+  };
 
   return (
     <section id="experience" className="pt-6 pb-4">
@@ -255,114 +373,110 @@ const ExperienceSection = () => {
           <div className="absolute left-[19px] top-2 bottom-2 w-px bg-zinc-800 hidden md:block" />
 
           <div className="space-y-6">
-            {profileData.experience.map((exp, idx) => {
-              const tProject = t(`roles.${idx}.project`);
-              const projectText = (typeof tProject === "string" && !tProject.startsWith("roles.")) ? tProject : exp.project;
-              const tAchievements = t(`roles.${idx}.achievements`);
-              const achievements = Array.isArray(tAchievements) ? tAchievements : exp.achievements;
+            {groupedExperience.map((group) => {
+              const isGrouped = group.roles.length > 1;
+              const groupCurrent = group.roles.some(({ exp }) => exp.current);
+
+              const groupPeriod = mergePeriods(
+                group.roles.map(({ exp }) => exp.period)
+              );
+              const firstExp = group.roles[0].exp;
 
               return (
-              <div key={idx} className="relative flex gap-6">
-                {/* Timeline dot */}
-                <div className="hidden md:flex flex-col items-center pt-1.5">
-                  <div
-                    className={`w-[10px] h-[10px] rounded-full border-2 ${
-                      exp.current
-                        ? "border-emerald-400 bg-emerald-400/30"
-                        : "border-zinc-600 bg-zinc-800"
-                    }`}
-                  />
-                </div>
+                <div
+                  key={`${group.company}-${group.roles[0].idx}`}
+                  className="relative flex gap-6"
+                >
+                  {/* Timeline dot */}
+                  <div className="hidden md:flex flex-col items-center pt-1.5">
+                    <div
+                      className={`w-[10px] h-[10px] rounded-full border-2 ${
+                        groupCurrent
+                          ? "border-emerald-400 bg-emerald-400/30"
+                          : "border-zinc-600 bg-zinc-800"
+                      }`}
+                    />
+                  </div>
 
-                {/* Card */}
-                <Card className="bg-[#111113] border-zinc-800/60 hover:border-zinc-700/80 transition-colors duration-300 flex-1">
-                  <CardContent className="p-5">
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                      <div className="space-y-1">
-                        <h3 className="text-white font-semibold text-base">
-                          {exp.role}
-                        </h3>
-                        <p className="text-emerald-400 text-sm font-mono">
-                          {exp.company}
-                        </p>
-                        {exp.client && (
-                          <p className="text-zinc-500 text-xs">
-                            {t("experience.client")}: {exp.client}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-3 text-xs text-zinc-500 shrink-0">
-                        <span className="flex items-center gap-1">
-                          <MapPin size={12} />
-                          {(() => { const tLoc = t(`locations.${exp.location}`); return tLoc.startsWith("locations.") ? exp.location : tLoc; })()}
-                        </span>
-                        <span className="font-mono">{translatePeriod(exp.period, t)}</span>
-                        <Badge variant="outline" className="border-zinc-700 text-zinc-400 text-[10px] font-mono px-2 py-0">
-                          {calcDuration(exp.period, t)}
-                        </Badge>
-                      </div>
-                    </div>
-
-                    {exp.current && (
-                      <Badge className="mt-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px] font-mono">
-                        {t("experience.current")}
-                      </Badge>
-                    )}
-
-                    {/* Project description */}
-                    {projectText && (
-                      <p className="mt-3 text-zinc-400 text-sm leading-relaxed border-l-2 border-emerald-500/30 pl-3">
-                        {projectText}
-                      </p>
-                    )}
-
-                    {/* Expandable achievements */}
-                    <button
-                      onClick={() => toggle(idx)}
-                      className="mt-3 flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
-                      data-testid={`toggle-details-${idx}`}
-                    >
-                      {expanded[idx] ? (
-                        <>
-                          <ChevronUp size={14} /> {t("experience.hideDetails")}
-                        </>
-                      ) : (
-                        <>
-                          <ChevronDown size={14} /> {t("experience.showDetails")}
-                        </>
-                      )}
-                    </button>
-
-                    {expanded[idx] && (
-                      <div className="mt-3 space-y-3 animate-in slide-in-from-top-1 duration-200">
-                        {achievements.map((a, aIdx) => (
-                          <div key={aIdx} className="space-y-1">
-                            <p className="text-xs font-mono text-emerald-400/70 uppercase tracking-wider">
-                              {a.category}
-                            </p>
-                            <p className="text-sm text-zinc-400 leading-relaxed pl-3 border-l border-zinc-800">
-                              {a.description}
+                  {/* Company card with stacked roles */}
+                  <Card className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/25 transition-colors duration-300 flex-1">
+                    <CardContent className="p-5">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                            <Building2 size={17} className="text-emerald-400" />
+                          </div>
+                          <div>
+                            <h3 className="text-emerald-400 font-mono font-semibold text-sm sm:text-[15px] leading-snug">
+                              {group.company}
+                            </h3>
+                            <p className="mt-1 flex items-center gap-1 text-xs text-zinc-500">
+                              <MapPin size={12} />
+                              {translateLocation(firstExp.location)}
                             </p>
                           </div>
-                        ))}
-                        {/* Tech stack tags */}
-                        {exp.techStack && (
-                          <div className="pt-2">
-                            <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-2">{t("experience.techStack")}</p>
-                            <div className="flex flex-wrap gap-1">
-                              {exp.techStack.map((tech, tIdx) => (
-                                <Badge key={tIdx} variant="outline" className="border-zinc-800 text-zinc-500 bg-zinc-900/50 text-[10px] font-normal">
-                                  {tech}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 sm:shrink-0 sm:pl-0 pl-12">
+                          <span className="font-mono text-zinc-300">
+                            {translatePeriod(groupPeriod, t)}
+                          </span>
+                          <Badge
+                            variant="outline"
+                            className="border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[10px] font-mono px-2 py-0"
+                          >
+                            {calcDuration(groupPeriod, t)}
+                          </Badge>
+                        </div>
+                      </div>
+
+                      <div className="mt-5 relative border-l border-emerald-500/25 pl-5 sm:pl-6 space-y-5">
+                        {group.roles.map(({ exp, idx }, roleIndex) => (
+                          <div key={idx}>
+                            {roleIndex > 0 && (
+                              <div className="border-t border-zinc-800/70 mb-5" />
+                            )}
+                            <div className="relative">
+                              <span className="absolute -left-[25px] sm:-left-[29px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-emerald-400 bg-[#111113]" />
+                              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5">
+                                <div>
+                                  <h4 className="text-white font-semibold text-[15px] leading-snug">
+                                    {exp.role}
+                                  </h4>
+                                  {exp.client && (
+                                    <p className="mt-1 text-zinc-500 text-xs">
+                                      {t("experience.client")}: {exp.client}
+                                    </p>
+                                  )}
+                                </div>
+                                {isGrouped && (
+                                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 sm:shrink-0">
+                                    <span className="font-mono text-zinc-400">
+                                      {translatePeriod(exp.period, t)}
+                                    </span>
+                                    <Badge
+                                      variant="outline"
+                                      className="border-zinc-700 text-zinc-400 text-[10px] font-mono px-2 py-0"
+                                    >
+                                      {calcDuration(exp.period, t)}
+                                    </Badge>
+                                  </div>
+                                )}
+                              </div>
+
+                              {exp.current && (
+                                <Badge className="mt-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px] font-mono">
+                                  {t("experience.current")}
                                 </Badge>
-                              ))}
+                              )}
+
+                              {renderRoleDetails(exp, idx)}
                             </div>
                           </div>
-                        )}
+                        ))}
                       </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </div>
+                    </CardContent>
+                  </Card>
+                </div>
               );
             })}
           </div>
@@ -379,6 +493,8 @@ const CertificationsSection = () => {
   const { t } = useLanguage();
   const languageNames = t("languageNames") || {};
   const proficiencyLevels = t("proficiencyLevels") || {};
+  const certificationItems = t("certificationItems") || [];
+  const educationItems = t("educationItems") || [];
   return (
   <section id="certifications" className="pt-6 pb-4 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
@@ -395,6 +511,7 @@ const CertificationsSection = () => {
           const Icon = certIcons[cert.icon] || Award;
           const Wrapper = cert.link ? "a" : "div";
           const wrapperProps = cert.link ? { href: cert.link, target: "_blank", rel: "noopener noreferrer" } : {};
+          const localizedCert = certificationItems[idx] || {};
           return (
             <Card
               key={idx}
@@ -409,9 +526,9 @@ const CertificationsSection = () => {
                   <Icon size={22} className="text-emerald-400" />
                 </div>
                 <p className="text-sm text-zinc-300 font-medium leading-snug">
-                  {cert.title}
+                  {localizedCert.title || cert.title}
                 </p>
-                <p className="text-xs text-zinc-500">{cert.issuer} &middot; {cert.year}</p>
+                <p className="text-xs text-zinc-500">{localizedCert.issuer || cert.issuer} &middot; {cert.year}</p>
               </CardContent>
               </Wrapper>
             </Card>
@@ -422,7 +539,9 @@ const CertificationsSection = () => {
       {/* Education */}
       <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">{t("credentials.education")}</h3>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {profileData.education.map((edu, idx) => (
+        {profileData.education.map((edu, idx) => {
+          const localizedEducation = educationItems[idx] || {};
+          return (
           <Card
             key={idx}
             className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
@@ -432,7 +551,7 @@ const CertificationsSection = () => {
                 <GraduationCap size={20} className="text-emerald-400" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-white font-semibold text-sm">{edu.degree}</h3>
+                <h3 className="text-white font-semibold text-sm">{localizedEducation.degree || edu.degree}</h3>
                 <p className="text-emerald-400 text-sm font-mono">
                   {edu.institution}
                 </p>
@@ -440,7 +559,8 @@ const CertificationsSection = () => {
               </div>
             </CardContent>
           </Card>
-        ))}
+          );
+        })}
       </div>
 
       {/* Languages */}

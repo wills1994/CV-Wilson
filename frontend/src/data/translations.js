@@ -41,6 +41,15 @@ const translations = {
       education: "Education",
       languages: "Languages",
     },
+    certificationItems: [
+      { title: "Introduction to Artificial Intelligence", issuer: "Microsoft Certified" },
+      { title: "Azure Fundamentals", issuer: "Microsoft Certified" },
+      { title: "RESTful API & GraphQL with ASP.NET Core", issuer: "Pluralsight Specialization" },
+      { title: "Backend & Frontend Degree (Node.js / React.js)", issuer: "Platzi Specialization" },
+    ],
+    educationItems: [
+      { degree: "Web Application Development (CFGS)" },
+    ],
     contact: {
       label: "Contact",
       title: "Let's Connect",
@@ -69,7 +78,7 @@ const translations = {
       October: "October", November: "November", December: "December",
     },
     present: "Present",
-    duration: { yr: "yr", yrs: "yrs", mon: "mon", mons: "mons" },
+    duration: { yr: "year", yrs: "years", mon: "month", mons: "months" },
     skillCategories: {
       "Languages & Frameworks": "Languages & Frameworks",
       "Backend & APIs": "Backend & APIs",
@@ -199,6 +208,15 @@ const translations = {
       education: "Educaci\u00f3n",
       languages: "Idiomas",
     },
+    certificationItems: [
+      { title: "Introducci\u00f3n a la Inteligencia Artificial", issuer: "Certificaci\u00f3n de Microsoft" },
+      { title: "Fundamentos de Azure", issuer: "Certificaci\u00f3n de Microsoft" },
+      { title: "API RESTful y GraphQL con ASP.NET Core", issuer: "Especializaci\u00f3n de Pluralsight" },
+      { title: "Titulaci\u00f3n de Backend y Frontend (Node.js / React.js)", issuer: "Especializaci\u00f3n de Platzi" },
+    ],
+    educationItems: [
+      { degree: "Desarrollo de Aplicaciones Web (CFGS)" },
+    ],
     contact: {
       label: "Contacto",
       title: "Conectemos",
@@ -357,6 +375,15 @@ const translations = {
       education: "Formació",
       languages: "Idiomes",
     },
+    certificationItems: [
+      { title: "Introducció a la Intel·ligència Artificial", issuer: "Certificació de Microsoft" },
+      { title: "Fonaments d'Azure", issuer: "Certificació de Microsoft" },
+      { title: "API RESTful i GraphQL amb ASP.NET Core", issuer: "Especialització de Pluralsight" },
+      { title: "Titulació de Backend i Frontend (Node.js / React.js)", issuer: "Especialització de Platzi" },
+    ],
+    educationItems: [
+      { degree: "Desenvolupament d'Aplicacions Web (CFGS)" },
+    ],
     contact: {
       label: "Contacte",
       title: "Connectem",
@@ -372,8 +399,8 @@ const translations = {
       sent: "Missatge enviat!",
       sentSub: "Gràcies per posar-te en contacte. Et respondré aviat.",
       error: "No s'ha pogut enviar el missatge. Torna-ho a provar o escriu-me directament.",
-      validationName: "Introdueix un nom d'entre 2 i 80 car?cters.",
-      validationMessage: "Escriu un missatge d'entre 10 i 2000 car?cters.",
+      validationName: "Introdueix un nom d'entre 2 i 80 caràcters.",
+      validationMessage: "Escriu un missatge d'entre 10 i 2000 caràcters.",
     },
     footer: {
       rights: "Tots els drets reservats.",

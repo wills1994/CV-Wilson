@@ -141,4 +141,77 @@ describe("Language selection", () => {
       }
     }
   );
+
+  test.each([
+    [
+      "/en",
+      "Certifications",
+      "Education",
+      "Introduction to Artificial Intelligence",
+      "Azure Fundamentals",
+      "Microsoft Certified",
+      "Pluralsight Specialization",
+      "Web Application Development (CFGS)",
+    ],
+    [
+      "/es",
+      "Certificaciones",
+      "Educación",
+      "Introducción a la Inteligencia Artificial",
+      "Fundamentos de Azure",
+      "Certificación de Microsoft",
+      "Especialización de Pluralsight",
+      "Desarrollo de Aplicaciones Web (CFGS)",
+    ],
+    [
+      "/ca",
+      "Certificacions",
+      "Formació",
+      "Introducció a la Intel·ligència Artificial",
+      "Fonaments d'Azure",
+      "Certificació de Microsoft",
+      "Especialització de Pluralsight",
+      "Desenvolupament d'Aplicacions Web (CFGS)",
+    ],
+  ])(
+    "localizes certifications and education on %s",
+    async (
+      path,
+      certHeading,
+      educationHeading,
+      aiTitle,
+      azureTitle,
+      microsoftIssuer,
+      pluralsightIssuer,
+      degree
+    ) => {
+      const container = await renderApp(path);
+      const credentials = container.querySelector("#certifications");
+      const text = credentials.textContent;
+
+      expect(text).toContain(certHeading);
+      expect(text).toContain(educationHeading);
+      expect(text).toContain(aiTitle);
+      expect(text).toContain(azureTitle);
+      expect(text).toContain(microsoftIssuer);
+      expect(text).toContain(pluralsightIssuer);
+      expect(text).toContain(degree);
+
+      if (path !== "/en") {
+        expect(text).not.toContain("Introduction to Artificial Intelligence");
+        expect(text).not.toContain("Azure Fundamentals");
+        expect(text).not.toContain("Microsoft Certified");
+        expect(text).not.toContain("Pluralsight Specialization");
+        expect(text).not.toContain("Web Application Development (CFGS)");
+      }
+    }
+  );
+
+  test("English durations use full month and year labels", async () => {
+    const container = await renderApp("/en");
+    const text = container.querySelector("#experience").textContent;
+
+    expect(text).toContain("5 years 6 months");
+    expect(text).not.toMatch(/\bmons\b/);
+  });
 });
