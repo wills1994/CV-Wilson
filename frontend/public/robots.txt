@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://dotnet-dev-wilson.emergent.host/sitemap.xml
+Sitemap: https://wilsonpinto-developer.com/sitemap.xml

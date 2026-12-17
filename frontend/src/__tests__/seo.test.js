@@ -28,7 +28,7 @@ describe("SEO", () => {
     expect(robots).toContain("Sitemap:");
     const sitemap = fs.readFileSync(path.join(publicDir, "sitemap.xml"), "utf8");
     ["/en", "/es", "/cat"].forEach((route) =>
-      expect(sitemap).toContain(`https://dotnet-dev-wilson.emergent.host${route}`)
+      expect(sitemap).toContain(`https://wilsonpinto-developer.com${route}`)
     );
     expect(
       fs.existsSync(path.join(publicDir, "og-image.png"))
@@ -45,11 +45,11 @@ describe("SEO", () => {
     expect(meta('meta[name="description"]')).toContain("Wilson Pinto Dsouza");
     expect(meta('meta[property="og:locale"]')).toBe("en_US");
     expect(meta('meta[property="og:url"]')).toBe(
-      "https://dotnet-dev-wilson.emergent.host/en"
+      "https://wilsonpinto-developer.com/en"
     );
     expect(
       document.head.querySelector('link[rel="canonical"]').getAttribute("href")
-    ).toBe("https://dotnet-dev-wilson.emergent.host/en");
+    ).toBe("https://wilsonpinto-developer.com/en");
     expect(
       document.head.querySelectorAll('link[rel="alternate"][hreflang]').length
     ).toBe(4);
@@ -65,11 +65,11 @@ describe("SEO", () => {
     expect(document.title).toContain("Desarrollador FullStack .NET");
     expect(meta('meta[property="og:locale"]')).toBe("es_ES");
     expect(meta('meta[property="og:url"]')).toBe(
-      "https://dotnet-dev-wilson.emergent.host/es"
+      "https://wilsonpinto-developer.com/es"
     );
     expect(
       document.head.querySelector('link[rel="canonical"]').getAttribute("href")
-    ).toBe("https://dotnet-dev-wilson.emergent.host/es");
+    ).toBe("https://wilsonpinto-developer.com/es");
 
     await click(findButton(container, "ES"));
     await click(findButton(container, "CA"));
@@ -79,6 +79,6 @@ describe("SEO", () => {
     expect(meta('meta[property="og:locale"]')).toBe("ca_ES");
     expect(
       document.head.querySelector('link[rel="canonical"]').getAttribute("href")
-    ).toBe("https://dotnet-dev-wilson.emergent.host/cat");
+    ).toBe("https://wilsonpinto-developer.com/cat");
   });
 });

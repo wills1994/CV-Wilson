@@ -1,4 +1,4 @@
-export const SITE_URL = "https://dotnet-dev-wilson.emergent.host";
+export const SITE_URL = "https://wilsonpinto-developer.com";
 
 export const SEO_BY_LANG = {
   en: {
