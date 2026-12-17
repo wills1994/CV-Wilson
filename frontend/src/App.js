@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
+import Seo from "./components/Seo";
 import { LanguageProvider } from "./context/LanguageContext";
 import {
   SkillsSection,
@@ -31,6 +32,7 @@ function App() {
   return (
     <BrowserRouter>
       <LanguageProvider>
+        <Seo />
         <Routes>
           {ROUTES.map((path) => (
             <Route key={path} path={path} element={<Portfolio />} />

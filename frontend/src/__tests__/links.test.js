@@ -12,7 +12,7 @@ describe("Links", () => {
     const container = await renderApp("/en");
     const brand = container.querySelector('header a[href="#hero"]');
     expect(brand).not.toBeNull();
-    expect(brand.textContent.trim()).toBe("W. Pinto Dsouza| Dev");
+    expect(brand.textContent.trim()).toBe("W. Pinto Dsouza | Dev");
   });
 
   test("every anchor has a valid, non-empty target", async () => {
