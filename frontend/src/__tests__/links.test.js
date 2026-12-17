@@ -8,6 +8,13 @@ afterEach(cleanup);
 const SECTION_IDS = ["hero", "skills", "experience", "certifications", "contact"];
 
 describe("Links", () => {
+  test("header shows the full name", async () => {
+    const container = await renderApp("/en");
+    const brand = container.querySelector('header a[href="#hero"]');
+    expect(brand).not.toBeNull();
+    expect(brand.textContent.trim()).toBe("W. Pinto Dsouza");
+  });
+
   test("every anchor has a valid, non-empty target", async () => {
     const container = await renderApp("/en");
     const links = [...container.querySelectorAll("a[href]")];

@@ -46,7 +46,7 @@ const Header = () => {
           }}
           className="font-mono text-lg font-bold text-emerald-400 tracking-tight hover:text-emerald-300 transition-colors duration-200"
         >
-          W.Pinto
+          W. Pinto Dsouza
         </a>
 
         {/* Desktop nav */}
