@@ -16,7 +16,6 @@ const translations = {
       projects: "Projects Delivered",
       viewExp: "View Experience",
       contactMe: "Contact Me",
-      scroll: "Scroll",
     },
     skills: {
       label: "Skills",
@@ -183,7 +182,6 @@ const translations = {
       projects: "Proyectos Entregados",
       viewExp: "Ver Experiencia",
       contactMe: "Contactar",
-      scroll: "Desplazar",
     },
     skills: {
       label: "Habilidades",
@@ -350,7 +348,6 @@ const translations = {
       projects: "Projectes finalitzats",
       viewExp: "Veure l'experiència",
       contactMe: "Contactar",
-      scroll: "Desplaça't",
     },
     skills: {
       label: "Habilitats",

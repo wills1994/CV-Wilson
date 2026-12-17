@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, ArrowDown, Briefcase, FolderKanban } from "lucide-react";
+import { MapPin, Briefcase, FolderKanban } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { profileData } from "../data/mock";
@@ -115,19 +115,6 @@ const HeroSection = () => {
             </div>
           </div>
         </div>
-
-        {/* Scroll indicator */}
-        <button
-          type="button"
-          onClick={() => handleScroll("#skills")}
-          aria-label={t("hero.scroll")}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-zinc-600 hover:text-emerald-400 transition-colors cursor-pointer"
-        >
-          <span className="text-xs uppercase tracking-widest">
-            {t("hero.scroll")}
-          </span>
-          <ArrowDown size={16} className="animate-bounce" />
-        </button>
       </div>
     </section>
   );

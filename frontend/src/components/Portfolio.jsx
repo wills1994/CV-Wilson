@@ -150,7 +150,7 @@ const AboutSection = () => (
 const SkillsSection = () => {
   const { t } = useLanguage();
   return (
-  <section id="skills" className="pt-16 pb-4 bg-[#0c0c0e]">
+  <section id="skills" className="pt-6 pb-4 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
       <SectionHeading
         label={t("skills.label")}

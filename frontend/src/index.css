@@ -20,7 +20,8 @@ html {
 }
 
 section[id] {
-    scroll-margin-top: 5rem;
+    /* Keep targets tucked under the fixed header (~69px) so the previous section cannot peek through */
+    scroll-margin-top: 4rem;
 }
 
 ::-webkit-scrollbar {
