@@ -72,6 +72,26 @@ describe("Language selection", () => {
     expect(headingText(container, "skills")).toBe(expected);
   });
 
+  test("language selector buttons include a flag icon", async () => {
+    const container = await renderApp("/en");
+
+    const current = findButton(container, "EN");
+    expect(current.querySelector("svg")).not.toBeNull();
+
+    await click(current);
+    ["EN", "ES", "CA"].forEach((code) => {
+      const option = findButton(container, code);
+      expect(option.querySelector("svg")).not.toBeNull();
+    });
+
+    await click(container.querySelector('button[aria-label="Toggle menu"]'));
+    const mobileNav = container.querySelector("header nav.flex-col");
+    ["EN", "ES", "CA"].forEach((code) => {
+      const option = findButton(mobileNav, code);
+      expect(option.querySelector("svg")).not.toBeNull();
+    });
+  });
+
   test("mobile language buttons change the language and URL", async () => {
     const container = await renderApp("/en");
 

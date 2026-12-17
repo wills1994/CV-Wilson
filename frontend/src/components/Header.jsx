@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useLanguage } from "../context/LanguageContext";
+import LanguageFlag from "./LanguageFlag";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -71,7 +72,7 @@ const Header = () => {
               onClick={() => setLangOpen(!langOpen)}
               className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono text-zinc-400 hover:text-white border border-zinc-800 rounded-md hover:border-zinc-600 transition-colors"
             >
-              <Globe size={13} />
+              <LanguageFlag code={lang} />
               {langLabels[lang]}
             </button>
             {langOpen && (
@@ -80,12 +81,13 @@ const Header = () => {
                   <button
                     key={code}
                     onClick={() => { setLang(code); setLangOpen(false); }}
-                    className={`block w-full px-4 py-2 text-xs font-mono text-left transition-colors ${
+                    className={`flex w-full items-center gap-2 px-4 py-2 text-xs font-mono text-left transition-colors ${
                       lang === code
                         ? "text-emerald-400 bg-emerald-500/10"
                         : "text-zinc-400 hover:text-white hover:bg-white/5"
                     }`}
                   >
+                    <LanguageFlag code={code} />
                     {label}
                   </button>
                 ))}
@@ -129,12 +131,13 @@ const Header = () => {
                 <button
                   key={code}
                   onClick={() => setLang(code)}
-                  className={`px-3 py-1.5 text-xs font-mono rounded-md transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-md transition-colors ${
                     lang === code
                       ? "text-emerald-400 bg-emerald-500/10 border border-emerald-500/30"
                       : "text-zinc-500 hover:text-white border border-zinc-800"
                   }`}
                 >
+                  <LanguageFlag code={code} />
                   {label}
                 </button>
               ))}
