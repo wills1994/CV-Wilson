@@ -2,7 +2,7 @@ import React from "react";
 import { MapPin, Briefcase, FolderKanban } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { profileData } from "../data/mock";
+import { profileData } from "../data/content";
 import { useLanguage } from "../context/LanguageContext";
 
 const HeroSection = () => {

@@ -1,6 +1,6 @@
 /* eslint-env jest */
 import { setup, cleanup, renderApp } from "../test-utils";
-import { profileData } from "../data/mock";
+import { profileData } from "../data/content";
 
 beforeEach(setup);
 afterEach(cleanup);

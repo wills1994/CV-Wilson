@@ -26,7 +26,12 @@ import { Badge } from "./ui/badge";
 import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
-import { profileData } from "../data/mock";
+import {
+  profileData,
+  certifications,
+  education,
+  experience,
+} from "../data/content";
 
 /* ── skill category icons ── */
 const skillIcons = {
@@ -85,64 +90,6 @@ const validateContactForm = ({ name, message }) => {
   return errors;
 };
 
-/* ============================
-   ABOUT SECTION
-   ============================ */
-const AboutSection = () => (
-  <section id="about" className="py-16">
-    <div className="max-w-6xl mx-auto px-6">
-      <SectionHeading
-        label="About"
-        title="Who I Am"
-        subtitle="A brief introduction to my professional background"
-      />
-      <div className="mt-12 grid md:grid-cols-3 gap-8">
-        <Card className="bg-[#111113] border-zinc-800/60 col-span-2">
-          <CardContent className="p-6 space-y-4">
-            <p className="text-zinc-300 leading-relaxed">
-              {profileData.summary}
-            </p>
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Based in <span className="text-white">{profileData.location}</span>,
-              I specialise in architecting enterprise-scale applications, with a
-              strong focus on application security, cloud-native development, and
-              modern frontend frameworks. My approach combines rigorous security
-              practices with clean, maintainable code.
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="bg-[#111113] border-zinc-800/60">
-          <CardContent className="p-6 space-y-4">
-            <h3 className="text-sm font-mono text-emerald-400 uppercase tracking-wider">
-              Quick Facts
-            </h3>
-            <ul className="space-y-3 text-sm">
-              <li className="flex justify-between text-zinc-400">
-                <span>Experience</span>
-                <span className="text-white font-mono">{profileData.yearsExperience}+ years</span>
-              </li>
-              <Separator className="bg-zinc-800" />
-              <li className="flex justify-between text-zinc-400">
-                <span>Speciality</span>
-                <span className="text-white font-mono">.NET / Angular</span>
-              </li>
-              <Separator className="bg-zinc-800" />
-              <li className="flex justify-between text-zinc-400">
-                <span>Focus</span>
-                <span className="text-white font-mono">AppSec</span>
-              </li>
-              <Separator className="bg-zinc-800" />
-              <li className="flex justify-between text-zinc-400">
-                <span>Location</span>
-                <span className="text-white font-mono">Barcelona</span>
-              </li>
-            </ul>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  </section>
-);
 
 /* ============================
    SKILLS SECTION
@@ -199,34 +146,33 @@ const SkillsSection = () => {
 /* ============================
    EXPERIENCE SECTION
    ============================ */
-const monthMap = {
+const MONTH_INDEX = {
   January: 0, February: 1, March: 2, April: 3, May: 4, June: 5,
   July: 6, August: 7, September: 8, October: 9, November: 10, December: 11,
 };
 
+const toMonthIndex = ({ year, month }) => year * 12 + (MONTH_INDEX[month] ?? 0);
+
+const isPresent = (end) => end === "present";
+
+const formatMonthYear = ({ month, year }, t) =>
+  `${t(`months.${month}`)} ${year}`;
+
 const translatePeriod = (period, t) => {
-  let result = period;
-  Object.keys(monthMap).forEach((m) => {
-    result = result.replace(m, t(`months.${m}`));
-  });
-  result = result.replace("Present", t("present"));
-  return result;
+  if (!period || !period.start || !period.end) return "";
+  const endLabel = isPresent(period.end)
+    ? t("present")
+    : formatMonthYear(period.end, t);
+  return `${formatMonthYear(period.start, t)} - ${endLabel}`;
 };
 
-const calcDuration = (period, t) => {
-  const parts = period.split(" - ");
-  if (parts.length !== 2) return "";
-  const [startStr, endStr] = parts;
-  const [startMonth, startYear] = startStr.trim().split(" ");
-  const startDate = new Date(parseInt(startYear), monthMap[startMonth] || 0);
-  let endDate;
-  if (endStr.trim() === "Present") {
-    endDate = new Date();
-  } else {
-    const [endMonth, endYear] = endStr.trim().split(" ");
-    endDate = new Date(parseInt(endYear), monthMap[endMonth] || 0);
-  }
-  let months = (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
+const calcDuration = (period, t, now = new Date()) => {
+  if (!period || !period.start || !period.end) return "";
+  const startIndex = toMonthIndex(period.start);
+  const endIndex = isPresent(period.end)
+    ? now.getFullYear() * 12 + now.getMonth()
+    : toMonthIndex(period.end);
+  let months = endIndex - startIndex;
   if (months < 1) months = 1;
   const yrs = Math.floor(months / 12);
   const mos = months % 12;
@@ -236,37 +182,25 @@ const calcDuration = (period, t) => {
   return `${yrs} ${yrs !== 1 ? d("yrs") : d("yr")} ${mos} ${mos !== 1 ? d("mons") : d("mon")}`;
 };
 
-const parsePeriodDate = (value) => {
-  if (!value) return null;
-  const trimmed = value.trim();
-  if (trimmed === "Present") return { year: 9999, month: 11, label: trimmed };
-  const [month, year] = trimmed.split(" ");
-  return {
-    year: parseInt(year, 10),
-    month: monthMap[month] ?? 0,
-    label: trimmed,
-  };
-};
-
 const mergePeriods = (periods) => {
-  const parsed = periods
-    .map((period) => {
-      const [startStr, endStr] = period.split(" - ");
-      const start = parsePeriodDate(startStr);
-      const end = parsePeriodDate(endStr);
-      return start && end ? { start, end } : null;
-    })
-    .filter(Boolean);
-  if (!parsed.length) return periods[0] || "";
-  const toIndex = ({ year, month }) => year * 12 + month;
-  const earliest = parsed.reduce((a, b) => (toIndex(a.start) <= toIndex(b.start) ? a : b));
-  const latest = parsed.reduce((a, b) => (toIndex(a.end) >= toIndex(b.end) ? a : b));
-  return `${earliest.start.label} - ${latest.end.label}`;
+  const valid = periods.filter((period) => period && period.start && period.end);
+  if (!valid.length) return null;
+  const start = valid.reduce((earliest, period) =>
+    toMonthIndex(period.start) <= toMonthIndex(earliest.start)
+      ? period
+      : earliest
+  ).start;
+  const end = valid.some((period) => isPresent(period.end))
+    ? "present"
+    : valid.reduce((latest, period) =>
+        toMonthIndex(period.end) >= toMonthIndex(latest.end) ? period : latest
+      ).end;
+  return { start, end };
 };
 
 const ExperienceSection = () => {
   const [expanded, setExpanded] = useState({});
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const toggle = (idx) =>
     setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -277,7 +211,7 @@ const ExperienceSection = () => {
   };
 
   const groupedExperience = [];
-  profileData.experience.forEach((exp, idx) => {
+  experience(lang).forEach((exp, idx) => {
     const lastGroup = groupedExperience[groupedExperience.length - 1];
     if (lastGroup && lastGroup.company === exp.company) {
       lastGroup.roles.push({ exp, idx });
@@ -287,15 +221,8 @@ const ExperienceSection = () => {
   });
 
   const renderRoleDetails = (exp, idx) => {
-    const tProject = t(`roles.${idx}.project`);
-    const projectText =
-      typeof tProject === "string" && !tProject.startsWith("roles.")
-        ? tProject
-        : exp.project;
-    const tAchievements = t(`roles.${idx}.achievements`);
-    const achievements = Array.isArray(tAchievements)
-      ? tAchievements
-      : exp.achievements;
+    const projectText = exp.project;
+    const achievements = exp.achievements;
 
     return (
       <>
@@ -490,11 +417,11 @@ const ExperienceSection = () => {
    CERTIFICATIONS SECTION
    ============================ */
 const CertificationsSection = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const languageNames = t("languageNames") || {};
   const proficiencyLevels = t("proficiencyLevels") || {};
-  const certificationItems = t("certificationItems") || [];
-  const educationItems = t("educationItems") || [];
+  const localizedCertifications = certifications(lang);
+  const localizedEducation = education(lang);
   return (
   <section id="certifications" className="pt-6 pb-4 bg-[#0c0c0e]">
     <div className="max-w-6xl mx-auto px-6">
@@ -507,14 +434,13 @@ const CertificationsSection = () => {
       {/* Certifications */}
       <h3 className="mt-12 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">{t("credentials.certifications")}</h3>
       <div className="grid sm:grid-cols-2 gap-5">
-        {profileData.certifications.map((cert, idx) => {
+        {localizedCertifications.map((cert) => {
           const Icon = certIcons[cert.icon] || Award;
           const Wrapper = cert.link ? "a" : "div";
           const wrapperProps = cert.link ? { href: cert.link, target: "_blank", rel: "noopener noreferrer" } : {};
-          const localizedCert = certificationItems[idx] || {};
           return (
             <Card
-              key={idx}
+              key={cert.id}
               className={`bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-all duration-300 group ${cert.link ? "cursor-pointer" : ""}`}
             >
               <Wrapper {...wrapperProps}>
@@ -526,9 +452,9 @@ const CertificationsSection = () => {
                   <Icon size={22} className="text-emerald-400" />
                 </div>
                 <p className="text-sm text-zinc-300 font-medium leading-snug">
-                  {localizedCert.title || cert.title}
+                  {cert.title}
                 </p>
-                <p className="text-xs text-zinc-500">{localizedCert.issuer || cert.issuer} &middot; {cert.year}</p>
+                <p className="text-xs text-zinc-500">{cert.issuer} &middot; {cert.year}</p>
               </CardContent>
               </Wrapper>
             </Card>
@@ -539,11 +465,10 @@ const CertificationsSection = () => {
       {/* Education */}
       <h3 className="mt-16 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-5">{t("credentials.education")}</h3>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {profileData.education.map((edu, idx) => {
-          const localizedEducation = educationItems[idx] || {};
+        {localizedEducation.map((edu) => {
           return (
           <Card
-            key={idx}
+            key={edu.id}
             className="bg-[#111113] border-zinc-800/60 hover:border-emerald-500/20 transition-colors duration-300"
           >
             <CardContent className="p-6 flex items-start gap-4">
@@ -551,7 +476,7 @@ const CertificationsSection = () => {
                 <GraduationCap size={20} className="text-emerald-400" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-white font-semibold text-sm">{localizedEducation.degree || edu.degree}</h3>
+                <h3 className="text-white font-semibold text-sm">{edu.degree}</h3>
                 <p className="text-emerald-400 text-sm font-mono">
                   {edu.institution}
                 </p>
