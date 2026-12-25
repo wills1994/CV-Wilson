@@ -1,43 +1,24 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import translations from "../data/translations";
+import { LOCALES, localeFromPath, localeFor } from "../data/locales";
 
 const LanguageContext = createContext();
 
-const langLabels = {
-  en: "EN",
-  es: "ES",
-  ca: "CA",
-};
-
-const pathToLang = {
-  "/en": "en",
-  "/es": "es",
-  "/ca": "ca",
-  "/cat": "ca",
-  "/": "en",
-};
-
-const langToPath = {
-  en: "/en",
-  es: "/es",
-  ca: "/cat",
-};
+const langLabels = Object.fromEntries(
+  LOCALES.map(({ code, label }) => [code, label])
+);
 
 export const LanguageProvider = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const getLangFromPath = () => {
-    const path = location.pathname.toLowerCase();
-    return pathToLang[path] || "en";
-  };
-
-  const [lang, setLangState] = useState(getLangFromPath);
+  const [lang, setLangState] = useState(
+    () => localeFromPath(location.pathname).code
+  );
 
   useEffect(() => {
-    const path = location.pathname.toLowerCase();
-    const detected = pathToLang[path] || "ca";
+    const detected = localeFromPath(location.pathname).code;
     if (detected !== lang) {
       setLangState(detected);
     }
@@ -45,8 +26,9 @@ export const LanguageProvider = ({ children }) => {
   }, [location.pathname]);
 
   const setLang = (code) => {
-    setLangState(code);
-    navigate(langToPath[code] || "/cat");
+    const target = localeFor(code);
+    setLangState(target.code);
+    navigate(target.path);
   };
 
   const t = (path) => {

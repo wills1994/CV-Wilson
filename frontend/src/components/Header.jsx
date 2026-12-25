@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useLanguage } from "../context/LanguageContext";
 import LanguageFlag from "./LanguageFlag";
+import { flagFor } from "../data/locales";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -72,7 +73,7 @@ const Header = () => {
               onClick={() => setLangOpen(!langOpen)}
               className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono text-zinc-400 hover:text-white border border-zinc-800 rounded-md hover:border-zinc-600 transition-colors"
             >
-              <LanguageFlag code={lang} />
+              <LanguageFlag flag={flagFor(lang)} />
               {langLabels[lang]}
             </button>
             {langOpen && (
@@ -87,7 +88,7 @@ const Header = () => {
                         : "text-zinc-400 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <LanguageFlag code={code} />
+                    <LanguageFlag flag={flagFor(code)} />
                     {label}
                   </button>
                 ))}
@@ -137,7 +138,7 @@ const Header = () => {
                       : "text-zinc-500 hover:text-white border border-zinc-800"
                   }`}
                 >
-                  <LanguageFlag code={code} />
+                  <LanguageFlag flag={flagFor(code)} />
                   {label}
                 </button>
               ))}

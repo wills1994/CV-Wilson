@@ -1,7 +1,12 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
-import { SITE_URL, SEO_BY_LANG, HREFLANGS } from "../data/seo";
+import {
+  SITE_URL,
+  localeFor,
+  hreflangLinks,
+  alternateOgLocales,
+} from "../data/locales";
 
 const upsertMeta = (selector, attr, value) => {
   let el = document.head.querySelector(selector);
@@ -31,38 +36,38 @@ const upsertLink = (rel, href, hreflang) => {
 const Seo = () => {
   const { lang } = useLanguage();
   const location = useLocation();
-  const seo = SEO_BY_LANG[lang] || SEO_BY_LANG.en;
+  const locale = localeFor(lang);
 
   useEffect(() => {
-    const canonicalUrl = `${SITE_URL}${seo.path}`;
+    const canonicalUrl = `${SITE_URL}${locale.path}`;
 
-    document.documentElement.lang = seo.htmlLang;
-    document.title = seo.title;
+    document.documentElement.lang = locale.htmlLang;
+    document.title = locale.title;
 
-    upsertMeta('meta[name="description"]', "content", seo.description);
-    upsertMeta('meta[property="og:title"]', "content", seo.title);
-    upsertMeta('meta[property="og:description"]', "content", seo.description);
+    upsertMeta('meta[name="description"]', "content", locale.description);
+    upsertMeta('meta[property="og:title"]', "content", locale.title);
+    upsertMeta('meta[property="og:description"]', "content", locale.description);
     upsertMeta('meta[property="og:url"]', "content", canonicalUrl);
-    upsertMeta('meta[property="og:locale"]', "content", seo.ogLocale);
-    upsertMeta('meta[name="twitter:title"]', "content", seo.title);
-    upsertMeta('meta[name="twitter:description"]', "content", seo.description);
+    upsertMeta('meta[property="og:locale"]', "content", locale.ogLocale);
+    upsertMeta('meta[name="twitter:title"]', "content", locale.title);
+    upsertMeta('meta[name="twitter:description"]', "content", locale.description);
 
     const existingAlt = [
       ...document.head.querySelectorAll('meta[property="og:locale:alternate"]'),
     ];
     existingAlt.forEach((el) => el.remove());
-    seo.alternateLocales.forEach((locale) => {
+    alternateOgLocales(locale.code).forEach((ogLocale) => {
       const el = document.createElement("meta");
       el.setAttribute("property", "og:locale:alternate");
-      el.setAttribute("content", locale);
+      el.setAttribute("content", ogLocale);
       document.head.appendChild(el);
     });
 
     upsertLink("canonical", canonicalUrl);
-    HREFLANGS.forEach(({ hreflang, path }) => {
+    hreflangLinks().forEach(({ hreflang, path }) => {
       upsertLink("alternate", `${SITE_URL}${path}`, hreflang);
     });
-  }, [lang, location.pathname, seo]);
+  }, [lang, location.pathname, locale]);
 
   return null;
 };

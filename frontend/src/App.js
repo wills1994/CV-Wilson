@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import Seo from "./components/Seo";
 import { LanguageProvider } from "./context/LanguageContext";
+import { localeRoutes } from "./data/locales";
 import {
   SkillsSection,
   ExperienceSection,
@@ -12,7 +13,7 @@ import {
   Footer,
 } from "./components/Portfolio";
 
-const ROUTES = ["/", "/en", "/es", "/ca", "/cat"];
+const ROUTES = localeRoutes();
 
 const Portfolio = () => (
   <div className="min-h-screen bg-[#09090b] text-zinc-100">
@@ -37,6 +38,7 @@ function App() {
           {ROUTES.map((path) => (
             <Route key={path} path={path} element={<Portfolio />} />
           ))}
+          <Route path="*" element={<Portfolio />} />
         </Routes>
       </LanguageProvider>
     </BrowserRouter>

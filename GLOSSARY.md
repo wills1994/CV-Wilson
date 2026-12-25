@@ -35,3 +35,7 @@ _Avoid_: Position, job, experience entry
 **Spoken Language**:
 A language the CV owner speaks, with a proficiency level.
 _Avoid_: Language (ambiguous with **Locale**), tongue
+
+**Timeline**:
+The display-ready grouping of **Experience** into **Companies** with merged **Period** labels and durations for a given **Locale** and reference date.
+_Avoid_: Career timeline (ambiguous with **Experience**), work history

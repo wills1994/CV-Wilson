@@ -32,6 +32,8 @@ import {
   education,
   experience,
 } from "../data/content";
+import { CONTACT_LIMITS, submitContact } from "../lib/contact";
+import { buildTimeline } from "../lib/timeline";
 
 /* ── skill category icons ── */
 const skillIcons = {
@@ -60,35 +62,7 @@ const levelBarWidth = {
   "Professional Working": "70%",
 };
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-// Web3Forms access keys are public/client-side by design; can be overridden via env var.
-const WEB3FORMS_ACCESS_KEY = (
-  process.env.REACT_APP_WEB3FORMS_ACCESS_KEY || "6ff195a2-7fa3-4699-8434-ab97173fa068"
-).trim();
-const CONTACT_LIMITS = { nameMin: 2, nameMax: 80, messageMin: 10, messageMax: 2000 };
-const CONTACT_REQUEST_TIMEOUT_MS = 12000;
 const EMPTY_CONTACT_FORM = { name: "", message: "", botcheck: false };
-const DISALLOWED_NAME_CHARS = /[\u0000-\u001f\u007f]/;
-const DISALLOWED_MESSAGE_CHARS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
-
-const validateContactForm = ({ name, message }) => {
-  const errors = {};
-  if (
-    name.length < CONTACT_LIMITS.nameMin ||
-    name.length > CONTACT_LIMITS.nameMax ||
-    DISALLOWED_NAME_CHARS.test(name)
-  ) {
-    errors.name = "contact.validationName";
-  }
-  if (
-    message.length < CONTACT_LIMITS.messageMin ||
-    message.length > CONTACT_LIMITS.messageMax ||
-    DISALLOWED_MESSAGE_CHARS.test(message)
-  ) {
-    errors.message = "contact.validationMessage";
-  }
-  return errors;
-};
 
 
 /* ============================
@@ -146,58 +120,6 @@ const SkillsSection = () => {
 /* ============================
    EXPERIENCE SECTION
    ============================ */
-const MONTH_INDEX = {
-  January: 0, February: 1, March: 2, April: 3, May: 4, June: 5,
-  July: 6, August: 7, September: 8, October: 9, November: 10, December: 11,
-};
-
-const toMonthIndex = ({ year, month }) => year * 12 + (MONTH_INDEX[month] ?? 0);
-
-const isPresent = (end) => end === "present";
-
-const formatMonthYear = ({ month, year }, t) =>
-  `${t(`months.${month}`)} ${year}`;
-
-const translatePeriod = (period, t) => {
-  if (!period || !period.start || !period.end) return "";
-  const endLabel = isPresent(period.end)
-    ? t("present")
-    : formatMonthYear(period.end, t);
-  return `${formatMonthYear(period.start, t)} - ${endLabel}`;
-};
-
-const calcDuration = (period, t, now = new Date()) => {
-  if (!period || !period.start || !period.end) return "";
-  const startIndex = toMonthIndex(period.start);
-  const endIndex = isPresent(period.end)
-    ? now.getFullYear() * 12 + now.getMonth()
-    : toMonthIndex(period.end);
-  let months = endIndex - startIndex;
-  if (months < 1) months = 1;
-  const yrs = Math.floor(months / 12);
-  const mos = months % 12;
-  const d = (key) => t(`duration.${key}`);
-  if (yrs === 0) return `${mos} ${mos !== 1 ? d("mons") : d("mon")}`;
-  if (mos === 0) return `${yrs} ${yrs !== 1 ? d("yrs") : d("yr")}`;
-  return `${yrs} ${yrs !== 1 ? d("yrs") : d("yr")} ${mos} ${mos !== 1 ? d("mons") : d("mon")}`;
-};
-
-const mergePeriods = (periods) => {
-  const valid = periods.filter((period) => period && period.start && period.end);
-  if (!valid.length) return null;
-  const start = valid.reduce((earliest, period) =>
-    toMonthIndex(period.start) <= toMonthIndex(earliest.start)
-      ? period
-      : earliest
-  ).start;
-  const end = valid.some((period) => isPresent(period.end))
-    ? "present"
-    : valid.reduce((latest, period) =>
-        toMonthIndex(period.end) >= toMonthIndex(latest.end) ? period : latest
-      ).end;
-  return { start, end };
-};
-
 const ExperienceSection = () => {
   const [expanded, setExpanded] = useState({});
   const { t, lang } = useLanguage();
@@ -205,20 +127,7 @@ const ExperienceSection = () => {
   const toggle = (idx) =>
     setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
 
-  const translateLocation = (location) => {
-    const tLoc = t(`locations.${location}`);
-    return tLoc.startsWith("locations.") ? location : tLoc;
-  };
-
-  const groupedExperience = [];
-  experience(lang).forEach((exp, idx) => {
-    const lastGroup = groupedExperience[groupedExperience.length - 1];
-    if (lastGroup && lastGroup.company === exp.company) {
-      lastGroup.roles.push({ exp, idx });
-    } else {
-      groupedExperience.push({ company: exp.company, roles: [{ exp, idx }] });
-    }
-  });
+  const timeline = buildTimeline(experience(lang), t, new Date());
 
   const renderRoleDetails = (exp, idx) => {
     const projectText = exp.project;
@@ -300,18 +209,13 @@ const ExperienceSection = () => {
           <div className="absolute left-[19px] top-2 bottom-2 w-px bg-zinc-800 hidden md:block" />
 
           <div className="space-y-6">
-            {groupedExperience.map((group) => {
+            {timeline.map((group) => {
               const isGrouped = group.roles.length > 1;
-              const groupCurrent = group.roles.some(({ exp }) => exp.current);
-
-              const groupPeriod = mergePeriods(
-                group.roles.map(({ exp }) => exp.period)
-              );
-              const firstExp = group.roles[0].exp;
+              const groupCurrent = group.current;
 
               return (
                 <div
-                  key={`${group.company}-${group.roles[0].idx}`}
+                  key={`${group.company}-${group.roles[0].index}`}
                   className="relative flex gap-6"
                 >
                   {/* Timeline dot */}
@@ -339,25 +243,27 @@ const ExperienceSection = () => {
                             </h3>
                             <p className="mt-1 flex items-center gap-1 text-xs text-zinc-500">
                               <MapPin size={12} />
-                              {translateLocation(firstExp.location)}
+                              {group.locationLabel}
                             </p>
                           </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 sm:shrink-0 sm:pl-0 pl-12">
                           <span className="font-mono text-zinc-300">
-                            {translatePeriod(groupPeriod, t)}
+                            {group.periodLabel}
                           </span>
                           <Badge
                             variant="outline"
                             className="border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[10px] font-mono px-2 py-0"
                           >
-                            {calcDuration(groupPeriod, t)}
+                            {group.durationLabel}
                           </Badge>
                         </div>
                       </div>
 
                       <div className="mt-5 relative border-l border-emerald-500/25 pl-5 sm:pl-6 space-y-5">
-                        {group.roles.map(({ exp, idx }, roleIndex) => (
+                        {group.roles.map((role, roleIndex) => {
+                          const { experience: exp, index: idx } = role;
+                          return (
                           <div key={idx}>
                             {roleIndex > 0 && (
                               <div className="border-t border-zinc-800/70 mb-5" />
@@ -378,19 +284,19 @@ const ExperienceSection = () => {
                                 {isGrouped && (
                                   <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 sm:shrink-0">
                                     <span className="font-mono text-zinc-400">
-                                      {translatePeriod(exp.period, t)}
+                                      {role.periodLabel}
                                     </span>
                                     <Badge
                                       variant="outline"
                                       className="border-zinc-700 text-zinc-400 text-[10px] font-mono px-2 py-0"
                                     >
-                                      {calcDuration(exp.period, t)}
+                                      {role.durationLabel}
                                     </Badge>
                                   </div>
                                 )}
                               </div>
 
-                              {exp.current && (
+                              {role.current && (
                                 <Badge className="mt-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px] font-mono">
                                   {t("experience.current")}
                                 </Badge>
@@ -399,7 +305,8 @@ const ExperienceSection = () => {
                               {renderRoleDetails(exp, idx)}
                             </div>
                           </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </CardContent>
                   </Card>
@@ -562,60 +469,20 @@ const ContactSection = () => {
     if (sending) return;
 
     setError(false);
-    const name = formData.name.trim();
-    const message = formData.message.trim();
-    const validationErrors = validateContactForm({ name, message });
-    if (Object.keys(validationErrors).length > 0) {
-      setFieldErrors(validationErrors);
+    setSending(true);
+    const result = await submitContact(formData);
+    setSending(false);
+    if (result.status === "validation") {
+      setFieldErrors(result.errors);
+      return;
+    }
+    if (result.status === "failure") {
+      setError(true);
       return;
     }
     setFieldErrors({});
-
-    // Honeypot field filled: silently drop bot submissions without calling Web3Forms.
-    if (formData.botcheck) {
-      setFormData(EMPTY_CONTACT_FORM);
-      showSuccess();
-      return;
-    }
-
-    setSending(true);
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), CONTACT_REQUEST_TIMEOUT_MS);
-    try {
-      // Web3Forms delivers directly to the inbox tied to the access key.
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          name,
-          message,
-          from_name: "Portfolio Contact Form",
-          subject: `Portfolio Contact: ${name.replace(/[\r\n]+/g, " ")}`,
-          botcheck: "",
-        }),
-      });
-      let result = null;
-      try {
-        result = await response.json();
-      } catch {
-        result = null;
-      }
-      if (!response.ok || result?.success !== true) {
-        throw new Error("Web3Forms submission failed");
-      }
-      setFormData(EMPTY_CONTACT_FORM);
-      showSuccess();
-    } catch {
-      setError(true);
-    } finally {
-      clearTimeout(timeoutId);
-      setSending(false);
-    }
+    setFormData(EMPTY_CONTACT_FORM);
+    showSuccess();
   };
 
   return (

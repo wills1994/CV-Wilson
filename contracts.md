@@ -1,33 +1,37 @@
 # API Contracts — Wilson Dsouza Portfolio
 
-## Mocked Data in `mock.js`
-- `profileData`: Static CV content (name, title, skills, experience, etc.) — stays as static frontend data, no backend needed.
-- **Contact form**: Currently saves to `localStorage`. Will be wired to backend POST endpoint.
+This is a static single-page site: there is no backend of its own. Content is bundled with the frontend and contact messages go directly from the browser to Web3Forms.
 
-## Backend Endpoints
+## CV content (static frontend data)
+- `frontend/src/data/content.js`: canonical CV record (`profileData`, facts + English source text) and per-locale overrides for `es`/`ca`, exposed through `certifications(locale)`, `education(locale)` and `experience(locale)`.
+- `frontend/src/data/locales.js`: locale registry (canonical paths, aliases, labels, flags and SEO metadata).
 
-### 1. `POST /api/contact`
-**Purpose**: Save contact form submissions to MongoDB
-**Request body**:
+## Contact form (browser → Web3Forms)
+The frontend sends contact messages directly from the browser to Web3Forms; no server-side component is in the request path.
+
+- Module: `frontend/src/lib/contact.js` (`submitContact`, `validateContactForm`, `CONTACT_LIMITS`, `CONTACT_REQUEST_TIMEOUT_MS`).
+- Provider adapter: `frontend/src/lib/web3forms.js` (`web3FormsTransport`, `buildWeb3FormsPayload`, `WEB3FORMS_ENDPOINT`, `WEB3FORMS_ACCESS_KEY`).
+
+### Validation and honeypot
+- `name` is trimmed and must be 2–80 characters with no control characters.
+- `message` is trimmed and must be 10–2000 characters; `\n`, `\r` and `\t` are allowed, other control characters are rejected.
+- Invalid submissions return field error keys (`contact.validationName`, `contact.validationMessage`) and never call the provider.
+- If the hidden `botcheck` honeypot is checked, the submission resolves as success without calling the provider.
+
+### Request
+`POST https://api.web3forms.com/submit` with `Content-Type: application/json`:
+
 ```json
-{ "name": "string", "email": "string", "message": "string" }
+{
+  "access_key": "<REACT_APP_WEB3FORMS_ACCESS_KEY>",
+  "name": "string",
+  "message": "string",
+  "from_name": "Portfolio Contact Form",
+  "subject": "Portfolio Contact: <name without line breaks>",
+  "botcheck": ""
+}
 ```
-**Response**: `{ "id": "string", "name": "string", "email": "string", "message": "string", "created_at": "ISO datetime" }`
-**Status**: 201
 
-### 2. `GET /api/contact`
-**Purpose**: Retrieve all contact messages (admin use)
-**Response**: `[{ "id", "name", "email", "message", "created_at" }]`
-
-### 3. `POST /api/visitor`
-**Purpose**: Track page visits
-**Request body**: `{ "page": "string", "user_agent": "string" }`
-**Response**: `{ "id": "string", "page": "string", "visited_at": "ISO datetime" }`
-
-### 4. `GET /api/visitor/count`
-**Purpose**: Get total visitor count
-**Response**: `{ "count": number }`
-
-## Frontend Integration
-- `ContactSection` in `Portfolio.jsx`: Replace `localStorage` logic with `axios.post(API + '/contact', formData)`
-- Add visitor tracking call on page mount in `App.js`
+- `REACT_APP_WEB3FORMS_ACCESS_KEY` may override the bundled access key.
+- Success requires an HTTP 2xx response whose JSON body has `"success": true`; anything else (HTTP error, invalid JSON, network failure) rejects and the UI shows the error message.
+- Timeout: 12 seconds (`CONTACT_REQUEST_TIMEOUT_MS`). On timeout the request is aborted via `AbortSignal` and the UI shows the error message.

@@ -3,8 +3,12 @@ import React from "react";
 /**
  * Small inline SVG flags so they render identically on every platform
  * (Windows does not render flag emojis) and without external requests.
+ *
+ * Receives the flag identity from the locale registry (`flag`), not the
+ * locale code. Unknown flags render a neutral placeholder instead of
+ * borrowing another locale's flag.
  */
-const LanguageFlag = ({ code, className = "" }) => {
+const LanguageFlag = ({ flag, className = "" }) => {
   const common = {
     viewBox: "0 0 60 36",
     width: 18,
@@ -14,7 +18,7 @@ const LanguageFlag = ({ code, className = "" }) => {
     className: `inline-block shrink-0 rounded-[2px] ring-1 ring-white/15 ${className}`,
   };
 
-  if (code === "es") {
+  if (flag === "es") {
     return (
       <svg {...common}>
         <rect width="60" height="36" fill="#AA151B" />
@@ -26,7 +30,7 @@ const LanguageFlag = ({ code, className = "" }) => {
     );
   }
 
-  if (code === "ca") {
+  if (flag === "ca") {
     return (
       <svg {...common}>
         <rect width="60" height="36" fill="#FCDD09" />
@@ -37,14 +41,23 @@ const LanguageFlag = ({ code, className = "" }) => {
     );
   }
 
-  // English -> United Kingdom
+  if (flag === "gb") {
+    return (
+      <svg {...common}>
+        <rect width="60" height="36" fill="#012169" />
+        <path d="M0 0 L60 36 M60 0 L0 36" stroke="#fff" strokeWidth="7" />
+        <path d="M0 0 L60 36 M60 0 L0 36" stroke="#C8102E" strokeWidth="3" />
+        <path d="M30 0 V36 M0 18 H60" stroke="#fff" strokeWidth="11" />
+        <path d="M30 0 V36 M0 18 H60" stroke="#C8102E" strokeWidth="6" />
+      </svg>
+    );
+  }
+
+  // Neutral placeholder: no flag identity configured in the registry.
   return (
     <svg {...common}>
-      <rect width="60" height="36" fill="#012169" />
-      <path d="M0 0 L60 36 M60 0 L0 36" stroke="#fff" strokeWidth="7" />
-      <path d="M0 0 L60 36 M60 0 L0 36" stroke="#C8102E" strokeWidth="3" />
-      <path d="M30 0 V36 M0 18 H60" stroke="#fff" strokeWidth="11" />
-      <path d="M30 0 V36 M0 18 H60" stroke="#C8102E" strokeWidth="6" />
+      <rect width="60" height="36" fill="#3f3f46" />
+      <circle cx="30" cy="18" r="9" fill="none" stroke="#d4d4d8" strokeWidth="3" />
     </svg>
   );
 };
