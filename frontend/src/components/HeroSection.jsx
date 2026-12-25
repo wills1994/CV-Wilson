@@ -101,6 +101,8 @@ const HeroSection = () => {
                 <img
                   src={profileData.photo}
                   alt={profileData.name}
+                  width="704"
+                  height="704"
                   className="w-full h-full object-cover object-center"
                 />
               </div>

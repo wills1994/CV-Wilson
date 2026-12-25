@@ -1,4 +1,6 @@
 /* eslint-env jest */
+import fs from "fs";
+import path from "path";
 import { setup, cleanup, renderApp } from "../test-utils";
 import { profileData } from "../data/content";
 
@@ -73,9 +75,16 @@ describe("Links", () => {
     const images = [...container.querySelectorAll("img")];
     expect(images.length).toBeGreaterThan(0);
     images.forEach((image) => {
-      expect(image.getAttribute("src")).toBeTruthy();
+      const src = image.getAttribute("src");
+      expect(src).toBeTruthy();
       expect(image.getAttribute("alt")).toBeTruthy();
-      expect(() => new URL(image.getAttribute("src"))).not.toThrow();
+      if (src.startsWith("/")) {
+        expect(
+          fs.existsSync(path.resolve(__dirname, "../../public", src.slice(1)))
+        ).toBe(true);
+      } else {
+        expect(() => new URL(src)).not.toThrow();
+      }
     });
   });
 

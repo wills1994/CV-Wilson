@@ -17,7 +17,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "craco build && node scripts/localize-build-html.js",
     "test": "craco test"
   },
   "jest": {

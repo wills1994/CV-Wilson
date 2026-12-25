@@ -14,7 +14,7 @@ export const profileData = {
   "phone": "+34 663678022",
   "linkedin": "https://www.linkedin.com/in/wilson-pinto-dsouza-7b238567/",
   "github": "https://github.com/wills1994",
-  "photo": "https://customer-assets.emergentagent.com/job_81356be9-8028-4f2a-abdf-d8b13cf9e080/artifacts/yr7n758g_Gemini_Generated_Image_3tgt343tgt343tgt.png",
+  "photo": "/profile-photo.jpg",
   "summary": "Full-Stack .NET Developer with 10+ years of experience designing and delivering scalable enterprise applications across the financial, airline, and software sectors. Expert in C#, .NET 10, Angular 21, RESTful APIs, IAM (OpenID Connect / OAuth 2.0), and Azure DevOps CI/CD. Focused on performance, resilience (Active/Active), and security integrated into the software development lifecycle (AppSec, SAST, OWASP ASVS, TDFR), with experience leading technical refinements, unblocking cross-team dependencies, and accelerating delivery through AI-assisted engineering (GitHub Copilot, Claude Code, Spec-Driven Development).",
   "yearsExperience": 10,
   "projectsDelivered": 25,
