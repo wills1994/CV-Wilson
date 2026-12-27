@@ -11,7 +11,6 @@ export const profileData = {
   "title": "FullStack .NET Developer & Application Security Engineer",
   "location": "Barcelona, Spain",
   "email": "wilsonpinto1994@gmail.com",
-  "phone": "+34 663678022",
   "linkedin": "https://www.linkedin.com/in/wilson-pinto-dsouza-7b238567/",
   "github": "https://github.com/wills1994",
   "photo": "/profile-photo.jpg",

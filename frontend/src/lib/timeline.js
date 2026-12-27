@@ -28,7 +28,7 @@ const isValidMonthYear = (value) =>
   isPlainObject(value) &&
   Object.prototype.hasOwnProperty.call(MONTH_INDEX, value.month) &&
   typeof value.year === "number" &&
-  Number.isFinite(value.year);
+  Number.isInteger(value.year);
 
 const isPresent = (end) => end === "present";
 

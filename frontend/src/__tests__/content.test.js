@@ -141,6 +141,13 @@ describe("CV content module", () => {
     }
   );
 
+  test("translations read the canonical English hero copy from content", async () => {
+    const { default: translations } = await import("../data/translations");
+    expect(translations.en.hero.title).toBe(profileData.title);
+    expect(translations.en.hero.summary).toBe(profileData.summary);
+    expect(profileData.phone).toBeUndefined();
+  });
+
   test("experience exposes structured periods and derives current from an open-ended end", () => {
     experience("en").forEach((entry) => {
       expect(entry.period.start).toEqual({

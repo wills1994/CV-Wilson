@@ -249,6 +249,14 @@ describe("Experience timeline module", () => {
         },
       }),
       experience({
+        id: "fractional-year",
+        company: "Acme",
+        period: {
+          start: { month: "January", year: 2020.5 },
+          end: { month: "January", year: 2021 },
+        },
+      }),
+      experience({
         id: "no-end",
         company: "Acme",
         period: { start: { month: "January", year: 2020 } },
@@ -262,7 +270,7 @@ describe("Experience timeline module", () => {
       periodLabel: "",
       durationLabel: "",
     });
-    expect(group.roles).toHaveLength(4);
+    expect(group.roles).toHaveLength(5);
     group.roles.forEach((role) => {
       expect(role).toMatchObject({
         current: false,
@@ -285,7 +293,7 @@ describe("Experience timeline module", () => {
     expect(mixed.periodLabel).toBe("October 2020 - November 2020");
     expect(mixed.durationLabel).toBe("1 month");
     expect(mixed.current).toBe(false);
-    expect(mixed.roles[4].periodLabel).toBe("October 2020 - November 2020");
+    expect(mixed.roles[5].periodLabel).toBe("October 2020 - November 2020");
   });
 
   test("returns an empty timeline for an empty or missing experience list", () => {

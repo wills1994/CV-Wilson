@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import Seo from "./components/Seo";
@@ -38,7 +38,7 @@ function App() {
           {ROUTES.map((path) => (
             <Route key={path} path={path} element={<Portfolio />} />
           ))}
-          <Route path="*" element={<Portfolio />} />
+          <Route path="*" element={<Navigate to="/en" replace />} />
         </Routes>
       </LanguageProvider>
     </BrowserRouter>

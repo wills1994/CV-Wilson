@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useLanguage } from "../context/LanguageContext";
@@ -9,6 +9,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const langMenuRef = useRef(null);
   const { lang, setLang, t, langLabels } = useLanguage();
 
   const navLinks = [
@@ -24,8 +25,27 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!langOpen) return undefined;
+    const handlePointer = (event) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(event.target)) {
+        setLangOpen(false);
+      }
+    };
+    const handleKey = (event) => {
+      if (event.key === "Escape") setLangOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointer);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handlePointer);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [langOpen]);
+
   const handleNav = (href) => {
     setMobileOpen(false);
+    setLangOpen(false);
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -68,9 +88,10 @@ const Header = () => {
             {t("nav.getInTouch")}
           </Button>
           {/* Language switcher */}
-          <div className="relative ml-2">
+          <div className="relative ml-2" ref={langMenuRef}>
             <button
               onClick={() => setLangOpen(!langOpen)}
+              aria-expanded={langOpen}
               className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono text-zinc-400 hover:text-white border border-zinc-800 rounded-md hover:border-zinc-600 transition-colors"
             >
               <LanguageFlag flag={flagFor(lang)} />
@@ -101,7 +122,7 @@ const Header = () => {
         <button
           className="md:hidden -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          aria-label={t("nav.toggleMenu")}
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -131,7 +152,11 @@ const Header = () => {
               {Object.entries(langLabels).map(([code, label]) => (
                 <button
                   key={code}
-                  onClick={() => setLang(code)}
+                  onClick={() => {
+                    setLang(code);
+                    setMobileOpen(false);
+                    setLangOpen(false);
+                  }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-md transition-colors ${
                     lang === code
                       ? "text-emerald-400 bg-emerald-500/10 border border-emerald-500/30"

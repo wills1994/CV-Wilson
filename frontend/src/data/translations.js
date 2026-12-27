@@ -1,3 +1,5 @@
+import { profileData } from "./content";
+
 const translations = {
   en: {
     nav: {
@@ -6,12 +8,12 @@ const translations = {
       certifications: "Certifications",
       contact: "Contact",
       getInTouch: "Get in Touch",
+      toggleMenu: "Toggle menu",
     },
     hero: {
       badge: "Available for opportunities",
-      title: "FullStack .NET Developer & Application Security Engineer",
-      summary:
-        "Full-Stack .NET Developer with 10+ years of experience designing and delivering scalable enterprise applications across the financial, airline, and software sectors. Expert in C#, .NET 10, Angular 21, RESTful APIs, IAM (OpenID Connect / OAuth 2.0), and Azure DevOps CI/CD. Focused on performance, resilience (Active/Active), and security integrated into the software development lifecycle (AppSec, SAST, OWASP ASVS, TDFR), with experience leading technical refinements, unblocking cross-team dependencies, and accelerating delivery through AI-assisted engineering (GitHub Copilot, Claude Code, Spec-Driven Development).",
+      title: profileData.title,
+      summary: profileData.summary,
       yearsExp: "Years Experience",
       projects: "Projects Delivered",
       viewExp: "View Experience",
@@ -45,6 +47,7 @@ const translations = {
       title: "Let's Connect",
       subtitle: "Feel free to reach out for collaborations or opportunities",
       linkedin: "LinkedIn",
+      linkedinProfile: "LinkedIn Profile",
       github: "GitHub",
       name: "Name",
       message: "Message",
@@ -60,6 +63,7 @@ const translations = {
     },
     footer: {
       rights: "All rights reserved.",
+      email: "Email",
     },
     months: {
       January: "January", February: "February", March: "March",
@@ -80,7 +84,14 @@ const translations = {
       "Additional": "Additional",
       "AI & Development": "AI & Development",
     },
-    locations: { "Remote": "Remote" },
+    locations: {
+      "Remote": "Remote",
+      "Granollers, Spain": "Granollers, Spain",
+      "Caldes de Montbui, Spain": "Caldes de Montbui, Spain",
+      "Barcelona, Spain": "Barcelona, Spain",
+      "Bellaterra, Spain": "Bellaterra, Spain",
+      "El Prat de Llobregat, Spain": "El Prat de Llobregat, Spain",
+    },
     languageNames: {
       Catalan: "Catalan",
       English: "English",
@@ -101,6 +112,7 @@ const translations = {
       certifications: "Certificaciones",
       contact: "Contacto",
       getInTouch: "Contactar",
+      toggleMenu: "Abrir o cerrar el menú",
     },
     hero: {
       badge: "Disponible para oportunidades",
@@ -140,6 +152,7 @@ const translations = {
       title: "Conectemos",
       subtitle: "No dudes en contactarme para colaboraciones u oportunidades",
       linkedin: "LinkedIn",
+      linkedinProfile: "Perfil de LinkedIn",
       github: "GitHub",
       name: "Nombre",
       message: "Mensaje",
@@ -155,6 +168,7 @@ const translations = {
     },
     footer: {
       rights: "Todos los derechos reservados.",
+      email: "Correo electrónico",
     },
     months: {
       January: "Enero", February: "Febrero", March: "Marzo",
@@ -175,7 +189,14 @@ const translations = {
       "Additional": "Adicional",
       "AI & Development": "IA & Desarrollo",
     },
-    locations: { "Remote": "En remoto" },
+    locations: {
+      "Remote": "En remoto",
+      "Granollers, Spain": "Granollers, España",
+      "Caldes de Montbui, Spain": "Caldes de Montbui, España",
+      "Barcelona, Spain": "Barcelona, España",
+      "Bellaterra, Spain": "Bellaterra, España",
+      "El Prat de Llobregat, Spain": "El Prat de Llobregat, España",
+    },
     languageNames: {
       Catalan: "Catalán",
       English: "Inglés",
@@ -196,6 +217,7 @@ const translations = {
       certifications: "Certificacions",
       contact: "Contacte",
       getInTouch: "Contactar",
+      toggleMenu: "Obre o tanca el menú",
     },
     hero: {
       badge: "Disponible per a noves oportunitats",
@@ -235,6 +257,7 @@ const translations = {
       title: "Connectem",
       subtitle: "No dubtis a posar-te en contacte amb mi per a col·laboracions o oportunitats",
       linkedin: "LinkedIn",
+      linkedinProfile: "Perfil de LinkedIn",
       github: "GitHub",
       name: "Nom",
       message: "Missatge",
@@ -250,6 +273,7 @@ const translations = {
     },
     footer: {
       rights: "Tots els drets reservats.",
+      email: "Correu electrònic",
     },
     months: {
       January: "Gener", February: "Febrer", March: "Març",
@@ -270,7 +294,14 @@ const translations = {
       "Additional": "Altres",
       "AI & Development": "IA i desenvolupament",
     },
-    locations: { "Remote": "En remot" },
+    locations: {
+      "Remote": "En remot",
+      "Granollers, Spain": "Granollers, Espanya",
+      "Caldes de Montbui, Spain": "Caldes de Montbui, Espanya",
+      "Barcelona, Spain": "Barcelona, Espanya",
+      "Bellaterra, Spain": "Bellaterra, Espanya",
+      "El Prat de Llobregat, Spain": "El Prat de Llobregat, Espanya",
+    },
     languageNames: {
       Catalan: "Català",
       English: "Anglès",

@@ -42,7 +42,7 @@ const HeroSection = () => {
               </p>
               <div className="flex items-center gap-2 text-zinc-400 text-sm">
                 <MapPin size={15} className="text-zinc-500" />
-                <span>{profileData.location}</span>
+                <span>{t(`locations.${profileData.location}`)}</span>
               </div>
             </div>
 

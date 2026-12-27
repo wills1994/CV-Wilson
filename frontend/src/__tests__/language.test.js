@@ -1,4 +1,5 @@
 /* eslint-env jest */
+import { act } from "react";
 import { setup, cleanup, renderApp, click, findButton } from "../test-utils";
 
 beforeEach(setup);
@@ -60,6 +61,12 @@ describe("Language selection", () => {
     expect(headingText(container, "skills")).toBe("Technical Expertise");
     expect(findButton(container, "Skills")).toBeTruthy();
     expect(findButton(container, "EN")).toBeTruthy();
+  });
+
+  test("unknown URLs redirect to the English portfolio", async () => {
+    const container = await renderApp("/not-a-real-page");
+    expect(window.location.pathname).toBe("/en");
+    expect(headingText(container, "skills")).toBe("Technical Expertise");
   });
 
   test.each([
@@ -213,5 +220,95 @@ describe("Language selection", () => {
 
     expect(text).toContain("5 years 6 months");
     expect(text).not.toMatch(/\bmons\b/);
+  });
+
+  test.each([
+    [
+      "/es",
+      "Abrir o cerrar el menú",
+      "Perfil de LinkedIn",
+      "Barcelona, España",
+      "Granollers, España",
+      ["Barcelona, Spain", "Granollers, Spain", "LinkedIn Profile"],
+    ],
+    [
+      "/ca",
+      "Obre o tanca el menú",
+      "Perfil de LinkedIn",
+      "Barcelona, Espanya",
+      "Granollers, Espanya",
+      ["Barcelona, Spain", "Granollers, Spain", "LinkedIn Profile"],
+    ],
+  ])(
+    "localizes menu label, profile link and locations on %s",
+    async (path, menuLabel, linkedinProfile, heroLocation, expLocation, raw) => {
+      const container = await renderApp(path);
+      expect(
+        container.querySelector(`button[aria-label="${menuLabel}"]`)
+      ).not.toBeNull();
+      expect(container.querySelector("#contact").textContent).toContain(
+        linkedinProfile
+      );
+      expect(container.querySelector("#hero").textContent).toContain(
+        heroLocation
+      );
+      expect(container.querySelector("#experience").textContent).toContain(
+        expLocation
+      );
+      raw.forEach((text) => {
+        expect(container.textContent).not.toContain(text);
+      });
+    }
+  );
+
+  test.each([
+    ["/en", "Email"],
+    ["/es", "Correo electrónico"],
+    ["/ca", "Correu electrònic"],
+  ])("footer icon links have accessible names on %s", async (path, emailLabel) => {
+    const container = await renderApp(path);
+    const labels = [...container.querySelectorAll("footer a")].map((link) =>
+      link.getAttribute("aria-label")
+    );
+    expect(labels).toEqual([emailLabel, "LinkedIn", "GitHub"]);
+  });
+
+  test("desktop language menu closes on outside click, Escape and navigation", async () => {
+    const container = await renderApp("/en");
+    const openMenu = async () => {
+      await click(findButton(container, "EN"));
+      expect(findButton(container, "ES")).toBeTruthy();
+    };
+
+    await openMenu();
+    await act(async () => {
+      document.body.dispatchEvent(
+        new MouseEvent("mousedown", { bubbles: true })
+      );
+    });
+    expect(findButton(container, "ES")).toBeUndefined();
+
+    await openMenu();
+    await act(async () => {
+      document.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+      );
+    });
+    expect(findButton(container, "ES")).toBeUndefined();
+
+    await openMenu();
+    await click(findButton(container, "Contact"));
+    expect(findButton(container, "ES")).toBeUndefined();
+  });
+
+  test("mobile menu closes after choosing a language", async () => {
+    const container = await renderApp("/en");
+    await click(container.querySelector('button[aria-label="Toggle menu"]'));
+    const mobileNav = container.querySelector("header nav.flex-col");
+    expect(mobileNav).not.toBeNull();
+
+    await click(findButton(mobileNav, "ES"));
+    expect(window.location.pathname).toBe("/es");
+    expect(container.querySelector("header nav.flex-col")).toBeNull();
   });
 });

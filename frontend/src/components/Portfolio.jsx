@@ -512,7 +512,7 @@ const ContactSection = () => {
                       {t("contact.linkedin")}
                     </p>
                     <p className="text-zinc-300 text-sm group-hover:text-emerald-400 transition-colors">
-                      LinkedIn Profile
+                      {t("contact.linkedinProfile")}
                     </p>
                   </div>
                   <ArrowUpRight
@@ -673,6 +673,7 @@ const Footer = () => {
       <div className="flex gap-4">
         <a
           href={`mailto:${profileData.email}`}
+          aria-label={t("footer.email")}
           className="text-zinc-600 hover:text-emerald-400 transition-colors"
         >
           <Mail size={16} />
@@ -681,6 +682,7 @@ const Footer = () => {
           href={profileData.linkedin}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={t("contact.linkedin")}
           className="text-zinc-600 hover:text-emerald-400 transition-colors"
         >
           <Linkedin size={16} />
@@ -689,6 +691,7 @@ const Footer = () => {
           href={profileData.github}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={t("contact.github")}
           className="text-zinc-600 hover:text-emerald-400 transition-colors"
         >
           <Github size={16} />
