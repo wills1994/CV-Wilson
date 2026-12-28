@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import Seo from "./components/Seo";
@@ -42,6 +43,7 @@ function App() {
           <Route path="*" element={<Navigate to="/en" replace />} />
         </Routes>
         <Analytics />
+        <SpeedInsights />
       </LanguageProvider>
     </BrowserRouter>
   );
