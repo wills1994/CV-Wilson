@@ -5,6 +5,7 @@
   "dependencies": {
     "@radix-ui/react-separator": "^1.1.4",
     "@radix-ui/react-slot": "^1.2.0",
+    "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.507.0",
@@ -24,7 +25,8 @@
     "moduleNameMapper": {
       "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
       "^@radix-ui/utils/(.*)$": "<rootDir>/node_modules/@radix-ui/utils/dist/$1.js",
-      "^@/(.*)$": "<rootDir>/src/$1"
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^@vercel/analytics/react$": "<rootDir>/src/__mocks__/@vercel/analytics/react.js"
     }
   },
   "browserslist": {
